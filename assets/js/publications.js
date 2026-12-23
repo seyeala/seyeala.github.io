@@ -296,10 +296,11 @@
     return selectedHtml(data, ctx) + groupsHtml(data, data.publications || [], 'year', ctx, '');
   }
 
+  /* Code link of a paper: only from the repository marked "isPaperCode" in repos.json */
   function codeMapFromRepos(repos) {
     var m = {};
     ((repos && repos.repos) || []).forEach(function (r) {
-      if (r && r.relatedPublication && r.url) m[String(r.relatedPublication).toLowerCase()] = r.url;
+      if (r && r.isPaperCode && r.relatedPublication && r.url) m[String(r.relatedPublication).toLowerCase()] = r.url;
     });
     return m;
   }

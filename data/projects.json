@@ -1,0 +1,161 @@
+{
+  "updated": "2026-12-23",
+  "projects": [
+    {
+      "id": "echo-to-pressure",
+      "tier": "main",
+      "title": "Echo-to-pressure data pipeline",
+      "explanation": "Python tools that match each ultrasound echo recording with the pressure reading taken closest in time. The code then splits the recording into pulse windows, finds echo peaks, and computes frequency spectra. The result is a labeled dataset that can be used to train and test a small neural network that estimates pressure.",
+      "highlights": [
+        "Matches recordings from two unsynchronized instruments and stores the leftover time gap for each match",
+        "Sensor voltages must be calibrated to pressure before they are used as labels"
+      ],
+      "tools": ["Python", "NumPy", "SciPy", "pandas", "TensorFlow/Keras"],
+      "status": null,
+      "repos": [
+        { "name": "echpressure2", "url": "https://github.com/seyeala/echpressure2", "label": "View on GitHub" }
+      ],
+      "related": [],
+      "keywords": ["ultrasound", "acoustic"],
+      "schematic": "assets/img/projects/echo-to-pressure.svg",
+      "alt": "A pressure log and an oscilloscope echo recording are matched by time. The recording is cut into pulse windows and echo peaks are marked, a frequency spectrum is computed and stored with its pressure label, and a small neural network is trained to estimate pressure."
+    },
+    {
+      "id": "phantom-bench",
+      "tier": "main",
+      "title": "Tissue-phantom test bench",
+      "explanation": "Python software for lab experiments on tissue-mimicking phantoms, which are stand-ins for soft tissue. It plays a chosen waveform through a National Instruments (NI) output, records sensor voltages, and starts PicoScope echo captures during the same run. You get timestamped voltage logs and echo files together in one folder.",
+      "highlights": [
+        "One script runs waveform output, sensor logging and echo capture concurrently",
+        "Echo capture relies on separate PicoScope scripts that are not part of this repository"
+      ],
+      "tools": ["Python", "NI-DAQmx", "PicoScope", "NumPy", "YAML"],
+      "status": null,
+      "repos": [
+        { "name": "phantomtest", "url": "https://github.com/seyeala/phantomtest", "label": "View on GitHub" }
+      ],
+      "related": [],
+      "keywords": ["ultrasound", "national instruments"],
+      "schematic": "assets/img/projects/phantom-bench.svg",
+      "alt": "A waveform file drives a National Instruments output connected to a tissue-phantom setup. Sensor voltages are read by a National Instruments input, a PicoScope captures echoes, and all logs and captures are saved in one run folder with timestamps."
+    },
+    {
+      "id": "nitinol-fatigue",
+      "tier": "main",
+      "title": "Nitinol fatigue pressure-chamber rig",
+      "explanation": "Camera software and CAD for a pressure-chamber fatigue setup used in our nitinol work. A Python script saves a camera image at a chosen interval and names each file with the sample, maximum pressure and estimated cycle count. A second script joins a folder of images into a video.",
+      "highlights": [
+        "The operator types in the sample, the pressure, the cycle period and the time between images",
+        "SolidWorks layout of the equipment board, with a pressure-sensor holder and cable covers"
+      ],
+      "tools": ["Python", "OpenCV", "MoviePy", "SolidWorks"],
+      "status": null,
+      "repos": [
+        { "name": "autonomus_data_collection_setup_fatigue_pressure_chamber_", "url": "https://github.com/seyeala/autonomus_data_collection_setup_fatigue_pressure_chamber_", "label": "View on GitHub" }
+      ],
+      "related": [],
+      "keywords": ["shape memory alloy"],
+      "schematic": "assets/img/projects/nitinol-fatigue.svg",
+      "alt": "A camera views a sample in a pressure chamber. A timed capture script combines the camera images with settings typed in by the operator and saves images labeled with sample, pressure and estimated cycle count. A second script joins the images into a video."
+    },
+    {
+      "id": "rubber-models",
+      "tier": "main",
+      "title": "Rubber material testing and model fitting",
+      "explanation": "Rubber-like materials need more than one stiffness number. These TensorFlow notebooks fit stretch-test data from two loading types, uniaxial and planar tension, using one shared set of model constants. The first gives the Mooney-Rivlin constants C1 and C2 and plots measurement against model. The test rig is described in our open-access HardwareX paper.",
+      "highlights": [
+        "The paper’s 3D-printed rig measures silicone rubber (PDMS) with a load cell and a camera",
+        "A second notebook also learns where the loading curve begins"
+      ],
+      "tools": ["Python", "TensorFlow/Keras", "NumPy", "pandas", "Matplotlib"],
+      "status": null,
+      "repos": [
+        { "name": "HX_Mooney_Rivlin-CurevFit", "url": "https://github.com/seyeala/HX_Mooney_Rivlin-CurevFit", "label": "Paper’s code" },
+        { "name": "Piecwise-Polynomial-Models-with-Shared-Coefficients-in-Tensorflow", "url": "https://github.com/seyeala/Piecwise-Polynomial-Models-with-Shared-Coefficients-in-Tensorflow", "label": "Piecewise model" }
+      ],
+      "related": [
+        { "label": "HardwareX paper", "url": "https://doi.org/10.1016/j.ohx.2024.e00608", "icon": "file" },
+        { "label": "Rig design files on OSF", "url": "https://osf.io/jg7uv/files/osfstorage", "icon": "database" }
+      ],
+      "keywords": ["hyperelastic", "silicone", "hardwarex"],
+      "schematic": "assets/img/projects/rubber-models.svg",
+      "alt": "A 3D-printed rig with a load cell and camera, described in the HardwareX paper, stretches a narrow strip (uniaxial test) and a wide sheet (planar test). Both datasets feed one fit that finds a shared pair of constants, C1 and C2. A plot then compares the measured points with the model curves for both tests."
+    },
+    {
+      "id": "agent-runtime",
+      "tier": "main",
+      "title": "Durable AI agent runtime",
+      "explanation": "A Python runtime for AI agent tasks that must survive a crash. You submit a task and get an ID; a separate worker calls the model and tools, and completed steps are saved in a database. If the worker is killed, a new one resumes from the last completed step. You get back the answer and a usage record.",
+      "highlights": [
+        "Tools marked for approval wait for a person to approve or deny the call; if nobody answers in time, the call is denied",
+        "The kill-and-resume demo runs offline with a scripted model, so it needs no API key"
+      ],
+      "tools": ["Python", "DBOS", "Temporal (optional)", "Pydantic AI", "MCP"],
+      "status": "Research software",
+      "repos": [
+        { "name": "Registered_OS_NVDA_Tools", "url": "https://github.com/seyeala/Registered_OS_NVDA_Tools", "label": "View on GitHub" }
+      ],
+      "related": [],
+      "keywords": ["agents", "agentic", "nvidia", "llm"],
+      "schematic": "assets/img/projects/agent-runtime.svg",
+      "alt": "A submitted task is queued in a database. Worker 1 calls the model and tools, saves step 1, and stops during step 2. Worker 2 reads the saved steps, repeats step 2 and completes step 3. A tool marked for approval waits for a person. The result is read back from the database."
+    },
+    {
+      "id": "mech-eng-dna",
+      "tier": "main",
+      "title": "MECH-ENG-DNA: traceable mechanical design",
+      "explanation": "One repository keeps a design’s requirements, CAD, stress analysis, supplier evidence and automated checks together. The example is a 400 mm aluminum beam press-fitted into two 3D-printed wall brackets. Scripts build and check the parts, then report each requirement as pass, fail, blocked or error. Anything needing a real measurement stays blocked until a test is recorded with evidence and passes its check.",
+      "highlights": [
+        "Not an engineering release: no physical fit, anchor or load test is recorded yet",
+        "Python scripts drive FreeCAD, Gmsh and CalculiX"
+      ],
+      "tools": ["Python", "FreeCAD", "CadQuery", "Gmsh", "CalculiX"],
+      "status": "In development",
+      "repos": [
+        { "name": "MECH-ENG-DNA", "url": "https://github.com/seyeala/MECH-ENG-DNA", "label": "View on GitHub" }
+      ],
+      "related": [],
+      "keywords": ["engineering design", "beam", "bracket"],
+      "schematic": "assets/img/projects/mech-eng-dna.svg",
+      "alt": "In development. Requirements feed a CAD model of a 400 mm beam held between two wall brackets. The CAD parts go to a fit check and a stress analysis. Their results, the requirements and the physical test records, which are still empty, feed a report marking each requirement as pass, fail, blocked or error."
+    },
+    {
+      "id": "matlab-transformer",
+      "tier": "learning",
+      "title": "Transformer from scratch in MATLAB",
+      "explanation": "This MATLAB code labels each word in a sentence as noun, verb, adjective/adverb or other. Attention, layer normalization, feed-forward layers and training updates are written out as matrix operations, without a deep learning toolbox. After training, it prints accuracy, precision, recall and F1 for the word categories.",
+      "highlights": [
+        "Four encoder blocks, each with four attention heads",
+        "You supply your own tagged sentences and word vectors"
+      ],
+      "tools": ["MATLAB"],
+      "status": null,
+      "repos": [
+        { "name": "Transformer_Classifier_POS_in_matlab", "url": "https://github.com/seyeala/Transformer_Classifier_POS_in_matlab", "label": "View on GitHub" }
+      ],
+      "related": [],
+      "keywords": ["attention", "part of speech"],
+      "schematic": "assets/img/projects/matlab-transformer.svg",
+      "alt": "Words from a sentence become number vectors with a position signal, pass through four encoder blocks and a classifier, and come out tagged as noun, verb, adjective/adverb or other. The tags shown are examples. A dashed arrow shows gradients flowing back during training."
+    },
+    {
+      "id": "deep-learning-course",
+      "tier": "learning",
+      "title": "Applied Deep Learning course kit (ME 405)",
+      "explanation": "A homework kit for building a camera-based classifier, such as door open or closed. The handout sets the task. A starter notebook and small Python package turn short videos into images, train a classifier on top of a pretrained network, and open it as a web app that works on a phone.",
+      "highlights": [
+        "Students choose their own visual problem and record their own videos",
+        "The app accepts photos or video"
+      ],
+      "tools": ["Python", "TensorFlow/Keras", "Gradio", "OpenCV", "Google Colab"],
+      "status": null,
+      "repos": [
+        { "name": "HW1_Applied_Deep_learning_ME405", "url": "https://github.com/seyeala/HW1_Applied_Deep_learning_ME405", "label": "View on GitHub" }
+      ],
+      "related": [],
+      "keywords": ["homework", "transfer learning"],
+      "schematic": "assets/img/projects/deep-learning-course.svg",
+      "alt": "A phone video of a door is cut into frames, which are split into training, validation and test sets. A new final layer is trained on a frozen, pretrained image network. The model is checked on test images, then used in a phone web app that shows a label, open or closed, and its probability."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="../../css/site.css"?>
+<?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labelledby="sx-mech-eng-dna-title sx-mech-eng-dna-desc">
+  <title id="sx-mech-eng-dna-title">Schematic: MECH-ENG-DNA: traceable mechanical design</title>
+  <desc id="sx-mech-eng-dna-desc">In development. Requirements feed a CAD model of a 400 mm beam held between two wall brackets. The CAD parts go to a fit check and a stress analysis. Their results, the requirements and the physical test records, which are still empty, feed a report marking each requirement as pass, fail, blocked or error.</desc>
+  <defs>
+    <marker id="sx-mech-eng-dna-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="sx-head" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g>
+    <!-- requirements -->
+    <text class="sx-t" x="12" y="20">Requirements</text>
+    <rect class="sx-box" x="12" y="28" width="60" height="72" rx="6"/>
+    <path class="sx-l" d="M22 42h4M32 42h30"/>
+    <path class="sx-l" d="M22 56h4M32 56h30"/>
+    <path class="sx-l" d="M22 70h4M32 70h30"/>
+    <path class="sx-l" d="M22 84h4M32 84h30"/>
+    <path class="sx-arrow" d="M74 58H98" marker-end="url(#sx-mech-eng-dna-arrow)"/>
+  </g>
+  <g>
+    <!-- CAD model: tube between two wall brackets -->
+    <text class="sx-t" x="130" y="20">CAD model</text>
+    <rect class="sx-soft" x="230" y="3" width="118" height="23" rx="11.5"/>
+    <text class="sx-tag" x="289" y="19" text-anchor="middle">In development</text>
+    <rect class="sx-node" x="110" y="34" width="10" height="84" rx="1"/>
+    <path class="sx-node" d="M120 50L126 60V92L120 102z"/>
+    <rect class="sx-node" x="120" y="40" width="5" height="6" rx="1"/>
+    <rect class="sx-node" x="120" y="103" width="5" height="6" rx="1"/>
+    <path class="sx-l sx-thick" d="M110 30V122"/>
+    <path class="sx-l" d="M110 38L103 45M110 50L103 57M110 62L103 69M110 74L103 81M110 86L103 93M110 98L103 105M110 110L103 117"/>
+    <rect class="sx-node" x="328" y="34" width="10" height="84" rx="1"/>
+    <path class="sx-node" d="M328 50L322 60V92L328 102z"/>
+    <rect class="sx-node" x="323" y="40" width="5" height="6" rx="1"/>
+    <rect class="sx-node" x="323" y="103" width="5" height="6" rx="1"/>
+    <path class="sx-l sx-thick" d="M338 30V122"/>
+    <path class="sx-l" d="M338 38L345 45M338 50L345 57M338 62L345 69M338 74L345 81M338 86L345 93M338 98L345 105M338 110L345 117"/>
+    <rect class="sx-soft" x="126" y="64" width="196" height="24" rx="1"/>
+    <path class="sx-l sx-dash" d="M126 68H142V84H126M322 68H306V84H322"/>
+    <path class="sx-l" d="M128 112H320M128 108v8M320 108v8"/>
+    <text class="sx-s" x="224" y="130" text-anchor="middle">400 mm beam</text>
+  </g>
+  <g>
+    <!-- physical test records -->
+    <text class="sx-t" x="12" y="158">Test log</text>
+    <rect class="sx-box sx-dash" x="12" y="166" width="68" height="48" rx="6"/>
+    <text class="sx-s" x="46" y="194" text-anchor="middle">none yet</text>
+    <path class="sx-arrow sx-dash" d="M46 216V236" marker-end="url(#sx-mech-eng-dna-arrow)"/>
+  </g>
+  <g>
+    <!-- requirements go straight to the report -->
+    <path class="sx-arrow" d="M90 58V236" marker-end="url(#sx-mech-eng-dna-arrow)"/>
+  </g>
+  <g>
+    <!-- fit check -->
+    <path class="sx-arrow" d="M154 120V142" marker-end="url(#sx-mech-eng-dna-arrow)"/>
+    <text class="sx-t" x="154" y="158" text-anchor="middle">Fit check</text>
+    <circle class="sx-box" cx="154" cy="190" r="24"/>
+    <path class="sx-node" d="M141 170.500V209.500H136V174.200z"/>
+    <path class="sx-node" d="M141 181H162V199H141z"/>
+    <path class="sx-a" d="M146 177.500H174.500M146 202.500H174.5"/>
+  </g>
+  <g>
+    <!-- stress analysis -->
+    <path class="sx-arrow" d="M294 120V142" marker-end="url(#sx-mech-eng-dna-arrow)"/>
+    <text class="sx-t" x="294" y="158" text-anchor="middle">Stress analysis</text>
+    <path class="sx-node sx-fine" d="M262 168H274L282 180H320V200H282L274 212H262zM262 179H274M262 190H320M262 201H274M274 168V212M282 180V200M295 180V200M308 180V200M262 168L274 179L262 190L274 201L262 212M274 168L282 180L274 190L282 200L274 212M282 180L295 190L282 200M295 180L308 190L295 200M308 180L320 190L308 200"/>
+  </g>
+  <g>
+    <!-- requirement report -->
+    <path class="sx-arrow" d="M154 216V236" marker-end="url(#sx-mech-eng-dna-arrow)"/>
+    <path class="sx-arrow" d="M294 216V236" marker-end="url(#sx-mech-eng-dna-arrow)"/>
+    <rect class="sx-box" x="12" y="242" width="336" height="52" rx="6"/>
+    <text class="sx-t" x="24" y="262">Requirement report</text>
+    <path class="sx-a" d="M26 280l3 3.5 6-7"/>
+    <text class="sx-s" x="42" y="285">pass</text>
+    <path class="sx-l sx-thick" d="M106 276l8 8m0-8l-8 8"/>
+    <text class="sx-s" x="122" y="285">fail</text>
+    <circle class="sx-l" cx="192" cy="280" r="5.5"/>
+    <path class="sx-l" d="M188 284l8-8"/>
+    <text class="sx-s" x="204" y="285">blocked</text>
+    <path class="sx-l sx-thick" d="M284 274v7M284 285v.5"/>
+    <text class="sx-s" x="294" y="285">error</text>
+  </g>
+</svg>

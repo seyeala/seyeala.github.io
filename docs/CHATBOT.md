@@ -11,7 +11,7 @@ The site has a chat assistant on `chatbot.html` and as a floating launcher on ev
 | `assets/js/chat-widget.js` | Floating launcher. `assets/js/site.js` appends it on every page without `<body data-no-chat>`. It loads `chat.css` with the page; `chat-core.js`, the Deep Chat bundle and the three data files are fetched only when the launcher is first opened. |
 | `assets/css/pages/chat.css` | Styles for the page and the launcher (tokens from `site.css`). |
 | `assets/vendor/deep-chat/` | The open-source [Deep Chat](https://deepchat.dev) web component (MIT), vendored so the site has no third-party runtime dependency. `VERSION` records the exact version and how to update it. |
-| `data/publications.json`, `data/repos.json`, `data/site.json` | The only source of facts. Edit these to change what the assistant says. |
+| `data/publications.json`, `data/repos.json`, `data/projects.json`, `data/site.json` | The only source of facts. Edit these to change what the assistant says. |
 
 ## How an answer is produced (no backend)
 
@@ -30,7 +30,7 @@ Tools are declared in one registry (`TOOLS` in `chat-core.js`), each with `name`
 | Tool | Parameters | Returns |
 |---|---|---|
 | `search_publications` | `query`, `topic`, `type` (`journal`, `conference`, `preprint`, `thesis`, `book-chapter`), `year`, `yearFrom`, `yearTo`, `featured`, `sort` (`newest`, `oldest`), `limit` (max 25) | ranked publications, totals by type, and whether the Publications page can show the same set (`pageLinkFiltered`, `pageQuery`) |
-| `list_repositories` | `query`, `category`, `limit` | repositories from `repos.json` (entries with `quality: "stub"` are hidden, as on the Software page) |
+| `list_repositories` | `query`, `category`, `featured`, `limit` | repositories from `repos.json`, with their featured project from `projects.json` (entries with `quality: "stub"` are hidden, as on the Software page) |
 | `lab_equipment` | `query` | every equipment group or item matching any word of the query; the full list (flagged `fallback`) when nothing matches |
 | `people` | `query`, `status` (`pi`, `current`, `alumni`), `contact` | PI and team members; with `contact` the answer says which contact details the site does not list |
 | `research_overview` | `area`, `section` (`overview`, `funding`, `resources`) | areas with publication counts, interests, funding, resources |

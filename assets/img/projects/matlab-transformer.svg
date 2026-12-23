@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="../../css/site.css"?>
+<?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="sx-matlab-transformer-title sx-matlab-transformer-desc">
+  <title id="sx-matlab-transformer-title">Schematic: Transformer from scratch in MATLAB</title>
+  <desc id="sx-matlab-transformer-desc">Words from a sentence become number vectors with a position signal, pass through four encoder blocks and a classifier, and come out tagged as noun, verb, adjective/adverb or other. The tags shown are examples. A dashed arrow shows gradients flowing back during training.</desc>
+  <defs>
+    <marker id="sx-matlab-transformer-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="sx-head" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g>
+    <!-- words as tiles -->
+    <text class="sx-t" x="12" y="20">Words</text>
+    <rect class="sx-box" x="12" y="32" width="38" height="21" rx="4"/><text class="sx-s" x="31" y="47" text-anchor="middle">This</text>
+    <rect class="sx-box" x="12" y="59" width="38" height="21" rx="4"/><text class="sx-s" x="31" y="74" text-anchor="middle">is</text>
+    <rect class="sx-box" x="12" y="86" width="38" height="21" rx="4"/><text class="sx-s" x="31" y="101" text-anchor="middle">test</text>
+    <rect class="sx-box" x="12" y="113" width="38" height="21" rx="4"/><text class="sx-s" x="31" y="128" text-anchor="middle">.</text>
+  </g>
+  <g>
+    <!-- word vectors and position signal -->
+    <text class="sx-t" x="87" y="20" text-anchor="middle">Vectors</text>
+    <rect class="sx-cell sx-cell-0" x="66" y="37" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-1" x="76" y="37" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-1" x="86" y="37" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-0" x="96" y="37" width="10" height="11" rx="0"/>
+    <rect class="sx-cell sx-cell-2" x="66" y="64" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-1" x="76" y="64" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-2" x="86" y="64" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-2" x="96" y="64" width="10" height="11" rx="0"/>
+    <rect class="sx-cell sx-cell-1" x="66" y="91" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-1" x="76" y="91" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-0" x="86" y="91" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-1" x="96" y="91" width="10" height="11" rx="0"/>
+    <rect class="sx-cell sx-cell-0" x="66" y="118" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-1" x="76" y="118" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-1" x="86" y="118" width="10" height="11" rx="0"/><rect class="sx-cell sx-cell-0" x="96" y="118" width="10" height="11" rx="0"/>
+    <path class="sx-a" d="M64 152L65.5 149.5L67 147.5L68.5 146.2L70 146.1L71.5 147L73 148.8L74.5 151.1L76 153.7L77.5 155.9L79 157.5L80.5 158L82 157.5L83.5 155.9L85 153.7L86.5 151.1L88 148.8L89.5 147L91 146.1L92.5 146.2L94 147.5L95.5 149.5L97 152L98.5 154.5L100 156.5L101.5 157.8L103 157.9L104.5 157L106 155.2L107.5 152.9"/>
+    <text class="sx-s" x="84" y="178" text-anchor="middle">+ position</text>
+  </g>
+  <g>
+    <!-- four encoder blocks -->
+    <path class="sx-arrow" d="M110 84H126" marker-end="url(#sx-matlab-transformer-arrow)"/>
+    <text class="sx-t" x="176" y="20" text-anchor="middle">4 encoders</text>
+    <rect class="sx-node" x="148" y="46.2" width="76" height="94" rx="5"/>
+    <rect class="sx-node" x="142" y="40.8" width="76" height="94" rx="5"/>
+    <rect class="sx-node" x="136" y="35.4" width="76" height="94" rx="5"/>
+    <rect class="sx-box" x="130" y="30" width="76" height="94" rx="5"/>
+    <circle class="sx-fill" cx="142" cy="48" r="2.6"/><circle class="sx-fill" cx="194" cy="48" r="2.6"/>
+    <circle class="sx-fill" cx="142" cy="66" r="2.6"/><circle class="sx-fill" cx="194" cy="66" r="2.6"/>
+    <circle class="sx-fill" cx="142" cy="84" r="2.6"/><circle class="sx-fill" cx="194" cy="84" r="2.6"/>
+    <circle class="sx-fill" cx="142" cy="102" r="2.6"/><circle class="sx-fill" cx="194" cy="102" r="2.6"/>
+    <path class="sx-a" d="M145 48C162 48 174 84 191 84M145 66C162 66 174 48 191 48"/>
+    <path class="sx-l" d="M145 84C162 84 174 102 191 102M145 102C162 102 174 48 191 48M145 48C162 48 174 66 191 66M145 66C162 66 174 84 191 84"/>
+  </g>
+  <g>
+    <!-- classifier -->
+    <path class="sx-arrow" d="M226 84H242" marker-end="url(#sx-matlab-transformer-arrow)"/>
+    <text class="sx-t" x="266" y="20" text-anchor="middle">Classifier</text>
+    <path class="sx-soft" d="M248 44L282 62V106L248 124z"/>
+    <path class="sx-l" d="M259 50V118M271 56V112"/>
+  </g>
+  <g>
+    <!-- example categories -->
+    <path class="sx-arrow" d="M284 84H302" marker-end="url(#sx-matlab-transformer-arrow)"/>
+    <text class="sx-t" x="328" y="20" text-anchor="middle">Tags</text>
+    <g class="sx-c4-g"><rect class="sx-c4" x="308" y="32" width="40" height="21" rx="4"/><text class="sx-s" x="328" y="47" text-anchor="middle">This</text></g>
+    <g class="sx-c2-g"><rect class="sx-c2" x="308" y="59" width="40" height="21" rx="4"/><text class="sx-s" x="328" y="74" text-anchor="middle">is</text></g>
+    <g class="sx-c1-g"><rect class="sx-c1" x="308" y="86" width="40" height="21" rx="4"/><text class="sx-s" x="328" y="101" text-anchor="middle">test</text></g>
+    <g class="sx-c4-g"><rect class="sx-c4" x="308" y="113" width="40" height="21" rx="4"/><text class="sx-s" x="328" y="128" text-anchor="middle">.</text></g>
+  </g>
+  <g>
+    <!-- training -->
+    <path class="sx-arrow sx-dash" d="M266 122V160H178V146" marker-end="url(#sx-matlab-transformer-arrow)"/>
+    <text class="sx-s" x="222" y="178" text-anchor="middle">training gradients</text>
+  </g>
+  <g>
+    <!-- legend -->
+    <text class="sx-t" x="12" y="207">Example labels</text>
+    <rect class="sx-c1" x="12" y="217" width="14" height="14" rx="3"/><text class="sx-s" x="33" y="229">noun</text>
+    <rect class="sx-c2" x="86" y="217" width="14" height="14" rx="3"/><text class="sx-s" x="107" y="229">verb</text>
+    <rect class="sx-c3" x="158" y="217" width="14" height="14" rx="3"/><text class="sx-s" x="179" y="229">adj/adv</text>
+    <rect class="sx-c4" x="250" y="217" width="14" height="14" rx="3"/><text class="sx-s" x="271" y="229">other</text>
+  </g>
+</svg>

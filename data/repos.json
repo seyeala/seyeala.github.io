@@ -26,7 +26,7 @@
     {
       "slug": "other",
       "label": "Other projects",
-      "blurb": "Side projects outside the lab's core research, including engineering-design and market-analysis code."
+      "blurb": "Projects outside the groups above, including engineering-design and market-analysis code."
     }
   ],
   "repos": [
@@ -73,11 +73,12 @@
     {
       "name": "autonomus_data_collection_setup_fatigue_pressure_chamber_",
       "url": "https://github.com/seyeala/autonomus_data_collection_setup_fatigue_pressure_chamber_",
-      "title": "Fatigue pressure-chamber data-collection setup",
-      "description": "SolidWorks parts and assembly for a fatigue pressure-chamber test setup, with Python (OpenCV) scripts that capture camera images at set intervals during pressure cycling and convert image sequences to video.",
+      "title": "Nitinol fatigue pressure-chamber rig",
+      "description": "Camera software and CAD for a pressure-chamber fatigue setup used in our nitinol work. Python (OpenCV) scripts save camera images at a chosen interval, name each file with the sample, maximum pressure and estimated cycle count, and turn the images into a video. Includes SolidWorks parts and an assembly of the equipment board.",
       "category": "research",
       "language": "Python",
       "topics": [
+        "nitinol",
         "fatigue testing",
         "pressure chamber",
         "image acquisition",
@@ -85,7 +86,7 @@
         "OpenCV"
       ],
       "updated": "2026-05-31",
-      "featured": false,
+      "featured": true,
       "relatedPublication": null,
       "hasReadme": true,
       "quality": "small"
@@ -107,6 +108,26 @@
       "updated": "2026-08-28",
       "featured": false,
       "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "HX_Mooney_Rivlin-CurevFit",
+      "url": "https://github.com/seyeala/HX_Mooney_Rivlin-CurevFit",
+      "title": "Mooney-Rivlin parameter curve fitting",
+      "description": "The curve-fitting code named in the HardwareX paper: a Colab notebook that fits the two Mooney-Rivlin constants to uniaxial and planar stress-strain data together, using TensorFlow.",
+      "category": "ml-methods",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "Mooney-Rivlin",
+        "curve fitting",
+        "TensorFlow",
+        "hyperelasticity"
+      ],
+      "updated": "2024-06-21",
+      "featured": true,
+      "relatedPublication": "10.1016/j.ohx.2024.e00608",
+      "isPaperCode": true,
       "hasReadme": true,
       "quality": "small"
     },
@@ -171,25 +192,6 @@
       "quality": "small"
     },
     {
-      "name": "HX_Mooney_Rivlin-CurevFit",
-      "url": "https://github.com/seyeala/HX_Mooney_Rivlin-CurevFit",
-      "title": "Mooney-Rivlin parameter curve fitting",
-      "description": "Colab notebook that fits Mooney-Rivlin parameters to uniaxial and planar stress-strain data using TensorFlow.",
-      "category": "ml-methods",
-      "language": "Jupyter Notebook",
-      "topics": [
-        "Mooney-Rivlin",
-        "curve fitting",
-        "TensorFlow",
-        "hyperelasticity"
-      ],
-      "updated": "2024-06-21",
-      "featured": false,
-      "relatedPublication": null,
-      "hasReadme": true,
-      "quality": "small"
-    },
-    {
       "name": "rag-t5-maxlora",
       "url": "https://github.com/seyeala/rag-t5-maxlora",
       "title": "RAG-T5-MaxLoRA: LoRA/QLoRA fine-tuning and evaluation",
@@ -204,7 +206,7 @@
         "PEFT"
       ],
       "updated": "2026-09-28",
-      "featured": true,
+      "featured": false,
       "relatedPublication": null,
       "hasReadme": true,
       "quality": "substantial"
@@ -224,7 +226,7 @@
         "alignment training"
       ],
       "updated": "2024-05-10",
-      "featured": true,
+      "featured": false,
       "relatedPublication": null,
       "hasReadme": true,
       "quality": "small"
@@ -244,7 +246,7 @@
         "Temporal"
       ],
       "updated": "2026-12-18",
-      "featured": false,
+      "featured": true,
       "relatedPublication": null,
       "hasReadme": true,
       "quality": "substantial"
@@ -367,7 +369,7 @@
       "name": "MECH-ENG-DNA",
       "url": "https://github.com/seyeala/MECH-ENG-DNA",
       "title": "MECH-ENG-DNA: beam wall-mount design with traceable verification",
-      "description": "Development-stage engineering project for a wall-mounted aluminium beam with 3D-printed brackets, keeping requirements, CAD, meshes, finite-element runs, source evidence and automated checks together under a documented assurance framework. The README states it is not an engineering release.",
+      "description": "Development-stage engineering project for a wall-mounted aluminum beam with 3D-printed brackets, keeping requirements, CAD, meshes, finite-element runs, source evidence and automated checks together under a documented assurance framework. The README states it is not an engineering release.",
       "category": "other",
       "language": "Python",
       "topics": [
@@ -378,7 +380,7 @@
         "CAD"
       ],
       "updated": "2026-12-20",
-      "featured": false,
+      "featured": true,
       "relatedPublication": null,
       "hasReadme": true,
       "quality": "substantial"

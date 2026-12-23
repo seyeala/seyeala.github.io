@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="../../css/site.css"?>
+<?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labelledby="sx-rubber-models-title sx-rubber-models-desc">
+  <title id="sx-rubber-models-title">Schematic: Rubber material testing and model fitting</title>
+  <desc id="sx-rubber-models-desc">A 3D-printed rig with a load cell and camera, described in the HardwareX paper, stretches a narrow strip (uniaxial test) and a wide sheet (planar test). Both datasets feed one fit that finds a shared pair of constants, C1 and C2. A plot then compares the measured points with the model curves for both tests.</desc>
+  <defs>
+    <marker id="sx-rubber-models-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="sx-head" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g>
+    <!-- test rig -->
+    <text class="sx-t" x="12" y="20">3D-printed rig</text>
+    <path class="sx-l" d="M20 122V30H78V122"/>
+    <rect class="sx-node" x="12" y="120" width="74" height="7" rx="2"/>
+    <rect class="sx-box" x="38" y="34" width="22" height="13" rx="3"/>
+    <path class="sx-l" d="M49 47V54"/>
+    <rect class="sx-node" x="41" y="54" width="16" height="7" rx="2"/>
+    <rect class="sx-soft" x="45" y="61" width="8" height="34" rx="1"/>
+    <rect class="sx-node" x="41" y="95" width="16" height="7" rx="2"/>
+    <path class="sx-l" d="M49 102V120"/>
+    <circle class="sx-dot" cx="49" cy="70" r="1.8"/>
+    <circle class="sx-dot" cx="49" cy="86" r="1.8"/>
+    <path class="sx-a sx-dash" d="M88 78L56 70M88 78L56 86"/>
+    <path class="sx-node" d="M94 73l-6-3v16l6-3z"/>
+    <rect class="sx-box" x="94" y="68" width="18" height="20" rx="3"/>
+    <text class="sx-s" x="12" y="146">as described in the</text>
+    <text class="sx-s" x="12" y="163">HardwareX paper</text>
+  </g>
+  <g>
+    <!-- uniaxial test -->
+    <path class="sx-arrow" d="M118 78H146" marker-end="url(#sx-rubber-models-arrow)"/>
+    <text class="sx-t" x="184" y="20" text-anchor="middle">Uniaxial</text>
+    <path class="sx-arrow" d="M184 40V27" marker-end="url(#sx-rubber-models-arrow)"/>
+    <rect class="sx-node" x="168" y="40" width="32" height="9" rx="2"/>
+    <rect class="sx-soft" x="176" y="49" width="16" height="58" rx="1"/>
+    <rect class="sx-node" x="168" y="107" width="32" height="9" rx="2"/>
+    <circle class="sx-dot" cx="184" cy="64" r="2.6"/>
+    <circle class="sx-dot" cx="184" cy="92" r="2.6"/>
+  </g>
+  <g>
+    <!-- planar test -->
+    <text class="sx-t" x="292" y="20" text-anchor="middle">Planar</text>
+    <path class="sx-arrow" d="M292 40V27" marker-end="url(#sx-rubber-models-arrow)"/>
+    <rect class="sx-node" x="242" y="40" width="100" height="9" rx="2"/>
+    <rect class="sx-soft" x="246" y="49" width="92" height="58" rx="1"/>
+    <rect class="sx-node" x="242" y="107" width="100" height="9" rx="2"/>
+    <circle class="sx-dot" cx="292" cy="64" r="2.6"/>
+    <circle class="sx-dot" cx="292" cy="92" r="2.6"/>
+  </g>
+  <g>
+    <!-- shared fit -->
+    <path class="sx-arrow" d="M184 118V148" marker-end="url(#sx-rubber-models-arrow)"/>
+    <path class="sx-arrow" d="M292 118V148" marker-end="url(#sx-rubber-models-arrow)"/>
+    <rect class="sx-soft" x="168" y="154" width="140" height="46" rx="8"/>
+    <text class="sx-t" x="238" y="173" text-anchor="middle">One shared fit</text>
+    <text class="sx-s" x="238" y="191" text-anchor="middle">constants C1, C2</text>
+  </g>
+  <g>
+    <!-- comparison plot -->
+    <path class="sx-arrow" d="M190 202V212" marker-end="url(#sx-rubber-models-arrow)"/>
+    <rect class="sx-box" x="122" y="218" width="126" height="72" rx="6"/>
+    <path class="sx-l" d="M132 226V280H240"/>
+    <path class="sx-a" d="M132 280L136 277.7L140 275.5L144 273.3L148 271.1L152 269L156 267L160 265L164 263L168 261.1L172 259.2L176 257.4L180 255.6L184 253.8L188 252.1L192 250.4L196 248.8L200 247.1L204 245.5L208 244L212 242.4L216 240.9L220 239.4L224 238L228 236.5L232 235.1L236 233.7"/>
+    <path class="sx-l sx-thick sx-dash" d="M132 280L136 278.3L140 276.6L144 274.9L148 273.3L152 271.7L156 270.1L160 268.6L164 267.1L168 265.6L172 264.1L176 262.7L180 261.3L184 259.9L188 258.6L192 257.2L196 255.9L200 254.6L204 253.4L208 252.1L212 250.9L216 249.7L220 248.5L224 247.3L228 246.1L232 245L236 243.9"/>
+    <circle class="sx-dot" cx="146.5" cy="273.3" r="2.6"/>
+    <circle class="sx-dot" cx="163.3" cy="261.6" r="2.6"/>
+    <circle class="sx-dot" cx="180.2" cy="257.1" r="2.6"/>
+    <circle class="sx-dot" cx="197" cy="247.1" r="2.6"/>
+    <circle class="sx-dot" cx="213.9" cy="243.5" r="2.6"/>
+    <circle class="sx-dot" cx="228.4" cy="235" r="2.6"/>
+    <circle class="sx-fill" cx="146.5" cy="272.5" r="2.6"/>
+    <circle class="sx-fill" cx="163.3" cy="269.1" r="2.6"/>
+    <circle class="sx-fill" cx="180.2" cy="259.6" r="2.6"/>
+    <circle class="sx-fill" cx="197" cy="256.8" r="2.6"/>
+    <circle class="sx-fill" cx="213.9" cy="248.5" r="2.6"/>
+    <circle class="sx-fill" cx="228.4" cy="247.4" r="2.6"/>
+    <text class="sx-tag" x="256" y="232">Planar</text>
+    <text class="sx-s" x="256" y="254.3">Uniaxial</text>
+    <text class="sx-t" x="12" y="238">Comparison</text>
+    <text class="sx-s" x="12" y="257">dots: measured</text>
+    <text class="sx-s" x="12" y="275">lines: model</text>
+  </g>
+</svg>

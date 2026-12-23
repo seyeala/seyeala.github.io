@@ -100,4 +100,66 @@
 }
 @media print {
   .repo-group--other > .repo-grid { display: grid !important; }
+  .btn--primary { background: none; border: 1px solid #000; color: #000; }
 }
+
+/* Featured projects ------------------------------------------------------- */
+.sw-hero-links { margin-top: var(--space-5); }
+.project-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.project-grid__item { display: flex; min-width: 0; margin: 0; }
+@media (min-width: 48rem) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.project-row__title { margin: var(--space-7) 0 var(--space-4); font-size: var(--fs-xl); }
+.project { flex: 1 1 auto; min-width: 0; scroll-margin-top: var(--space-2); }
+.project:target { border-color: var(--accent); }
+.project__media {
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-5);
+  padding: var(--space-5) var(--space-4);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.project__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
+.project__head .card__title { margin: 0; }
+.project__head .badge { margin-top: 0.15rem; }
+.project__points { margin: 0 0 var(--space-4); padding-left: 1.1rem; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.55; }
+.project__points li::marker { color: var(--accent); }
+.project__tools { margin-bottom: var(--space-4); }
+.project__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border); font-size: var(--fs-sm); }
+.project-grid--small .schematic { max-width: 23rem; }
+.project-grid--small .card__title { font-size: var(--fs-md); }
+.project-grid--small .card__text { font-size: var(--fs-sm); }
+@media (max-width: 55.99rem) {
+  .project__media { padding: var(--space-4) 0.25rem; }
+}
+
+/* Schematics (assets/img/projects/*.svg, inlined): one drawing language, tokens only.
+   All drawings use a 360-unit-wide canvas and one text size. */
+.schematic { display: block; width: 100%; max-width: 27.5rem; height: auto; margin-inline: auto; font-family: var(--font-sans); }
+.schematic text { font-size: 13px; letter-spacing: -0.005em; }
+.sx-t { font-weight: 650; fill: var(--text); }
+.sx-s { font-weight: 450; fill: var(--text-muted); }
+.sx-tag { font-weight: 600; fill: var(--accent); }
+.sx-l, .sx-a, .sx-arrow, .sx-faint { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sx-l, .sx-arrow { stroke: var(--text-muted); }
+.sx-a { stroke: var(--accent); }
+.sx-faint { stroke: var(--accent); stroke-opacity: 0.75; }
+.sx-head, .sx-fill { fill: var(--text-muted); }
+.sx-dot { fill: var(--accent); }
+.sx-faintdot { fill: var(--accent); fill-opacity: 0.75; }
+.sx-box, .sx-soft, .sx-node, .sx-c1, .sx-c2, .sx-c3, .sx-c4 { stroke-width: 1.5; stroke-linejoin: round; }
+.sx-box, .sx-c4 { fill: var(--surface); stroke: var(--text-muted); stroke-opacity: 0.75; }
+.sx-soft, .sx-c2 { fill: var(--accent-soft); stroke: var(--accent); stroke-opacity: 0.75; }
+.sx-node { fill: var(--bg-subtle); stroke: var(--text-muted); }
+.sx-solid, .sx-c1 { fill: var(--accent-solid); stroke: none; }
+.sx-c3 { fill: var(--text-muted); stroke: none; }
+.sx-c1-g .sx-s { fill: var(--on-accent); }
+.sx-c2-g .sx-s, .sx-c4-g .sx-s { fill: var(--text); }
+.sx-thick { stroke-width: 2; }
+.sx-fine { stroke-width: 1; }
+.sx-cell { stroke: var(--text-muted); stroke-width: 1; }
+.sx-cell-0 { fill: var(--surface); }
+.sx-cell-1 { fill: var(--border); }
+.sx-cell-2 { fill: var(--border-strong); }
+.sx-dash { stroke-dasharray: 4 4; }

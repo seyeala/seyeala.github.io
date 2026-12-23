@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="../../css/site.css"?>
+<?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labeledby="sx-nitinol-fatigue-title sx-nitinol-fatigue-desc">
+  <title id="sx-nitinol-fatigue-title">Schematic: Nitinol fatigue pressure-chamber rig</title>
+  <desc id="sx-nitinol-fatigue-desc">A camera views a sample in a pressure chamber. A timed capture script combines the camera images with settings typed in by the operator and saves images labeled with sample, pressure and estimated cycle count. A second script joins the images into a video.</desc>
+  <defs>
+    <marker id="sx-nitinol-fatigue-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="sx-head" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g>
+    <!-- chamber -->
+    <text class="sx-t" x="12" y="20">Pressure chamber</text>
+    <rect class="sx-box" x="18" y="38" width="114" height="64" rx="18"/>
+    <rect class="sx-node" x="30" y="30" width="8" height="80" rx="2"/>
+    <rect class="sx-node" x="112" y="30" width="8" height="80" rx="2"/>
+    <rect class="sx-soft" x="48" y="48" width="54" height="44" rx="8"/>
+    <rect class="sx-solid" x="60" y="64" width="30" height="12" rx="4"/>
+    <text class="sx-s" x="75" y="128" text-anchor="middle">sample inside</text>
+  </g>
+  <g>
+    <!-- camera -->
+    <text class="sx-t" x="217" y="20" text-anchor="middle">Camera</text>
+    <path class="sx-a sx-dash" d="M190 70L106 50M190 70L106 90"/>
+    <path class="sx-node" d="M202 60l-10-5v30l10-5z"/>
+    <rect class="sx-box" x="202" y="50" width="44" height="40" rx="6"/>
+    <circle class="sx-node" cx="231" cy="70" r="8"/>
+    <path class="sx-l" d="M210 50v-6h14v6"/>
+  </g>
+  <g>
+    <!-- settings typed in by the operator -->
+    <text class="sx-t" x="348" y="20" text-anchor="end">Test settings</text>
+    <rect class="sx-box" x="252" y="28" width="96" height="72" rx="6"/>
+    <text class="sx-s" x="262" y="48">sample</text>
+    <text class="sx-s" x="262" y="68">pressure</text>
+    <text class="sx-s" x="262" y="88">cycle period</text>
+  </g>
+  <g>
+    <!-- timed capture -->
+    <path class="sx-arrow" d="M218 92V134" marker-end="url(#sx-nitinol-fatigue-arrow)"/>
+    <path class="sx-arrow" d="M306 102V163H252" marker-end="url(#sx-nitinol-fatigue-arrow)"/>
+    <text class="sx-s" x="260" y="181">typed in</text>
+    <rect class="sx-box" x="188" y="140" width="60" height="46" rx="6"/>
+    <circle class="sx-node" cx="218" cy="163" r="15"/>
+    <path class="sx-a" d="M218 153V163l7 4"/>
+    <text class="sx-t" x="176" y="159" text-anchor="end">Timed capture</text>
+    <text class="sx-s" x="176" y="177" text-anchor="end">estimates cycle count</text>
+  </g>
+  <g>
+    <!-- labeled images -->
+    <path class="sx-arrow" d="M218 188V210" marker-end="url(#sx-nitinol-fatigue-arrow)"/>
+    <rect class="sx-box" x="197" y="216" width="58" height="40" rx="4"/>
+    <rect class="sx-box" x="192" y="221" width="58" height="40" rx="4"/>
+    <rect class="sx-box" x="187" y="226" width="58" height="40" rx="4"/>
+    <rect class="sx-solid" x="209" y="236" width="14" height="14" rx="4"/>
+    <path class="sx-l" d="M193 258H239"/>
+    <text class="sx-t" x="176" y="241" text-anchor="end">Labeled images</text>
+    <text class="sx-s" x="176" y="259" text-anchor="end">sample, pressure, cycle</text>
+  </g>
+  <g>
+    <!-- video -->
+    <path class="sx-arrow" d="M258 243H280" marker-end="url(#sx-nitinol-fatigue-arrow)"/>
+    <rect class="sx-box" x="286" y="218" width="62" height="48" rx="6"/>
+    <path class="sx-l" d="M292 224h4m6 0h4m6 0h4m6 0h4m6 0h4M292 260h4m6 0h4m6 0h4m6 0h4m6 0h4"/>
+    <path class="sx-solid" d="M310 233l16 9-16 9z"/>
+    <text class="sx-t" x="348" y="286" text-anchor="end">Video</text>
+  </g>
+</svg>

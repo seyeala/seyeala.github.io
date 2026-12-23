@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="../../css/site.css"?>
+<?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labelledby="sx-phantom-bench-title sx-phantom-bench-desc">
+  <title id="sx-phantom-bench-title">Schematic: Tissue-phantom test bench</title>
+  <desc id="sx-phantom-bench-desc">A waveform file drives a National Instruments output connected to a tissue-phantom setup. Sensor voltages are read by a National Instruments input, a PicoScope captures echoes, and all logs and captures are saved in one run folder with timestamps.</desc>
+  <defs>
+    <marker id="sx-phantom-bench-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="sx-head" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g>
+    <!-- waveform file -->
+    <text class="sx-t" x="12" y="20">Waveform</text>
+    <rect class="sx-box" x="12" y="28" width="92" height="42" rx="6"/>
+    <path class="sx-a" d="M20 49L22 45.1L24 41.6L26 39L28 37.4L30 37L32 38L34 40.2L36 43.3L38 47L40 51L42 54.7L44 57.8L46 60L48 61L50 60.6L52 59L54 56.4L56 52.9L58 49L60 45.1L62 41.6L64 39L66 37.4L68 37L70 38L72 40.2L74 43.3L76 47L78 51L80 54.7L82 57.8L84 60L86 61L88 60.6L90 59L92 56.4L94 52.9L96 49"/>
+  </g>
+  <g>
+    <!-- NI output -->
+    <path class="sx-arrow" d="M58 72V90" marker-end="url(#sx-phantom-bench-arrow)"/>
+    <text class="sx-t" x="12" y="107">NI output</text>
+    <rect class="sx-box" x="12" y="114" width="92" height="46" rx="6"/>
+    <path class="sx-l" d="M22 126H72M22 137H72M22 148H52"/>
+    <circle class="sx-node" cx="90" cy="126" r="3"/>
+    <circle class="sx-node" cx="90" cy="137" r="3"/>
+    <circle class="sx-node" cx="90" cy="148" r="3"/>
+  </g>
+  <g>
+    <!-- phantom setup: the repo does not say what the output voltage drives -->
+    <path class="sx-arrow" d="M106 137H134" marker-end="url(#sx-phantom-bench-arrow)"/>
+    <text class="sx-t" x="178" y="82" text-anchor="middle">Phantom setup</text>
+    <path class="sx-soft" d="M152 98C164 90 196 91 208 98C220 104 220 116 219 136C219 160 219 172 206 178C190 184 164 184 150 178C137 172 138 158 138 136C138 116 140 104 152 98Z"/>
+    <path class="sx-faint" d="M150 116C164 109 192 109 207 116M150 160C164 167 192 167 207 160"/>
+    <circle class="sx-faintdot" cx="164" cy="132" r="2"/>
+    <circle class="sx-faintdot" cx="190" cy="128" r="2"/>
+    <circle class="sx-faintdot" cx="178" cy="147" r="2"/>
+    <circle class="sx-faintdot" cx="200" cy="146" r="2"/>
+    <circle class="sx-faintdot" cx="158" cy="150" r="2"/>
+  </g>
+  <g>
+    <!-- NI input -->
+    <path class="sx-arrow" d="M220 122H238V52H252" marker-end="url(#sx-phantom-bench-arrow)"/>
+    <text class="sx-t" x="256" y="20">NI input</text>
+    <rect class="sx-box" x="256" y="28" width="84" height="48" rx="6"/>
+    <path class="sx-a" d="M264 59.3L267 56.8L270 54L273 51.2L276 48.3L279 45.7L282 43.3L285 41.4L288 40L291 39.2L294 39L297 39.5L300 40.5L303 42.2L306 44.3L309 46.8L312 49.5L315 52.4L318 55.2L321 57.9L324 60.3L327 62.3L330 63.8"/>
+    <text class="sx-s" x="256" y="94">voltage</text>
+  </g>
+  <g>
+    <!-- PicoScope -->
+    <path class="sx-arrow" d="M220 150H252" marker-end="url(#sx-phantom-bench-arrow)"/>
+    <text class="sx-t" x="256" y="122">PicoScope</text>
+    <rect class="sx-box" x="256" y="130" width="84" height="46" rx="6"/>
+    <path class="sx-a" d="M264 153L264.7 153L265.4 153L266.1 153L266.8 152.9L267.5 152.9L268.2 153L268.9 153.6L269.6 154.2L270.3 153.3L271 150.3L271.7 147.8L272.4 150.6L273.1 159.1L273.8 165.5L274.5 160.5L275.2 145.9L275.9 136.2L276.6 141.9L277.3 156.8L278 165.5L278.7 161.7L279.4 152.6L280.1 147.9L280.8 149.4L281.5 152.6L282.2 154.1L282.9 153.8L283.6 153.2L284.3 152.9L285 152.9L285.7 153L286.4 153L287.1 153L287.8 153L288.5 153L289.2 153L289.9 153L290.6 153L291.3 153.1L292 153.1L292.7 153.1L293.4 152.6L294.1 152.1L294.8 152.4L295.5 154.3L296.2 156.2L296.9 155.4L297.6 150.9L298.3 146.4L299 147.7L299.7 154.5L300.4 160.3L301.1 159.2L301.8 153.1L302.5 148.5L303.2 149.1L303.9 152.4L304.6 154.5L305.3 154.4L306 153.3L306.7 152.7L307.4 152.7L308.1 152.9L308.8 153L309.5 153L310.2 153L310.9 153L311.6 153L312.3 152.9L313 153L313.7 153.3L314.4 153.5L315.1 153.2L315.8 152.1L316.5 151.2L317.2 152L317.9 154.6L318.6 156.5L319.3 155.3L320 151.7L320.7 149.2L321.4 150.4L322.1 153.4L322.8 155.2L323.5 154.6L324.2 153.1L324.9 152.3L325.6 152.5L326.3 152.9L327 153.1L327.7 153.1L328.4 153L329.1 153L329.8 153L330.5 153L331.2 153L331.9 153"/>
+    <text class="sx-s" x="256" y="194">echo capture</text>
+  </g>
+  <g>
+    <!-- run folder -->
+    <path class="sx-arrow" d="M40 162V254H128" marker-end="url(#sx-phantom-bench-arrow)"/>
+    <text class="sx-s" x="52" y="272">output log</text>
+    <path class="sx-arrow" d="M340 52H352V254H232" marker-end="url(#sx-phantom-bench-arrow)"/>
+    <path class="sx-arrow" d="M298 200V254"/>
+    <text class="sx-s" x="348" y="272" text-anchor="end">input log, echoes</text>
+    <path class="sx-box" d="M134 224q0-6 6-6h20l7 8h53q6 0 6 6v44q0 6-6 6h-80q-6 0-6-6z"/>
+    <text class="sx-t" x="180" y="247" text-anchor="middle">Run folder</text>
+    <circle class="sx-node" cx="180" cy="264" r="9"/>
+    <path class="sx-l" d="M180 258.5V264l4 2.5"/>
+  </g>
+</svg>

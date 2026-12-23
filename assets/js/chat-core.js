@@ -3,7 +3,8 @@
 
    What this file does
    - Declares a TOOL REGISTRY over the site's own data files
-     (data/publications.json, data/repos.json, data/site.json). Each tool has
+     (data/publications.json, data/repos.json, data/projects.json,
+     data/site.json). Each tool has
      a name, a description, JSON-schema parameters and a run() function, the
      same shape LLM function-calling APIs use, so a future backend model can
      call the very same tools.
@@ -58,6 +59,7 @@
   var PAGES = {
     publications: 'publications.html',
     software: 'software.html',
+    projects: 'software.html#projects',
     lab: 'lab.html',
     team: 'lab.html#team',
     facilities: 'lab.html#facilities',
@@ -180,9 +182,20 @@
 
   function loadData() {
     if (!dataPromise) {
-      dataPromise = Promise.all([fetchJson('publications.json'), fetchJson('repos.json'), fetchJson('site.json')])
+      dataPromise = Promise.all([fetchJson('publications.json'), fetchJson('repos.json'), fetchJson('site.json'),
+        fetchJson('projects.json').catch(function () { return { projects: [] }; })])   /* optional: the rest works without it */
         .then(function (parts) {
-          var data = { publications: parts[0], repos: parts[1], site: parts[2] };
+          var data = { publications: parts[0], repos: parts[1], site: parts[2], projects: parts[3].projects || [] };
+          /* repository name -> featured project (with its position on the Software & ML page) */
+          data.projectByRepo = {};
+          data.projects.forEach(function (p, i) {
+            (p.repos || []).forEach(function (r, j) { data.projectByRepo[r.name] = { project: p, order: i + j / 100 }; });
+          });
+          /* paper DOI -> its code: only the repository marked "isPaperCode" */
+          data.codeByDoi = {};
+          (data.repos.repos || []).forEach(function (r) {
+            if (r.isPaperCode && r.relatedPublication) data.codeByDoi[String(r.relatedPublication).toLowerCase()] = r.url;
+          });
           data.topicLabels = {};
           (data.publications.topics || []).forEach(function (t) { data.topicLabels[t.slug] = t.label; });
           data.categoryLabels = {};
@@ -208,6 +221,7 @@
     });
     (data.publications.topics || []).forEach(function (t) { add(t.label, 5); });
     (data.repos.repos || []).forEach(function (r) { add(r.title); add((r.topics || []).join(' ')); add(r.language); });
+    (data.projects || []).forEach(function (p) { add(p.title); add((p.keywords || []).join(' ')); });
     (data.repos.categories || []).forEach(function (c) { add(c.label, 3); });
     var site = data.site || {};
     ((site.lab || {}).groups || []).forEach(function (g) { add(g.name, 3); add((g.items || []).join(' ')); });
@@ -229,10 +243,11 @@
     'book-chapter': ['book chapter', 'book chapters']
   };
 
-  function pubView(p) {
+  function pubView(p, data) {
     return {
       id: p.id, title: p.title, authors: p.authors || [], venue: p.venue, venueShort: p.venueShort,
-      year: p.year, type: p.type, url: p.url, doi: p.doi || null, topics: p.topics || [],
+      year: p.year, type: p.type, url: p.url, doi: p.doi || null,
+      code: p.code || (p.doi && data.codeByDoi[String(p.doi).toLowerCase()]) || null, topics: p.topics || [],
       featured: !!p.featured, note: p.note || null
     };
   }
@@ -385,20 +400,21 @@
           sort: tokens.length ? 'relevance' : sort,
           pageLinkFiltered: linkable,
           pageQuery: pageQuery,
-          results: pool.slice(0, limit).map(pubView),
+          results: pool.slice(0, limit).map(function (p) { return pubView(p, data); }),
           scholarUrl: data.publications.scholarUrl || null
         };
       }
     },
     {
       name: 'list_repositories',
-      description: 'List public GitHub repositories of the seyeala account that are catalogued on the site, optionally filtered by free text or by category.',
+      description: 'List public GitHub repositories of the seyeala account that are catalogued on the site, optionally filtered by free text or by category. With featured: true, only the repositories of the featured projects.',
       parameters: {
         type: 'object',
         properties: {
           query: { type: 'string', description: 'Free-text search over repository name, title, description, topics and language.' },
           category: { type: 'string', description: 'Category slug.', enum: ['research', 'ml-methods', 'llm', 'teaching', 'other'] },
-          limit: { type: 'integer', description: 'Maximum number of results (default 5).' }
+          featured: { type: 'boolean', description: 'Only repositories of the featured projects, in the order of the Software & ML page.' },
+          limit: { type: 'integer', description: 'Maximum number of results (default 5; all featured ones when featured is set).' }
         },
         additionalProperties: false
       },
@@ -406,7 +422,11 @@
         /* Document-only stubs are hidden, exactly as on the Software & ML page */
         var all = (data.repos.repos || []).filter(function (repo) { return repo.quality !== 'stub'; });
         var tokens = queryTokens(args.query);
+        function projectOf(repo) { return data.projectByRepo[repo.name] || null; }
+        function isFeatured(repo) { return !!projectOf(repo) || (!data.projects.length && repo.featured); }
+        function order(repo) { var p = projectOf(repo); return p ? p.order : 0; }
         var pool = all.slice();
+        if (args.featured) pool = pool.filter(isFeatured);
         if (args.category) pool = pool.filter(function (r) { return r.category === args.category; });
         var pubByDoi = {};
         (data.publications.publications || []).forEach(function (p) { if (p.doi) pubByDoi[String(p.doi).toLowerCase()] = p; });
@@ -417,6 +437,7 @@
             return [
               [tokenise(repo.name + ' ' + repo.title), 6],
               [tokenise((repo.topics || []).join(' ') + ' ' + (repo.language || '')), 5],
+              [tokenise(projectOf(repo) ? projectOf(repo).project.title + ' ' + (projectOf(repo).project.keywords || []).join(' ') : ''), 5],
               [tokenise(data.categoryLabels[repo.category] || ''), 3],
               /* the paper a repository belongs to ("the HardwareX repo") */
               [tokenise(pub ? pub.venue + ' ' + (pub.venueShort || '') + ' ' + pub.title : ''), 3],
@@ -427,9 +448,9 @@
           coverage = r.coverage;
         } else if (!args.category) {
           /* no filter at all: the featured repositories */
-          pool = pool.filter(function (repo) { return repo.featured; });
+          pool = pool.filter(isFeatured).sort(function (a, b) { return order(a) - order(b); });
         }
-        var limit = clampLimit(args.limit, CONFIG.maxResults);
+        var limit = clampLimit(args.limit, args.featured ? pool.length || 1 : CONFIG.maxResults);
         return {
           total: pool.length,
           totalInList: all.length,
@@ -438,12 +459,15 @@
           category: args.category || null,
           categoryLabel: args.category ? (data.categoryLabels[args.category] || args.category) : null,
           featuredOnly: !tokens.length && !args.category,
+          featured: !!args.featured,
           results: pool.slice(0, limit).map(function (repo) {
+            var fp = projectOf(repo);
             return {
               name: repo.name, title: repo.title, url: repo.url, description: repo.description,
               category: repo.category, categoryLabel: data.categoryLabels[repo.category] || repo.category,
               language: repo.language, topics: repo.topics || [], updated: repo.updated,
-              relatedPublication: repo.relatedPublication || null
+              relatedPublication: repo.relatedPublication || null, isPaperCode: !!repo.isPaperCode,
+              project: fp ? { title: fp.project.title, status: fp.project.status || null, url: PAGES.software + '#project-' + fp.project.id } : null
             };
           }),
           profileUrl: data.repos.profileUrl || null
@@ -735,11 +759,12 @@
     equipment: /\b(equipment|facilit(y|ies)|instruments?|printers?|printing|furnace|desiccator|spin coater|lithography|photolithography|ansys|laptops?|computers?|lab layout|capabilit(y|ies))\b/,
     equipmentStrong: /\b(equipment|facilit(y|ies)|instruments?|lab layout|lab|laboratory)\b/,
     labHas: /\b(lab|laboratory)\b.*\b(have|has|own|owns|use|uses|using|used|tools?|machines?|software)\b|\b(have|has|use|uses|using|used|tools?|machines?|software)\b.*\bin (the|his) (lab|laboratory)\b|\b(lab|laboratory) software\b|\bsoftware\b.*\b(lab|laboratory)\b/,
-    people: /\b(team|members?|students?|alumni|alumnus|people|staff|works? (in|with|at)|whos in)\b/,
+    projects: /\bprojects?\b/,
+    people: /\bwho (is|are|works?|else is) (\w+ )?(in|at|part of) (the |your |his |this |dr |alaies )*(lab|laboratory|team|group)\b|\b(team|members?|students?|alumni|alumnus|people|staff|works? (in|with|at)|whos in)\b/,
     aboutPi: /\b(biography|bio|background|education|degrees?|phd from|his phd|postdoc|who is (he|dr|prof|professor|hamid|seyedhamidreza|alaie|the pi)|about (dr|prof|professor|hamid|him)|where did (he|dr|hamid))\b/,
-    contact: /\b(contact|email|e mail|mail|phone|telephone|call|reach|get in touch|join|joining|apply|applying|application|openings?|positions?|opportunit(y|ies)|hiring|recruit\w*|prospective|admission|cv|resume|linkedin|vacanc(y|ies)|google scholar|scholar|researchgate|orcid|profiles?)\b/,
+    contact: /\b(contact|email|e mail|mail|phone|telephone|call|reach|get in touch|join|joining|apply|applying|application|openings?|positions?|opportunit(y|ies)|hiring|recruit\w*|prospective|admission|cv|resume|linkedin|vacanc(y|ies)|(accept|accepting|taking|admitting|seeking|recruiting|looking for|have room for) (on )?((any|new|more|a|ph|d|phd|doctoral|graduate|grad|masters?|undergraduate) )*(students?|applicants?|applications?|candidates?)|google scholar|scholar|researchgate|orcid|profiles?)\b/,
     contactDetail: /\b(contact|email|e mail|mail|phone|telephone|call|reach|get in touch|linkedin)\b/,
-    joining: /\b(join|joining|apply|applying|application|openings?|positions?|opportunit(y|ies)|hiring|recruit\w*|prospective|admission|vacanc(y|ies))\b/,
+    joining: /\b(join|joining|apply|applying|application|openings?|positions?|opportunit(y|ies)|hiring|recruit\w*|prospective|admission|vacanc(y|ies)|(accept|accepting|taking|admitting|seeking|recruiting|looking for|have room for) (on )?((any|new|more|a|ph|d|phd|doctoral|graduate|grad|masters?|undergraduate) )*(students?|applicants?|applications?|candidates?))\b/,
     news: /\b(news|announcements?|updates?|whats new|happening|happened)\b/,
     latest: /\b(latest|recent|recently|newest|most recent)\b/,
     research: /\b(research|areas?|interests?|focus|focuses|overview|disciplines?|work on|working on|works on|stud(y|ies))\b/,
@@ -934,6 +959,17 @@
       }
     }
 
+    /* "featured projects", "nitinol project", "agent project": only when nothing else was asked */
+    if (!calls.length && !is.pubs && !is.citations && !hasYear && RE.projects.test(n) && (!topic || topic === 'machine-learning')) {
+      noiseKeys.push('repositories');
+      var projectQuery = rest(['featured', 'selected', 'highlighted', 'highlights', 'main', 'key', 'latest', 'recent', 'current', 'new', 'research']);
+      if (projectQuery && !(data.projects || []).some(function (p) {
+        var words = tokenise([p.title, (p.keywords || []).join(' '), (p.tools || []).join(' '), (p.repos || []).map(function (r) { return r.name; }).join(' ')].join(' '));
+        return tokenise(projectQuery).every(function (t) { return bestMatch(t, words) > 0; });
+      })) call('list_repositories', { query: projectQuery, limit: limit });
+      else call('list_repositories', { query: projectQuery, featured: true, limit: limit });
+    }
+
     var wantPubs = is.pubs || (!calls.length && (topic || hasYear)) || (is.research && topic);
     var pubQuery = wantPubs ? rest(topicWords) : '';
     /* A citation question with nothing else to look up is answered by the note alone */
@@ -1038,7 +1074,8 @@
         return '<li class="sc-item">' + link(p.url, p.title, 'sc-item__title') +
           '<span class="sc-item__meta">' + authorsHtml(p.authors) + '</span>' +
           '<span class="sc-item__meta"><em>' + esc(p.venue) + '</em>, ' + esc(p.year) +
-          (p.featured ? ' <span class="sc-badge">Selected</span>' : '') + '</span></li>';
+          (p.featured ? ' <span class="sc-badge">Selected</span>' : '') + '</span>' +
+          (p.code ? '<span class="sc-item__meta">' + link(p.code, 'Code on GitHub') + '</span>' : '') + '</li>';
       }).join('');
       /* A filtered link is only offered when the Publications page shows the same set */
       var pageFilter = r.pageLinkFiltered && (r.topic || r.type || r.year || r.yearFrom || r.yearTo || r.pageQuery);
@@ -1069,11 +1106,12 @@
         return '<li class="sc-item">' + link(repo.url, repo.title, 'sc-item__title') +
           '<span class="sc-item__meta">' + meta.join(' · ') + '</span>' +
           '<span class="sc-item__text">' + esc(repo.description) + '</span>' +
-          (repo.relatedPublication ? '<span class="sc-item__meta">Related paper: ' + link('https://doi.org/' + repo.relatedPublication, 'doi:' + repo.relatedPublication) + '</span>' : '') +
+          (repo.project ? '<span class="sc-item__meta">Featured project: ' + link(repo.project.url, repo.project.title) + (repo.project.status ? ' <span class="sc-badge">' + esc(repo.project.status) + '</span>' : '') + '</span>' : '') +
+          (repo.relatedPublication ? '<span class="sc-item__meta">' + (repo.isPaperCode ? 'Code for paper: ' : 'Related paper: ') + link('https://doi.org/' + repo.relatedPublication, 'doi:' + repo.relatedPublication) + '</span>' : '') +
           '</li>';
       }).join('');
       return '<p>' + lead + '</p><ol class="sc-list">' + items + '</ol><p>' +
-        link(PAGES.software, 'All software on the Software & ML page', 'sc-more') + '</p>';
+        (r.featured || r.featuredOnly ? link(PAGES.projects, 'Featured projects, with schematics', 'sc-more') : link(PAGES.software, 'All software on the Software & ML page', 'sc-more')) + '</p>';
     },
 
     lab_equipment: function (r) {

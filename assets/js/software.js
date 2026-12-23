@@ -38,11 +38,12 @@
     });
   }
 
-  /* DOI (lower case) -> repo, from repos.json "relatedPublication" */
+  /* DOI (lower case) -> repo for the "Code" link. Only the repository marked
+     "isPaperCode" counts; "relatedPublication" alone just shows the paper on the card. */
   function codeByDoi(repoData) {
     var map = {};
     ((repoData && repoData.repos) || []).forEach(function (r) {
-      if (r.relatedPublication && r.quality !== 'stub') map[String(r.relatedPublication).toLowerCase()] = r;
+      if (r.isPaperCode && r.relatedPublication && r.quality !== 'stub') map[String(r.relatedPublication).toLowerCase()] = r;
     });
     return map;
   }
@@ -133,7 +134,7 @@
     var footer = '<a class="repo__action" href="' + esc(r.url) + '" rel="noopener"><span class="icon" data-icon="github"></span>View on GitHub</a>';
     if (r.relatedPublication) {
       var pub = pubMap[String(r.relatedPublication).toLowerCase()];
-      var label = pub ? 'Related paper: ' + esc(pub.venueShort || pub.venue) + ' ' + esc(pub.year) : 'Related paper';
+      var label = (r.isPaperCode ? 'Code for paper' : 'Related paper') + (pub ? ': ' + esc(pub.venueShort || pub.venue) + ' ' + esc(pub.year) : '');
       footer += '<a class="repo__action" href="https://doi.org/' + esc(r.relatedPublication) + '" rel="noopener"' + (pub ? ' title="' + esc(pub.title) + '"' : '') + '><span class="icon" data-icon="file"></span>' + label + '</a>';
     }
     return '<li class="repo-grid__item" data-repo="' + esc(r.name) + '" data-category="' + esc(r.category) + '" data-search="' + esc(search) + '">' +

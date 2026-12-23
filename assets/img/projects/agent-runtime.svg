@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="../../css/site.css"?>
+<?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labelledby="sx-agent-runtime-title sx-agent-runtime-desc">
+  <title id="sx-agent-runtime-title">Schematic: Durable AI agent runtime</title>
+  <desc id="sx-agent-runtime-desc">A submitted task is queued in a database. Worker 1 calls the model and tools, saves step 1, and stops during step 2. Worker 2 reads the saved steps, repeats step 2 and completes step 3. A tool marked for approval waits for a person. The result is read back from the database.</desc>
+  <defs>
+    <marker id="sx-agent-runtime-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="sx-head" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g>
+    <!-- model and tools -->
+    <rect class="sx-soft" x="96" y="10" width="178" height="32" rx="8"/>
+    <text class="sx-t" x="185" y="31" text-anchor="middle">Model and tools</text>
+    <path class="sx-arrow" d="M121 46V72" marker-start="url(#sx-agent-runtime-arrow)" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <path class="sx-arrow" d="M185 46V72" marker-start="url(#sx-agent-runtime-arrow)" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <path class="sx-arrow" d="M237 46V130" marker-start="url(#sx-agent-runtime-arrow)" marker-end="url(#sx-agent-runtime-arrow)"/>
+  </g>
+  <g>
+    <!-- worker 1, stopped during step 2 -->
+    <text class="sx-t" x="12" y="91">Worker 1</text>
+    <text class="sx-s" x="12" y="108">stopped</text>
+    <rect class="sx-box" x="96" y="76" width="50" height="34" rx="6"/>
+    <text class="sx-t" x="112" y="98" text-anchor="middle">1</text>
+    <path class="sx-a" d="M126 93l3 3.5 6-7"/>
+    <path class="sx-arrow" d="M148 93H158" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <rect class="sx-box sx-dash" x="160" y="76" width="50" height="34" rx="6"/>
+    <text class="sx-t" x="176" y="98" text-anchor="middle">2</text>
+    <path class="sx-l sx-thick" d="M190 89l8 8m0-8l-8 8"/>
+  </g>
+  <g>
+    <!-- worker 2 repeats step 2 and continues -->
+    <text class="sx-t" x="12" y="149">Worker 2</text>
+    <text class="sx-s" x="12" y="166">takes over</text>
+    <rect class="sx-box" x="160" y="134" width="50" height="34" rx="6"/>
+    <text class="sx-t" x="176" y="156" text-anchor="middle">2</text>
+    <path class="sx-a" d="M190 151l3 3.5 6-7"/>
+    <path class="sx-arrow" d="M212 151H222" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <rect class="sx-box" x="224" y="134" width="50" height="34" rx="6"/>
+    <text class="sx-t" x="240" y="156" text-anchor="middle">3</text>
+    <path class="sx-a" d="M254 151l3 3.5 6-7"/>
+  </g>
+  <g>
+    <!-- approval by a person -->
+    <text class="sx-t" x="320" y="20" text-anchor="middle">Approval</text>
+    <circle class="sx-node" cx="320" cy="44" r="9"/>
+    <path class="sx-node" d="M303 74c0-11 7-17 17-17s17 6 17 17z"/>
+    <path class="sx-a" d="M317 63v7M323 63v7"/>
+    <text class="sx-s" x="320" y="92" text-anchor="middle">if marked</text>
+    <path class="sx-arrow" d="M261 130V66H297" marker-start="url(#sx-agent-runtime-arrow)" marker-end="url(#sx-agent-runtime-arrow)"/>
+  </g>
+  <g>
+    <!-- database -->
+    <path class="sx-box" d="M96 216v46c0 5 40 9 89 9s89-4 89-9v-46z"/>
+    <ellipse class="sx-box" cx="185" cy="216" rx="89" ry="9"/>
+    <text class="sx-t" x="185" y="243" text-anchor="middle">Task database</text>
+    <text class="sx-s" x="185" y="260" text-anchor="middle">queue, saved steps</text>
+  </g>
+  <g>
+    <!-- save and resume -->
+    <path class="sx-arrow" d="M121 112V204" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <path class="sx-arrow" d="M185 204V172" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <path class="sx-arrow" d="M249 170V204" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <text class="sx-s" x="179" y="192" text-anchor="end">resume</text>
+    <text class="sx-s" x="255" y="192">save</text>
+  </g>
+  <g>
+    <!-- task in, result out -->
+    <text class="sx-t" x="12" y="206">Task</text>
+    <path class="sx-box" d="M12 214h26l10 10v38h-36z"/>
+    <path class="sx-l" d="M19 232h20M19 241h20M19 250h12"/>
+    <path class="sx-arrow" d="M52 238H90" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <path class="sx-arrow" d="M278 238H302" marker-end="url(#sx-agent-runtime-arrow)"/>
+    <text class="sx-t" x="329" y="206" text-anchor="middle">Result</text>
+    <path class="sx-box" d="M308 214h30l10 10v38h-40z"/>
+    <path class="sx-l" d="M316 232h22M316 241h22"/>
+    <path class="sx-a" d="M322 252l3 3.5 6-7"/>
+  </g>
+<text class="sx-s" x="180" y="292" text-anchor="middle">A new worker resumes from the last saved step</text>
+</svg>

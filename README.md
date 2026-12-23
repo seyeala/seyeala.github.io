@@ -17,7 +17,7 @@ The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `
 | Home | `index.html` | Biography, research areas, selected publications, software, latest news, opening |
 | Research | `research.html` | Overview figure, five research areas with representative papers, sponsored research, open resources |
 | Publications | `publications.html` | Full list with search, topic / type filters, abstracts, citations and BibTeX |
-| Software & ML | `software.html` | Machine-learning publications and the curated GitHub repositories |
+| Software & ML | `software.html` | Featured projects with schematics, machine-learning publications and the curated GitHub repositories |
 | Lab & Team | `lab.html` | Principal investigator, members, alumni, facilities and equipment |
 | News | `updates.html` | News by year |
 | Join & Contact | `join.html` | Opening, contact details, service, outreach |
@@ -38,6 +38,7 @@ assets/js/chat-core.js       site assistant: tools, router, formatters
 assets/js/chat-widget.js     floating "Ask" launcher
 assets/vendor/deep-chat/     vendored chat web component (MIT)
 assets/img/                  optimised images, favicon, share image
+assets/img/projects/*.svg    schematics of the featured projects
 data/                        the site's content as JSON (see below)
 docs/                        PAGE_TEMPLATE.md (components), CHATBOT.md (assistant and backend)
 tools/prerender.js           optional helper that refreshes the static HTML from data/
@@ -53,13 +54,13 @@ then open <http://localhost:8000/>. A web server is needed (opening the files di
 
 ## Data files and how to update the site
 
-Most content lives in three JSON files. The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
+Most content lives in four JSON files. The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
 
 ```
 node tools/prerender.js
 ```
 
-(needs only Node.js, no packages). It rewrites just the blocks between `<!-- STATIC:… -->` markers. If you skip it the live pages still show the new data; only the no-JavaScript copy is stale.
+(needs only Node.js, no packages). It rewrites just the blocks between `<!-- STATIC:… -->` markers. If you skip it the live pages still show the new data; only the no-JavaScript copy is stale. The exception is the featured projects: they exist only as static HTML, so the script must be run after changing them.
 
 ### Add a publication — `data/publications.json`
 
@@ -93,7 +94,18 @@ Then run `node tools/prerender.js`. The representative papers on `research.html`
 
 ### Add a repository — `data/repos.json`
 
-Add an object to `repos` with `name` (exact GitHub name), `url`, `title`, `description`, `category` (`research`, `ml-methods`, `llm`, `teaching`, `other`), `language`, `topics`, `updated` (`YYYY-MM-DD`), `featured`, and optionally `relatedPublication` (a DOI from `publications.json`; this adds a "Code" link to that paper and a "Related paper" link to the card). `quality: "stub"` hides a repository from the page and from the assistant. Run `node tools/prerender.js`.
+Add an object to `repos` with `name` (exact GitHub name), `url`, `title`, `description`, `category` (`research`, `ml-methods`, `llm`, `teaching`, `other`), `language`, `topics`, `updated` (`YYYY-MM-DD`), `featured`, and optionally `relatedPublication` (a DOI from `publications.json`; this adds a "Related paper" link to the card). Add `"isPaperCode": true` as well only for the one repository that is the code of that paper: it alone supplies the paper's "Code" link on every page and in the assistant. `featured` must be `true` exactly for the repositories used in `data/projects.json`; the script stops with a message if the two files disagree. `quality: "stub"` hides a repository from the page and from the assistant. Run `node tools/prerender.js`.
+
+### Add a featured project — `data/projects.json`
+
+The "Featured projects" section of `software.html` is generated from this file, in file order.
+
+1. Make sure each repository is in `data/repos.json`, and set `"featured": true` there.
+2. Add an object to `projects`: `id` (lower case and hyphens; the card's address becomes `software.html#project-<id>`), `tier` (`main`, or `learning` for the smaller "Learning and teaching" row), `title`, `explanation` (at most about 60 words), `highlights` (two short points), `tools`, `status` (a label such as `"In development"`, or `null`), `repos` (`name`, `url`, `label` for each), `related` (other links: `label`, `url`, `icon`), `keywords` (extra words the assistant should recognise), `schematic` (path of the SVG) and `alt` (a description of the drawing for screen readers).
+3. Draw the schematic as `assets/img/projects/<id>.svg`. Copy an existing one: `viewBox="0 0 360 300"` (240 high for the learning row), text at the shared 13-unit size so it stays readable on phones, the `sx-…` classes from `assets/css/pages/software.css` instead of colours so it follows both themes, and every `id` starting with `sx-<id>-`. Opening the file through the local server shows it with the site's styles.
+4. Run `node tools/prerender.js`. It checks the data, puts the title and `alt` text into the drawing and writes the cards.
+
+To remove a project, delete its object and set `"featured": false` on its repositories.
 
 ### Add a news item — `data/site.json`
 
@@ -128,7 +140,7 @@ Events calendar and peer-review service are intentionally not shown yet; `join.h
 
 ## The assistant (chatbot)
 
-`chatbot.html` and the floating "Ask" button on every page are a chat **front end only**. No AI model and no server are connected. A visitor's question is matched by keyword rules in `assets/js/chat-core.js` to one or more "tools" (search publications, list repositories, lab equipment, people, research overview, contact, news) that read the three data files, and the answer is built from those results. It never states anything that is not in `data/`, and it says so when it cannot answer. The conversation stays in the visitor's browser tab.
+`chatbot.html` and the floating "Ask" button on every page are a chat **front end only**. No AI model and no server are connected. A visitor's question is matched by keyword rules in `assets/js/chat-core.js` to one or more "tools" (search publications, list repositories, lab equipment, people, research overview, contact, news) that read the data files, and the answer is built from those results. It never states anything that is not in `data/`, and it says so when it cannot answer. The conversation stays in the visitor's browser tab.
 
 ### Connecting a backend later
 

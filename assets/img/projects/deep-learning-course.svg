@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="../../css/site.css"?>
+<?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-labelledby="sx-deep-learning-course-title sx-deep-learning-course-desc">
+  <title id="sx-deep-learning-course-title">Schematic: Applied Deep Learning course kit (ME 405)</title>
+  <desc id="sx-deep-learning-course-desc">A phone video of a door is cut into frames, which are split into training, validation and test sets. A new final layer is trained on a frozen, pretrained image network. The model is checked on test images, then used in a phone web app that shows a label, open or closed, and its probability.</desc>
+  <defs>
+    <marker id="sx-deep-learning-course-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="sx-head" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g>
+    <!-- video -->
+    <text class="sx-t" x="35" y="20" text-anchor="middle">Video</text>
+    <rect class="sx-box" x="12" y="28" width="46" height="78" rx="8"/>
+    <path class="sx-l" d="M30 34h10"/>
+    <path class="sx-l" d="M24 86V46H46V86M24 46L37.2 51.6V90L24 86"/>
+    <circle class="sx-dot" cx="35" cy="99" r="2.5"/>
+  </g>
+  <g>
+    <!-- frames -->
+    <path class="sx-arrow" d="M62 58H78" marker-end="url(#sx-deep-learning-course-arrow)"/>
+    <text class="sx-t" x="125" y="20" text-anchor="middle">Frames</text>
+    <rect class="sx-box" x="84" y="28" width="34" height="44" rx="3"/><rect class="sx-l" x="94" y="38" width="14" height="25" rx="0"/><circle class="sx-fill" cx="104.5" cy="50.5" r="1.3"/>
+    <rect class="sx-box" x="107" y="34" width="34" height="44" rx="3"/><path class="sx-l" d="M117 69V44H131V69M117 44L125.4 47.5V71.5L117 69"/>
+    <rect class="sx-box" x="130" y="40" width="34" height="44" rx="3"/><rect class="sx-l" x="140" y="50" width="14" height="25" rx="0"/><circle class="sx-fill" cx="150.5" cy="62.5" r="1.3"/>
+  </g>
+  <g>
+    <!-- split -->
+    <path class="sx-arrow" d="M168 58H196" marker-end="url(#sx-deep-learning-course-arrow)"/>
+    <text class="sx-t" x="272" y="20" text-anchor="middle">Split</text>
+    <rect class="sx-box" x="202" y="28" width="140" height="24" rx="6"/>
+    <text class="sx-s" x="212" y="45">train</text>
+    <rect class="sx-box" x="202" y="56" width="140" height="24" rx="6"/>
+    <text class="sx-s" x="212" y="73">validation</text>
+    <rect class="sx-box" x="202" y="84" width="140" height="24" rx="6"/>
+    <text class="sx-s" x="212" y="101">test</text>
+    <rect class="sx-node" x="318" y="33" width="9" height="14" rx="1"/><rect class="sx-node" x="306" y="33" width="9" height="14" rx="1"/><rect class="sx-node" x="294" y="33" width="9" height="14" rx="1"/><rect class="sx-node" x="282" y="33" width="9" height="14" rx="1"/>
+    <rect class="sx-node" x="318" y="61" width="9" height="14" rx="1"/><rect class="sx-node" x="306" y="61" width="9" height="14" rx="1"/>
+    <rect class="sx-node" x="318" y="89" width="9" height="14" rx="1"/><rect class="sx-node" x="306" y="89" width="9" height="14" rx="1"/>
+  </g>
+  <g>
+    <!-- transfer learning -->
+    <path class="sx-arrow" d="M344 68H350"/>
+    <path class="sx-arrow" d="M344 40H350V118H290V130" marker-end="url(#sx-deep-learning-course-arrow)"/>
+    <text class="sx-t" x="290" y="148" text-anchor="middle">Transfer learning</text>
+    <path class="sx-l" d="M236 180H322"/>
+    <rect class="sx-node" x="236" y="156" width="10" height="48" rx="2"/>
+    <rect class="sx-node" x="252" y="159" width="10" height="42" rx="2"/>
+    <rect class="sx-node" x="268" y="162" width="10" height="36" rx="2"/>
+    <rect class="sx-node" x="284" y="165" width="10" height="30" rx="2"/>
+    <rect class="sx-solid" x="322" y="162" width="14" height="36" rx="2"/>
+    <rect class="sx-box" x="217" y="214" width="12" height="10" rx="2"/>
+    <path class="sx-l" d="M219.7 214v-3a3.3 3.3 0 0 1 6.6 0v3"/>
+    <text class="sx-s" x="256" y="224" text-anchor="middle">frozen</text>
+    <text class="sx-s" x="348" y="224" text-anchor="end">new layer</text>
+  </g>
+  <g>
+    <!-- check on test images -->
+    <path class="sx-arrow" d="M200 96H163V130" marker-end="url(#sx-deep-learning-course-arrow)"/>
+    <text class="sx-t" x="163" y="148" text-anchor="middle">Check</text>
+    <path class="sx-arrow" d="M230 180H192" marker-end="url(#sx-deep-learning-course-arrow)"/>
+    <circle class="sx-box" cx="160" cy="178" r="17"/>
+    <path class="sx-l sx-thick" d="M172 190l10 10"/>
+    <path class="sx-a" d="M155 178l3 3.5 6-7"/>
+  </g>
+  <g>
+    <!-- phone app -->
+    <path class="sx-arrow" d="M138 180H112" marker-end="url(#sx-deep-learning-course-arrow)"/>
+    <text class="sx-t" x="12" y="148">Phone app</text>
+    <rect class="sx-box" x="12" y="156" width="40" height="70" rx="7"/>
+    <path class="sx-l" d="M27 161h10"/>
+    <rect class="sx-node" x="18" y="167" width="28" height="40" rx="2"/>
+    <path class="sx-l" d="M26 198V174H38V198M26 174L33.2 177.36V200.4L26 198"/>
+    <circle class="sx-fill" cx="32" cy="217" r="2.5"/>
+    <text class="sx-s" x="60" y="174">open</text>
+    <rect class="sx-solid" x="60" y="180" width="42" height="6" rx="3"/>
+    <text class="sx-s" x="60" y="206">closed</text>
+    <rect class="sx-node" x="60" y="212" width="14" height="6" rx="3"/>
+  </g>
+</svg>

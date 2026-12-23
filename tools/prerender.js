@@ -4,7 +4,8 @@
 
    The pages ship a static copy of everything the JavaScript renders from
    data/*.json, so the site works without JavaScript and for search engines.
-   After editing data/publications.json, data/repos.json or data/site.json run
+   After editing data/publications.json, data/repos.json, data/projects.json,
+   a drawing in assets/img/projects/ or data/site.json run
 
        node tools/prerender.js
 
@@ -14,11 +15,13 @@
      publications.html  topic chips, type options, the full list, JSON-LD
      index.html         "Selected publications" (featured: true) and latest news
      research.html      every representative-publication row (looked up by DOI)
-     software.html      machine-learning publications and repository cards
+     software.html      featured projects (data/projects.json + SVG drawings),
+                        machine-learning publications and repository cards
      updates.html       news grouped by year
 
    It uses the same render functions as the browser (assets/js/publications.js
-   and assets/js/software.js), so static and live markup cannot drift.
+   and assets/js/software.js), so static and live markup cannot drift. The
+   featured projects exist only as static HTML: they are rendered here.
    No dependencies; needs only Node.js.
    ========================================================================== */
 'use strict';
@@ -34,6 +37,7 @@ var esc = pubsJs.esc;
 
 var pubData = json('data/publications.json');
 var repoData = json('data/repos.json');
+var projectData = json('data/projects.json');
 var site = json('data/site.json');
 var ctx = { topics: pubsJs.topicMap(pubData), code: pubsJs.codeMapFromRepos(repoData) };
 var changed = [];
@@ -132,7 +136,66 @@ update('research.html', function (html) {
 });
 
 /* ---- software.html ------------------------------------------------------- */
+/* data/projects.json must agree with data/repos.json; stop instead of publishing a mismatch */
+function checkProjects() {
+  var repos = {}, chosen = {}, ids = {};
+  repoData.repos.forEach(function (r) { repos[r.name] = r; });
+  projectData.projects.forEach(function (p) {
+    if (!/^[a-z0-9-]+$/.test(p.id) || ids[p.id]) throw new Error('projects.json: bad or repeated id "' + p.id + '"');
+    ids[p.id] = true;
+    if (p.tier !== 'main' && p.tier !== 'learning') throw new Error('projects.json: ' + p.id + ': tier must be "main" or "learning"');
+    p.repos.forEach(function (r) {
+      if (!repos[r.name] || repos[r.name].url !== r.url) throw new Error('projects.json: ' + p.id + ': ' + r.name + ' is not in repos.json with the same URL');
+      chosen[r.name] = true;
+    });
+  });
+  repoData.repos.forEach(function (r) {
+    if (!!r.featured !== !!chosen[r.name]) throw new Error('repos.json: set "featured": ' + !!chosen[r.name] + ' for ' + r.name + ' (it must match projects.json)');
+  });
+}
+
+/* The SVG source, ready to inline: no XML prolog; title and description come from the data */
+function schematicSvg(p) {
+  var svg = read(p.schematic).replace(/^[\s\S]*?(?=<svg)/, '').trim();
+  var seen = {}, prefix = 'sx-' + p.id + '-';
+  (svg.match(/\sid="[^"]*"/g) || []).forEach(function (m) {
+    var id = m.slice(5, -1);
+    if (id.indexOf(prefix) !== 0 || seen[id]) throw new Error(p.schematic + ': id "' + id + '" must be unique and start with ' + prefix);
+    seen[id] = true;
+  });
+  if (!seen[prefix + 'title'] || !seen[prefix + 'desc']) throw new Error(p.schematic + ': needs <title id="' + prefix + 'title"> and <desc id="' + prefix + 'desc">');
+  return svg.replace(/<!--[\s\S]*?-->\s*/g, '')
+    .replace(/(<title[^>]*>)[\s\S]*?(<\/title>)/, function (m, a, b) { return a + esc('Schematic: ' + p.title) + b; })
+    .replace(/(<desc[^>]*>)[\s\S]*?(<\/desc>)/, function (m, a, b) { return a + esc(p.alt) + b; })
+    .replace(/>\s*\n\s*</g, '><');
+}
+
+function projectCard(p, level) {
+  var h = 'h' + level;
+  function out(url, icon, label, cls) {
+    return '<a class="' + cls + '" href="' + esc(url) + '" rel="noopener"><span class="icon" data-icon="' + esc(icon) + '"></span>' + esc(label) +
+      '<span class="visually-hidden"> (' + esc(p.title) + ')</span></a>';
+  }
+  return '<li class="project-grid__item"><article class="card project" id="project-' + esc(p.id) + '" aria-labelledby="project-' + esc(p.id) + '-title">\n' +
+    '<div class="project__media">' + schematicSvg(p) + '</div>\n' +
+    '<div class="project__head"><' + h + ' class="card__title" id="project-' + esc(p.id) + '-title">' + esc(p.title) + '</' + h + '>' +
+    (p.status ? '<span class="badge badge--accent">' + esc(p.status) + '</span>' : '') + '</div>\n' +
+    '<p class="card__text">' + esc(p.explanation) + '</p>\n' +
+    (p.highlights.length ? '<ul class="project__points">' + p.highlights.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>\n' : '') +
+    '<ul class="tag-list project__tools" aria-label="Tools">' + p.tools.map(function (t) { return '<li><span class="tag">' + esc(t) + '</span></li>'; }).join('') + '</ul>\n' +
+    '<div class="project__links">' + p.repos.map(function (r) { return out(r.url, 'github', r.label, 'btn btn--secondary btn--sm'); }).join('') +
+    (p.related || []).map(function (l) { return out(l.url, l.icon || 'external', l.label, 'repo__action'); }).join('') + '</div>\n' +
+    '</article></li>';
+}
+
+function projectsHtml(tier, level) {
+  return projectData.projects.filter(function (p) { return p.tier === tier; }).map(function (p) { return projectCard(p, level); }).join('\n');
+}
+
+checkProjects();
 update('software.html', function (html) {
+  html = block(html, 'projects', projectsHtml('main', 3), 'software.html');
+  html = block(html, 'projects-learning', projectsHtml('learning', 4), 'software.html');
   html = block(html, 'pubs', softwareJs.renderPubs(pubData, repoData), 'software.html');
   return block(html, 'repos', softwareJs.renderGroups(repoData, pubData), 'software.html');
 });
