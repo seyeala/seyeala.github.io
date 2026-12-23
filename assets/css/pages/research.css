@@ -1,0 +1,39 @@
+/* research.html — page-specific styles. Uses tokens from site.css only. */
+
+.research-figure { max-width: 60rem; margin-inline: auto; margin-bottom: var(--space-6); }
+.research-figure figcaption { text-align: center; }
+
+.research-jump { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3) var(--space-4); }
+.research-jump__label { margin: 0; font-size: var(--fs-xs); font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.research-jump .tag-list { justify-content: center; }
+
+/* Research area: heading column + representative publications */
+.area__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.area__head h2 { margin-bottom: var(--space-3); }
+.area__head .eyebrow { margin-bottom: var(--space-2); }
+.area__icon { margin-bottom: var(--space-4); }
+.area__summary { margin: 0 0 var(--space-4); color: var(--text-muted); }
+.area__summary em { color: var(--text); }
+.area__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0; font-weight: 600; }
+.area__label { margin: 0 0 var(--space-3); font-size: var(--fs-xs); font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.area__pubs .pub__links a:not(.tag) { font-family: var(--font-mono); font-weight: 500; overflow-wrap: anywhere; }
+
+@media (min-width: 56rem) {
+  .area__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: var(--space-8); align-items: start; }
+  .area__head { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+}
+
+/* Sponsored research */
+.grant { max-width: 52rem; }
+.grant .card__title { font-size: var(--fs-lg, 1.25rem); margin-bottom: var(--space-5); }
+.grant__facts { margin-bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40rem) {
+  .grant__facts { grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-3) var(--space-7); }
+  .grant__facts > div, .grant__facts > div:first-child, .grant__facts > div:last-child { padding: 0; border: 0; }
+}
+
+.research-note { margin: var(--space-6) 0 0; }
+
+/* Overview figure: the whole image opens the full-size version (as on lab.html) */
+.research-figure__link { display: block; border-radius: var(--radius); }
+.research-figure figcaption a { font-weight: 600; white-space: nowrap; }

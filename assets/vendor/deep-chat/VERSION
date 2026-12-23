@@ -1,0 +1,10 @@
+deep-chat 2.5.1
+Source: npm package "deep-chat" (https://www.npmjs.com/package/deep-chat), file dist/deepChat.bundle.js, unmodified
+Project: https://deepchat.dev · https://github.com/OvidijusParsiunas/deep-chat
+Licence: MIT (see LICENSE in this folder)
+sha256(deepChat.bundle.js): 6844eaf354e19d50dcdd8ee78968d6ae32ccd4b9f15a883902d60e93d69caf84
+Vendored: 2026-12-23
+
+To update: run `npm pack deep-chat` in a temporary folder, extract the archive,
+copy package/dist/deepChat.bundle.js and package/LICENSE here, and update this file.
+The bundle is an ES module and is loaded with <script type="module"> by assets/js/chat-core.js.

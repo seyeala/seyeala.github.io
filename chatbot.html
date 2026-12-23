@@ -1,57 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <style type="text/css"></style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask about my research — Seyedhamidreza Alaie</title>
+  <meta name="description" content="A preview site assistant that looks up Seyedhamidreza Alaie's publications, GitHub repositories, lab equipment, team, funding, news and contact details in this website's content.">
+  <link rel="canonical" href="https://seyeala.github.io/chatbot.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seyedhamidreza Alaie">
+  <meta property="og:title" content="Ask about my research — Seyedhamidreza Alaie">
+  <meta property="og:description" content="A preview site assistant that looks up Seyedhamidreza Alaie's publications, GitHub repositories, lab equipment, team, funding, news and contact details in this website's content.">
+  <meta property="og:url" content="https://seyeala.github.io/chatbot.html">
+  <meta property="og:image" content="https://seyeala.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seyedhamidreza Alaie, Assistant Professor, Mechanical &amp; Aerospace Engineering, New Mexico State University">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ask about my research — Seyedhamidreza Alaie">
+  <meta name="twitter:description" content="A preview site assistant that looks up Seyedhamidreza Alaie's publications, GitHub repositories, lab equipment, team, funding, news and contact details in this website's content.">
+  <meta name="twitter:image" content="https://seyeala.github.io/assets/img/og.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#121114':'#ffffff');}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/chat.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
+<body data-no-chat class="chat-page">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body>
+  <header id="site-header" class="site-header">
+    <noscript>
+      <nav class="noscript-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="software.html">Software &amp; ML</a>
+        <a href="lab.html">Lab &amp; Team</a>
+        <a href="updates.html">News</a>
+        <a href="join.html">Join &amp; Contact</a>
+        <a href="chatbot.html">Ask</a>
+      </nav>
+    </noscript>
+  </header>
 
-<div id="nav">
-    <table align="left" border="0" cellpadding="1px" style="margin-bottom: 3px; margin-left: 100px; margin-top:0px" cellspacing="0">
-        <tbody>
-            <tr>
-                <td><a href="about.html">Home</a> |</td>
-                <td><a href="research.html">Research</a> |</td>
-                <td><a href="laboratory.html">Laboratory</a> |</td>
-                <td><a href="publications.html">Publications</a> |</td>
-                <td><a href="team.html">Team</a> |</td>
-                <td><a href="service.html">Service</a> |</td>
-                <td><a href="opportunities.html">Opportunities</a> |</td>
-                <td><a href="calendar.html">Calendar</a> |</td>
-                <td><a href="outreach.html">Outreach</a> |</td>
-                <td><a href="chatbot.html">Chatbot</a> |</td>
-                <td><a href="News.html">News</a></td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+  <main id="main">
 
-<div id="content">
-    <table width="968" border="0" cellpadding="20px" cellspacing="20">
-        <tbody>
-            <tr valign="top">
-                <td rowspan="2" id="description" width="auto">
-                    <p><span style="font-size: 9px"></span> To be updated</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+    <!-- The chat is the first thing on the page: a compact title instead of the usual page hero,
+         and the "Preview" notice sits in the panel footer, so the question box is in the first viewport. -->
+    <section class="section chat-section" id="assistant" aria-labelledby="page-title">
+      <div class="container">
 
-<div id="tail">
-    <table width="395" border="0" align="center" cellpadding="1px" cellspacing="0" style="margin-bottom: 3px; margin-left: 340px; margin-top:0px">
-        <tbody>
-            <tr>
-                <td width="54"><a href="http://www.nmsu.edu/">NMSU Website</a></td>
-                <td width="127"><a href="https://mae.nmsu.edu">ME & Aero Home</a></td>
-                <td width="150"><a href="mailto:alaie.unm@gmail.com">Contact the webmaster</a></td>
-            </tr>
-        </tbody>
-    </table>
-    <blockquote>All copyright reserved.</blockquote>
-</div>
+        <header class="chat-head">
+          <p class="eyebrow">Ask</p>
+          <h1 id="page-title">Ask about my research</h1>
+          <p class="chat-head__lead">A small assistant that looks things up on this website for you: publications, code on GitHub, lab equipment, the team, funding, news and how to get in touch.</p>
+        </header>
 
+        <div class="chat-layout">
+
+          <div class="chat-shell">
+            <div class="chat-shell__bar">
+              <span class="chat-shell__mark" aria-hidden="true"><span class="icon" data-icon="sparkle"></span></span>
+              <h2 class="chat-shell__title" id="assistant-title">Site assistant<small>Looks things up in this website's content</small></h2>
+              <span class="badge badge--accent">Preview</span>
+              <button type="button" class="chat-shell__text-btn" id="chat-clear">Clear conversation</button>
+            </div>
+            <div class="chat-shell__body" id="chat-mount">
+              <div class="chat-loading" role="status">Loading the assistant…</div>
+              <noscript>
+                <div class="chat-unavailable">
+                  <p><strong>The assistant needs JavaScript.</strong></p>
+                  <p>Everything it can look up is on these pages: <a href="publications.html">Publications</a>, <a href="software.html">Software &amp; ML</a>, <a href="lab.html">Lab &amp; Team</a>, <a href="research.html">Research</a>, <a href="updates.html">News</a> and <a href="join.html">Join &amp; Contact</a>. You can also email <a href="mailto:alaie@nmsu.edu">alaie@nmsu.edu</a>.</p>
+                </div>
+              </noscript>
+            </div>
+            <p class="chat-shell__foot" role="note"><strong>Preview</strong> — answers come from this website's content; no AI model is connected yet. The lookup tool used is shown under each answer.</p>
+          </div>
+
+          <aside class="chat-side" aria-label="About the assistant">
+
+            <div>
+              <h2 id="examples-title">Try asking</h2>
+              <p class="mb-0">Select a question to send it.</p>
+              <ul class="chat-examples" aria-labelledby="examples-title">
+                <li><button type="button" class="chip" data-chat-ask="Show publications on phononic crystals">Show publications on phononic crystals</button></li>
+                <li><button type="button" class="chip" data-chat-ask="What ML code is on GitHub?">What ML code is on GitHub?</button></li>
+                <li><button type="button" class="chip" data-chat-ask="What equipment does the lab have?">What equipment does the lab have?</button></li>
+                <li><button type="button" class="chip" data-chat-ask="How do I join the lab?">How do I join the lab?</button></li>
+                <li><button type="button" class="chip" data-chat-ask="Latest news">Latest news</button></li>
+                <li><button type="button" class="chip" data-chat-ask="Who is on the team?">Who is on the team?</button></li>
+                <li><button type="button" class="chip" data-chat-ask="How is the research funded?">How is the research funded?</button></li>
+                <li><button type="button" class="chip" data-chat-ask="Selected publications">Selected publications</button></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2 id="tools-title">Tools this assistant can use</h2>
+              <p class="mb-0">Each tool reads one part of this website's data. They are defined the way language-model tools are, so a model connected later can call the same ones.</p>
+              <ul class="tool-list" id="tool-list" aria-labelledby="tools-title">
+                <li><span class="tool-list__name">search_publications</span> <span class="tool-list__params">(query, topic, type, year, yearFrom, yearTo, featured, sort, limit)</span><p class="tool-list__desc">Search the publication list by text, topic, type or year.</p></li>
+                <li><span class="tool-list__name">list_repositories</span> <span class="tool-list__params">(query, category, limit)</span><p class="tool-list__desc">List the public GitHub repositories catalogued on the site.</p></li>
+                <li><span class="tool-list__name">lab_equipment</span> <span class="tool-list__params">(query)</span><p class="tool-list__desc">List the laboratory's equipment and software.</p></li>
+                <li><span class="tool-list__name">people</span> <span class="tool-list__params">(query, status, contact)</span><p class="tool-list__desc">The principal investigator and the lab's team members.</p></li>
+                <li><span class="tool-list__name">research_overview</span> <span class="tool-list__params">(area, section)</span><p class="tool-list__desc">Research areas, sponsored research and open resources.</p></li>
+                <li><span class="tool-list__name">contact_and_opportunities</span> <span class="tool-list__params">()</span><p class="tool-list__desc">Contact details, student openings and profile links.</p></li>
+                <li><span class="tool-list__name">news</span> <span class="tool-list__params">(limit)</span><p class="tool-list__desc">Lab news items, newest first.</p></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2>Good to know</h2>
+              <p>The conversation stays in this browser tab and is not sent anywhere. It is cleared when you close the tab.</p>
+              <p class="mb-0">For anything the assistant cannot answer, email <a href="mailto:alaie@nmsu.edu">alaie@nmsu.edu</a>.</p>
+            </div>
+
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript>
+      <div class="container site-footer__bottom">
+        <p>Seyedhamidreza Alaie · Mechanical &amp; Aerospace Engineering · <a href="https://www.nmsu.edu/">New Mexico State University</a> · <a href="mailto:alaie@nmsu.edu">alaie@nmsu.edu</a></p>
+      </div>
+    </noscript>
+  </footer>
+
+  <script src="assets/js/chat-core.js" defer></script>
+  <script>
+    /* Page script: mount the chat, wire the example chips, list the tools. */
+    document.addEventListener('DOMContentLoaded', function () {
+      var mountPoint = document.getElementById('chat-mount');
+      var clearButton = document.getElementById('chat-clear');
+      var toolList = document.getElementById('tool-list');
+      var chips = document.querySelectorAll('[data-chat-ask]');
+      var controller = null;
+
+      function unavailable() {
+        mountPoint.innerHTML = window.SiteChat ? window.SiteChat.unavailableHtml()
+          : '<div class="chat-unavailable"><p><strong>The chat could not be loaded.</strong></p><p>Please email <a href="mailto:alaie@nmsu.edu">alaie@nmsu.edu</a>.</p></div>';
+        Array.prototype.forEach.call(chips, function (chip) { chip.disabled = true; });
+        clearButton.hidden = true;
+      }
+
+      if (!window.SiteChat) { unavailable(); return; }
+
+      /* The tool panel is rendered from the registry so it cannot drift */
+      var esc = window.SiteChat.escapeHtml;
+      toolList.innerHTML = window.SiteChat.tools.map(function (tool) {
+        var params = Object.keys((tool.parameters && tool.parameters.properties) || {});
+        return '<li><span class="tool-list__name">' + esc(tool.name) + '</span> ' +
+          '<span class="tool-list__params">(' + esc(params.join(', ')) + ')</span>' +
+          '<p class="tool-list__desc">' + esc(tool.description) + '</p></li>';
+      }).join('');
+
+      window.SiteChat.mount(mountPoint, { compact: false }).then(function (c) {
+        controller = c;
+      }).catch(unavailable);
+
+      Array.prototype.forEach.call(chips, function (chip) {
+        chip.addEventListener('click', function () {
+          if (!controller) return;
+          controller.ask(chip.getAttribute('data-chat-ask'));
+          if (window.matchMedia && window.matchMedia('(max-width: 61.99rem)').matches) {
+            document.getElementById('assistant').scrollIntoView({ block: 'start' });
+          }
+        });
+      });
+      clearButton.addEventListener('click', function () {
+        if (controller) { controller.clear(); controller.focus(); }
+      });
+    });
+  </script>
 </body>
-
 </html>

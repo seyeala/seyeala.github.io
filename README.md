@@ -1,11 +1,140 @@
-# Seyedhamidreza Alaie — Personal Academic Website
+# Seyedhamidreza Alaie — academic website
 
-Source for the GitHub Pages site at `seyeala.github.io`.
+Source of <https://seyeala.github.io/>, the website of Dr. Seyedhamidreza (Hamid) Alaie, Assistant Professor, Mechanical & Aerospace Engineering, New Mexico State University.
 
-The site's academic homepage is `about.html`; `index.html` redirects visitors there. Other HTML files contain research, laboratory, publications, team, service, opportunities, calendar, outreach, chatbot, and news pages.
+It is a static site served by GitHub Pages straight from the repository root: plain HTML, CSS and vanilla JavaScript. There is no build step, no framework and no package to install.
 
-## Repository maintenance
+## Backup of the previous site
 
-The TensorFlow.js webcam demo that previously occupied the root landing page is preserved in Git history and in the archival branch `archive/pre-housekeeping-2026-09-26`.
+The site as it was before the December 2026 redesign is kept in the branch **`backup/main-pre-redesign-2026-12-23`**. To look at an old file: `git show backup/main-pre-redesign-2026-12-23:about.html`. To restore everything: reset or merge `main` to that branch.
 
-When editing the site, keep navigation links relative so they continue to work under GitHub Pages.
+The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `tfjs_model/`) was removed from `main` in the redesign. It is still in that backup branch and in the Git history. (The previous README also named an archival branch `archive/pre-housekeeping-2026-09-26`; it is not among the branches of this clone, so check on GitHub whether it still exists.)
+
+## Site map
+
+| Page | File | Content |
+|---|---|---|
+| Home | `index.html` | Biography, research areas, selected publications, software, latest news, opening |
+| Research | `research.html` | Overview figure, five research areas with representative papers, sponsored research, open resources |
+| Publications | `publications.html` | Full list with search, topic / type filters, abstracts, citations and BibTeX |
+| Software & ML | `software.html` | Machine-learning publications and the curated GitHub repositories |
+| Lab & Team | `lab.html` | Principal investigator, members, alumni, facilities and equipment |
+| News | `updates.html` | News by year |
+| Join & Contact | `join.html` | Opening, contact details, service, outreach |
+| Ask | `chatbot.html` | Site assistant (chat front end, see below) |
+| Not found | `404.html` | Shown by GitHub Pages for any missing URL |
+
+Old addresses still work. These files only redirect: `about.html` → `index.html`; `laboratory.html` and `team.html` → `lab.html`; `ml.html` → `software.html`; `News.html` → `updates.html`; `opportunities.html`, `service.html`, `outreach.html` and `calendar.html` → `join.html`.
+
+Other files: `CV.pdf` (linked from the home page, footer and contact page), `sitemap.xml`, `robots.txt`, `.nojekyll` (tells GitHub Pages to serve the folders as they are), and the original full-size images `profile.png`, `V03.jpg`, `Lab_Layout_V02.jpg`, `DSC01028.jpg` (the pages use the optimised copies in `assets/img/`).
+
+```
+assets/css/site.css          design tokens and all shared components (light + dark)
+assets/css/pages/*.css       page-specific styles
+assets/js/site.js            header, navigation, footer, theme toggle, icons; loads the chat launcher
+assets/js/publications.js    publications page (also the shared publication-row format)
+assets/js/software.js        software page
+assets/js/chat-core.js       site assistant: tools, router, formatters
+assets/js/chat-widget.js     floating "Ask" launcher
+assets/vendor/deep-chat/     vendored chat web component (MIT)
+assets/img/                  optimised images, favicon, share image
+data/                        the site's content as JSON (see below)
+docs/                        PAGE_TEMPLATE.md (components), CHATBOT.md (assistant and backend)
+tools/prerender.js           optional helper that refreshes the static HTML from data/
+```
+
+## Preview locally
+
+```
+python3 -m http.server 8000
+```
+
+then open <http://localhost:8000/>. A web server is needed (opening the files directly does not work, because the pages load `data/*.json`).
+
+## Data files and how to update the site
+
+Most content lives in three JSON files. The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
+
+```
+node tools/prerender.js
+```
+
+(needs only Node.js, no packages). It rewrites just the blocks between `<!-- STATIC:… -->` markers. If you skip it the live pages still show the new data; only the no-JavaScript copy is stale.
+
+### Add a publication — `data/publications.json`
+
+Add an object to `publications`:
+
+```json
+{
+  "id": "firstauthor-2027-short-title",
+  "title": "Title exactly as published",
+  "authors": ["First Author", "Seyedhamidreza Alaie"],
+  "venue": "Journal Name",
+  "venueShort": "J. Name",
+  "year": 2027,
+  "volume": "12", "issue": "3", "pages": "100-110",
+  "type": "journal",
+  "doi": "10.xxxx/xxxxx",
+  "url": "https://doi.org/10.xxxx/xxxxx",
+  "pmid": "12345678",
+  "topics": ["medical-devices"],
+  "featured": false,
+  "abstract": "Optional. The first sentences of the published abstract."
+}
+```
+
+- `type`: `journal`, `conference`, `preprint`, `thesis` or `book-chapter`.
+- `topics`: slugs from the `topics` list at the top of the file.
+- `featured: true` puts the paper under "Selected publications" on the home and publications pages.
+- `id` must be unique; leave out fields that do not apply.
+
+Then run `node tools/prerender.js`. The representative papers on `research.html` are chosen by hand: copy an existing `<li><article class="pub">…</article></li>` in the right section, change its DOI link, and run the script, which fills in the rest.
+
+### Add a repository — `data/repos.json`
+
+Add an object to `repos` with `name` (exact GitHub name), `url`, `title`, `description`, `category` (`research`, `ml-methods`, `llm`, `teaching`, `other`), `language`, `topics`, `updated` (`YYYY-MM-DD`), `featured`, and optionally `relatedPublication` (a DOI from `publications.json`; this adds a "Code" link to that paper and a "Related paper" link to the card). `quality: "stub"` hides a repository from the page and from the assistant. Run `node tools/prerender.js`.
+
+### Add a news item — `data/site.json`
+
+Add an object at the top of `news` (newest first):
+
+```json
+{ "date": "2027-01", "displayDate": "January 2027", "text": "One or two sentences." }
+```
+
+Run `node tools/prerender.js`; the home page shows the first three items and `updates.html` groups all of them by year.
+
+### Add a team member
+
+1. Add the person to `team.members` in `data/site.json` (`name`, `role`, `status`: `current` or `alumni`, `bio`, `joined`, `links`). The assistant answers from this.
+2. Copy an `<article class="card person">` block in `lab.html` into the Members or Alumni grid and edit it. For a photo, put a square image in `assets/img/` and use the `<picture>` markup shown in `docs/PAGE_TEMPLATE.md`; without a photo use the initials avatar (`<span class="avatar avatar--lg">AB</span>`). Do not hotlink LinkedIn images; those links expire.
+
+### Other content
+
+Biography, research-area text, equipment, service, contact details and the opening are written directly in the HTML pages. The same facts are mirrored in `data/site.json` for the assistant, so change both. Navigation, footer and "Last updated" are in `assets/js/site.js` (`NAV`, `PROFILES`, `LAST_UPDATED`). `sitemap.xml` lists the eight pages; update it if a page is added.
+
+Events calendar and peer-review service are intentionally not shown yet; `join.html` has comments marking where they go.
+
+## Design system
+
+`docs/PAGE_TEMPLATE.md` is the reference: the page skeleton to copy for a new page, and every component (buttons, cards, tags, publication rows, timeline, figures, call-to-action band) with its markup.
+
+- Colours, type scale, spacing and radii are CSS custom properties at the top of `assets/css/site.css`. Light and dark themes are two sets of the same tokens; pages never hard-code colours.
+- The header, navigation and footer are injected by `assets/js/site.js`, so a navigation change is made in one place.
+- Publications are shown in one format everywhere (authors as published, *Journal*, volume(issue), pages (year), then DOI / PubMed / Code links and topic tags). It comes from `assets/js/publications.js`; do not write publication rows by hand.
+- All internal links are relative, so the site also works from a sub-folder or a local server.
+- Checked at 320 px, 390 px, 768 px and 1440 px in both themes: no horizontal scrolling, keyboard-reachable navigation, visible focus, AA contrast.
+
+## The assistant (chatbot)
+
+`chatbot.html` and the floating "Ask" button on every page are a chat **front end only**. No AI model and no server are connected. A visitor's question is matched by keyword rules in `assets/js/chat-core.js` to one or more "tools" (search publications, list repositories, lab equipment, people, research overview, contact, news) that read the three data files, and the answer is built from those results. It never states anything that is not in `data/`, and it says so when it cannot answer. The conversation stays in the visitor's browser tab.
+
+### Connecting a backend later
+
+The tools are declared in the same shape that language-model APIs use for function calling, so a model can be added without changing the pages:
+
+1. Run a small server you control (for example a serverless function) that holds the model API key, accepts `POST { messages, tools }` and returns either `{ "text": "…" }` or `{ "tool_calls": [ … ] }`.
+2. Set `backendUrl` in the configuration at the top of `assets/js/chat-core.js` to that server's address. The browser then sends questions there, runs any tool calls the model asks for against the same data files, and posts the results back.
+
+**Never put an API key in this repository**: everything GitHub Pages serves, including JavaScript and its history, is public. The full protocol, an alternative set-up and the safety notes are in `docs/CHATBOT.md`.

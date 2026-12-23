@@ -1,0 +1,1221 @@
+{
+  "updated": "2026-12-23",
+  "scholarUrl": "https://scholar.google.com/citations?user=QzISygIAAAAJ&hl=en",
+  "topics": [
+    {
+      "slug": "medical-devices",
+      "label": "Medical Devices"
+    },
+    {
+      "slug": "machine-learning",
+      "label": "Machine Learning"
+    },
+    {
+      "slug": "phononic-crystals",
+      "label": "Phononic Crystals"
+    },
+    {
+      "slug": "advanced-manufacturing",
+      "label": "Advanced Manufacturing"
+    },
+    {
+      "slug": "mems-nems",
+      "label": "MEMS & NEMS"
+    },
+    {
+      "slug": "thermal-transport",
+      "label": "Thermal Transport"
+    },
+    {
+      "slug": "soft-robotics",
+      "label": "Soft Robotics"
+    }
+  ],
+  "publications": [
+    {
+      "id": "alaie-2026-torso-phantom-zenodo",
+      "title": "Development of a Tissue-Mimicking Human Torso Phantom for Cardiovascular Pressure Diagnostics with the Aid of Additive Manufacturing",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Hemanta Dulal",
+        "Trey Swan",
+        "Samuil Ivanovsky",
+        "Subhi Al'Aref"
+      ],
+      "venue": "Zenodo",
+      "venueShort": "Zenodo",
+      "year": 2026,
+      "type": "preprint",
+      "doi": "10.5281/zenodo.20401442",
+      "url": "https://doi.org/10.5281/zenodo.20401442",
+      "topics": [
+        "medical-devices",
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "publisher"
+    },
+    {
+      "id": "alaie-2025-niti-frames-jove",
+      "title": "Rapid Formation and Testing of Self-expanding NiTi Frames with a Small Form Factor Suitable for Minimally Invasive Implants",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Jesus Eduardo Mata De la O",
+        "Subhi J. Al'Aref"
+      ],
+      "venue": "Journal of Visualized Experiments",
+      "venueShort": "JoVE",
+      "year": 2025,
+      "issue": "217",
+      "type": "journal",
+      "doi": "10.3791/66573",
+      "url": "https://doi.org/10.3791/66573",
+      "pmid": "40127037",
+      "topics": [
+        "medical-devices",
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "NiTiNOL (commonly referred to as nitinol or NiTi) wires feature exceptional shape memory and super-elastic characteristics, while shape-setting is often a costly process. Among the steps in this process, heat treatment requires exposure to high temperatures for shape-setting. Traditionally, metal fixtures are used for this purpose. However, their manufacturing costs can be significant, which is unideal for iterating prototypes. This work demonstrates a recently introduced approach using sacrificial fixtures made of copper tubes, which eliminates the need for expensive fixtures."
+    },
+    {
+      "id": "dulal-2025-hyperelastic-tester-hardwarex",
+      "title": "Design and manufacture of a low-cost 3D-printed laboratory device to measure the hyperelastic properties of polymeric films with small form factor suitable for medical devices",
+      "authors": [
+        "Hemanta Dulal",
+        "Seyedhamidreza Alaie"
+      ],
+      "venue": "HardwareX",
+      "venueShort": "HardwareX",
+      "year": 2025,
+      "volume": "21",
+      "pages": "e00608",
+      "type": "journal",
+      "doi": "10.1016/j.ohx.2024.e00608",
+      "url": "https://doi.org/10.1016/j.ohx.2024.e00608",
+      "pmid": "39758542",
+      "topics": [
+        "medical-devices",
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Hyperelastic materials are extensively incorporated in medical implants and microelectromechanical systems due to their large, elastic, recoverable strains. However, their mechanical properties are sensitive to processing parameters that may lead to inconsistent characterization. Various test setups have been employed for characterizing hyperelastic materials; however, they are often costly."
+    },
+    {
+      "id": "papendorp-2024-remote-ultrasound-robot",
+      "title": "Toward Development of Novel Remote Ultrasound Robotic System Using Soft Robotics Technology",
+      "authors": [
+        "Sky Papendorp",
+        "Ammy Ovando",
+        "Saleh Gharaie",
+        "Bobak Mosadegh",
+        "David Guerra-Zubiaga",
+        "Seyedhamidreza Alaie",
+        "Turaj Ashuri",
+        "Amir Ali Amiri Moghadam"
+      ],
+      "venue": "Journal of Engineering and Science in Medical Diagnostics and Therapy",
+      "venueShort": "J. Eng. Sci. Med. Diagn. Ther.",
+      "year": 2024,
+      "volume": "7",
+      "issue": "2",
+      "pages": "021012",
+      "type": "journal",
+      "doi": "10.1115/1.4063469",
+      "url": "https://doi.org/10.1115/1.4063469",
+      "pmid": "38059170",
+      "topics": [
+        "medical-devices",
+        "soft-robotics"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "This paper reports on the development of a novel soft robotic system for remote ultrasound applications. Direct contact of the ultrasound probe with the patient's body represents a safety risk and therefore control of the probe's positioning and applied force is a crucial task. The proposed robot uses a passive control system that provides safe interaction between the robot and the patient by leveraging soft robotics technology."
+    },
+    {
+      "id": "dulal-2023-nitinol-prototyping-scirep",
+      "title": "Low-cost prototyping of nitinol wires/frames using polymeric cores and sacrificial fixtures with application in individualized frames anchoring through the atrial septum",
+      "authors": [
+        "Hemanta Dulal",
+        "Trey Swan",
+        "Subhi J. Al'Aref",
+        "Seyedhamidreza Alaie"
+      ],
+      "venue": "Scientific Reports",
+      "venueShort": "Sci. Rep.",
+      "year": 2023,
+      "volume": "13",
+      "issue": "1",
+      "pages": "21853",
+      "type": "journal",
+      "doi": "10.1038/s41598-023-48106-4",
+      "url": "https://doi.org/10.1038/s41598-023-48106-4",
+      "pmid": "38071380",
+      "topics": [
+        "medical-devices",
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Self-expanding frames for minimally invasive implants are typically made from nitinol wires and are heat treated to maintain the desired shapes. In the process of heat treatment, nitinol structures are placed in a high-temperature oven, while they are confined by a fixture. During this process, nitinol exerts a high amount of force. Accordingly, a fixture requires high mechanical strength and temperature resistance; this is why fixtures are typically made from metals. The use of metal fixture also increases the turnaround time and cost."
+    },
+    {
+      "id": "alaie-2023-dnn-acoustic-transponders",
+      "title": "Application of deep neural networks for inferring pressure in polymeric acoustic transponders/sensors",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Subhi J. Al'Aref"
+      ],
+      "venue": "Machine Learning with Applications",
+      "venueShort": "Mach. Learn. Appl.",
+      "year": 2023,
+      "volume": "13",
+      "pages": "100477",
+      "type": "journal",
+      "doi": "10.1016/j.mlwa.2023.100477",
+      "url": "https://doi.org/10.1016/j.mlwa.2023.100477",
+      "pmid": "38037627",
+      "topics": [
+        "medical-devices",
+        "machine-learning"
+      ],
+      "featured": true,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Passive sensor-transponders have raised interest for the last few decades, due to their capability of low-cost remote monitoring without the need for energy storage. Their operating principle includes receiving a signal from a source and then reflecting the signal. While well-established transponders operate through electromagnetic antennas, those with a fully acoustic design have advantages such as lower cost and simplicity. Therefore, detection of pressures using the ultrasound signal that is backscattered from an acoustic resonator has been of interest recently.",
+      "note": "Listed on the original site under a working title (\"Application of Deep Neural Networks for Regression Problem in Polymeric Acoustic Transponders for Pressure Measurement\"); the published title is used here."
+    },
+    {
+      "id": "yip-2023-nitinol-shaping",
+      "title": "Low-Cost and Rapid Shaping of Nitinol for Medical Device Prototyping",
+      "authors": [
+        "Mighten C. Yip",
+        "Seyedhamidreza Alaie",
+        "Eva A. Romito",
+        "Tejas Doshi",
+        "Amir Ali Amiri Moghadam",
+        "Bobak Mosadegh",
+        "Simon Dunham"
+      ],
+      "venue": "ASME Open Journal of Engineering",
+      "venueShort": "ASME Open J. Eng.",
+      "year": 2023,
+      "volume": "2",
+      "pages": "021027",
+      "type": "journal",
+      "doi": "10.1115/1.4062282",
+      "url": "https://doi.org/10.1115/1.4062282",
+      "topics": [
+        "medical-devices"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "This paper describes the methodology for rapid prototyping of nitinol structures by heat setting. Nitinol is a shape memory alloy commonly used in implantable medical devices. The proposed technique, based on 3D printing, can be used to effectively iterate multiple nitinol designs for different types of medical devices. We describe a rapid and low-cost process of ceramic replica molding of standard 3D printed parts to create high-temperature resistant fixtures, suitable for heat setting of nitinol."
+    },
+    {
+      "id": "kolli-2022-ischemic-severity-3d-printed",
+      "title": "Improved Functional Assessment of Ischemic Severity Using 3D Printed Models",
+      "authors": [
+        "Kranthi K. Kolli",
+        "Sun-Joo Jang",
+        "Abdul Zahid",
+        "Alexandre Caprio",
+        "Seyedhamidreza Alaie",
+        "Amir Ali Amiri Moghadam",
+        "Patricia Xu",
+        "Robert Shepherd",
+        "Bobak Mosadegh",
+        "Simon Dunham"
+      ],
+      "venue": "Frontiers in Cardiovascular Medicine",
+      "venueShort": "Front. Cardiovasc. Med.",
+      "year": 2022,
+      "volume": "9",
+      "pages": "909680",
+      "type": "journal",
+      "doi": "10.3389/fcvm.2022.909680",
+      "url": "https://doi.org/10.3389/fcvm.2022.909680",
+      "pmid": "35845036",
+      "topics": [
+        "medical-devices",
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "OBJECTIVE: To develop a novel in vitro method for evaluating coronary artery ischemia using a combination of non-invasive coronary CT angiograms (CCTA) and 3D printing (FFR_3D_). METHODS: Twenty eight patients with varying degrees of coronary artery disease who underwent non-invasive CCTA scans and invasive fractional flow reserve (FFR) of their epicardial coronary arteries were included in this study. Coronary arteries were segmented and reconstructed from CCTA scans using Mimics (Materialize)."
+    },
+    {
+      "id": "burgani-2022-cfrp-flexural-failure",
+      "title": "Modeling Flexural Failure in Carbon-Fiber-Reinforced Polymer Composites",
+      "authors": [
+        "Thiago de Sousa Burgani",
+        "Seyedhamidreza Alaie",
+        "Mehran Tehrani"
+      ],
+      "venue": "Journal of Composites Science",
+      "venueShort": "J. Compos. Sci.",
+      "year": 2022,
+      "volume": "6",
+      "issue": "2",
+      "pages": "33",
+      "type": "journal",
+      "doi": "10.3390/jcs6020033",
+      "url": "https://doi.org/10.3390/jcs6020033",
+      "topics": [],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Flexural testing provides a rapid and straightforward assessment of fiber-reinforced composites’ performance. In many high-strength composites, flexural strength is higher than compressive strength. A finite-element model was developed to better understand this improvement in load-bearing capability and to predict the flexural strength of three different carbon-fiber-reinforced polymer composite systems. The model is validated against publicly available experimental data and verified using theory."
+    },
+    {
+      "id": "alaie-2020-dnn-microresonators-imece",
+      "title": "Application of Deep Neural Network in the Design of Microresonators Subject to Microfabrication Constraints",
+      "authors": [
+        "Seyedhamidreza Alaie"
+      ],
+      "venue": "ASME International Mechanical Engineering Congress and Exposition (IMECE2020), Volume 13: Micro- and Nano-Systems Engineering and Packaging",
+      "venueShort": "ASME IMECE 2020",
+      "year": 2020,
+      "pages": "V013T13A001",
+      "type": "conference",
+      "doi": "10.1115/imece2020-24408",
+      "url": "https://doi.org/10.1115/imece2020-24408",
+      "topics": [
+        "machine-learning"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Deep Neural Networks (DNNs) have transformed various fields, yet their application in design of microsystem has been limited. Here, we demonstrate a framework for application of adversarial generative networks in design of microresonators targeting for operation in MHz frequencies. The topology of the microresonators are constrained based on the critical dimension common in the photolithography process. The design-space includes a free standing window of Si film on an SOI wafer that is supported on its four sides. The film is etched through a mask with an arbitrary 2D layout."
+    },
+    {
+      "id": "alaie-2020-patient-specific-occluders",
+      "title": "Advanced Manufacturing of Patient-Specific Occluders for the Left Atrial Appendage with Minimally Invasive Delivery",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Sanlin S. Robinson",
+        "Amir Ali Amiri Moghadam",
+        "Jordyn Augé",
+        "Alexandre Caprio",
+        "Kranthi Kolli",
+        "Subhi J. Al'Aref",
+        "James K. Min",
+        "Bobak Mosadegh",
+        "Simon Dunham"
+      ],
+      "venue": "Advanced Engineering Materials",
+      "venueShort": "Adv. Eng. Mater.",
+      "year": 2020,
+      "volume": "22",
+      "issue": "5",
+      "pages": "1901074",
+      "type": "journal",
+      "doi": "10.1002/adem.201901074",
+      "url": "https://doi.org/10.1002/adem.201901074",
+      "topics": [
+        "medical-devices"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "A novel method for the rapid prototyping of personalized inflatable left atrial appendage occluders, suitable for minimally invasive delivery, is demonstrated. The method allows for the design, fabrication, and quantitative testing of implants based on an individual's computed tomography (CT) scan. The performance of a left atrial appendage occluder by characterizing its ability to anchor, prevent leaks, and not obstruct the left atrium is reported on. The design of the occluder by varying features such as size, inflation fluids, and surface patterns is optimized."
+    },
+    {
+      "id": "amiri-moghadam-2019-rapid-manufacturing-jove",
+      "title": "Rapid Manufacturing of Thin Soft Pneumatic Actuators and Robots",
+      "authors": [
+        "Amir Ali Amiri Moghadam",
+        "Alexandre Caprio",
+        "Seyedhamidreza Alaie",
+        "James K. Min",
+        "Simon Dunham",
+        "Bobak Mosadegh"
+      ],
+      "venue": "Journal of Visualized Experiments",
+      "venueShort": "JoVE",
+      "year": 2019,
+      "issue": "153",
+      "type": "journal",
+      "doi": "10.3791/60595",
+      "url": "https://doi.org/10.3791/60595",
+      "pmid": "31762456",
+      "topics": [
+        "mems-nems",
+        "soft-robotics"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "This protocol describes a method for rapid manufacturing of soft pneumatic actuators and robots with an ultrathin form factor using a heat press and a laser cutter machine. The method starts with the lamination of thermoplastic polyurethane (TPU) sheets using a heat press for 10 min at the temperature of ~93 °C. Next, the parameters of the laser cutter machine are optimized to produce a rectangular balloon with maximum burst pressure. Using the optimized parameters, the soft actuators are laser cut/welded three times sequentially.",
+      "note": "The original site listed this title and author list with the venue and link of a different paper (Journal of Microelectromechanical Systems, 2016); the verified venue is Journal of Visualized Experiments, 2019."
+    },
+    {
+      "id": "jang-2019-microneedle-patterning",
+      "title": "Microneedle Patterning of 3D Nonplanar Surfaces on Implantable Medical Devices Using Soft Lithography",
+      "authors": [
+        "Sun-Joo Jang",
+        "Tejas Doshi",
+        "Jerusalem Nerayo",
+        "Alexandre Caprio",
+        "Seyedhamidreza Alaie",
+        "Jordyn Auge",
+        "James K. Min",
+        "Bobak Mosadegh",
+        "Simon Dunham"
+      ],
+      "venue": "Micromachines",
+      "venueShort": "Micromachines",
+      "year": 2019,
+      "volume": "10",
+      "issue": "10",
+      "pages": "705",
+      "type": "journal",
+      "doi": "10.3390/mi10100705",
+      "url": "https://doi.org/10.3390/mi10100705",
+      "pmid": "31623246",
+      "topics": [
+        "medical-devices",
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Micropatterning is often used to engineer the surface properties of objects because it allows the enhancement or modification of specific functionalities without modification of the bulk material properties. Microneedle arrays have been explored in the past for drug delivery and enhancement of tissue anchoring; however, conventional methods are primarily limited to thick, planar substrates. Here, we demonstrate a method for the fabrication of microneedle arrays on thin flexible polyurethane substrates."
+    },
+    {
+      "id": "gharaie-2019-soft-ventricular-assist-device",
+      "title": "A Proof-of-Concept Demonstration for a Novel Soft Ventricular Assist Device",
+      "authors": [
+        "Saleh H. Gharaie",
+        "Amir Ali Amir Moghadam",
+        "Subhi J. Al'Aref",
+        "Alexandre Caprio",
+        "Seyedhamidreza Alaie",
+        "Mohamed Zgaren",
+        "James K. Min",
+        "Simon Dunham",
+        "Bobak Mosadegh"
+      ],
+      "venue": "Journal of Medical Devices",
+      "venueShort": "J. Med. Devices",
+      "year": 2019,
+      "volume": "13",
+      "issue": "2",
+      "pages": "021009",
+      "type": "journal",
+      "doi": "10.1115/1.4043052",
+      "url": "https://doi.org/10.1115/1.4043052",
+      "topics": [
+        "medical-devices",
+        "soft-robotics"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Patients treated by current ventricular assist devices (VADs) suffer from various post implantation complications including gastrointestinal bleeding and arteriovenous malformation. These issues are related to intrinsically mismatch of generated flow by VADs and the physiological flow. In addition, the common primary drawback of available VADs is excessive surgical dissection during implantation, which limits these devices to less morbid patients."
+    },
+    {
+      "id": "kolli-2019-coronary-flow-crt-abstract",
+      "title": "Non-invasive Quantification of Disturbed Coronary Blood Flow Using Pressure Drop and Vorticity",
+      "authors": [
+        "Kranthi K. Kolli",
+        "Amir Ali Amiri Moghadam",
+        "Seyedhamidreza Alaie",
+        "Eva Romito",
+        "Alexandre Caprio",
+        "James K. Min",
+        "Bobak Mosadegh",
+        "Simon Dunham"
+      ],
+      "venue": "JACC: Cardiovascular Interventions",
+      "venueShort": "JACC Cardiovasc. Interv.",
+      "year": 2019,
+      "volume": "12",
+      "issue": "4",
+      "pages": "S34",
+      "type": "conference",
+      "doi": "10.1016/j.jcin.2019.01.124",
+      "url": "https://doi.org/10.1016/j.jcin.2019.01.124",
+      "topics": [
+        "medical-devices"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "note": "Meeting abstract (abstract no. 300.20)."
+    },
+    {
+      "id": "amiri-moghadam-2018-inflatable-stents",
+      "title": "Toward Development of Inflatable Stents with Application in Endovascular Treatments",
+      "authors": [
+        "Amir Ali Amiri Moghadam",
+        "Seyedhamidreza Alaie",
+        "Saleh Gharaie",
+        "Suborna Deb Nath",
+        "Sumayya Vawda",
+        "Subhi J. Al'Aref",
+        "Eva A. Romito",
+        "Kranthi K. Kolli",
+        "James K. Min",
+        "Simon Dunham",
+        "Bobak Mosadegh"
+      ],
+      "venue": "Advanced Functional Materials",
+      "venueShort": "Adv. Funct. Mater.",
+      "year": 2018,
+      "volume": "28",
+      "issue": "51",
+      "pages": "1804147",
+      "type": "journal",
+      "doi": "10.1002/adfm.201804147",
+      "url": "https://doi.org/10.1002/adfm.201804147",
+      "topics": [
+        "advanced-manufacturing",
+        "medical-devices",
+        "soft-robotics"
+      ],
+      "featured": true,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Although design and fabrication of metallic stents are extensively explored and established, the application of inflatable stents in endovascular treatments is relatively new. Inflatable stents introduce several advantages, such as repositionability and conformability to surrounding anatomic structures. These characteristics make the stent suitable for transcatheter treatment of cardiovascular diseases, such as valvular heart disease, and aortic aneurysms.",
+      "note": "The original site linked this article (Advanced Functional Materials, 1804147) but showed the title and authors of the Soft Robotics 2018 laser-cutting paper."
+    },
+    {
+      "id": "alaie-2018-si-thermal-conductivity-fib",
+      "title": "Reduction and Increase in Thermal Conductivity of Si Irradiated with Ga+ via Focused Ion Beam",
+      "authors": [
+        "S. Alaie",
+        "M. G. Baboly",
+        "Y.-B. Jiang",
+        "S. Rempe",
+        "D. H. Anjum",
+        "S. Chaieb",
+        "B. F. Donovan",
+        "A. Giri",
+        "C. J. Szwejkowski",
+        "J. T. Gaskins",
+        "M. M. M. Elahi",
+        "D. F. Goettler",
+        "J. Braun",
+        "P. E. Hopkins",
+        "Z. C. Leseman"
+      ],
+      "venue": "ACS Applied Materials & Interfaces",
+      "venueShort": "ACS Appl. Mater. Interfaces",
+      "year": 2018,
+      "volume": "10",
+      "issue": "43",
+      "pages": "37679-37684",
+      "type": "journal",
+      "doi": "10.1021/acsami.8b11949",
+      "url": "https://doi.org/10.1021/acsami.8b11949",
+      "pmid": "30280889",
+      "topics": [
+        "mems-nems",
+        "thermal-transport"
+      ],
+      "featured": true,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Focused ion beam (FIB) technology has become a valuable tool for the microelectronics industry and for the fabrication and preparation of samples at the micro/nanoscale. Its effects on the thermal transport properties of Si, however, are not well understood nor do experimental data exist. This paper presents a carefully designed set of experiments for the determination of the thermal conductivity of Si samples irradiated by Ga+ FIB. Generally, the thermal conductivity decreases with increasing ion dose."
+    },
+    {
+      "id": "amiri-moghadam-2018-laser-cutting-soft-actuators",
+      "title": "Laser Cutting as a Rapid Method for Fabricating Thin Soft Pneumatic Actuators and Robots",
+      "authors": [
+        "Amir Ali Amiri Moghadam",
+        "Seyedhamidreza Alaie",
+        "Suborna Deb Nath",
+        "Mahdie Aghasizade Shaarbaf",
+        "James K. Min",
+        "Simon Dunham",
+        "Bobak Mosadegh"
+      ],
+      "venue": "Soft Robotics",
+      "venueShort": "Soft Robot.",
+      "year": 2018,
+      "volume": "5",
+      "issue": "4",
+      "pages": "443-451",
+      "type": "journal",
+      "doi": "10.1089/soro.2017.0069",
+      "url": "https://doi.org/10.1089/soro.2017.0069",
+      "pmid": "29924697",
+      "topics": [
+        "advanced-manufacturing",
+        "soft-robotics"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Pneumatically actuated soft robots address many challenges with interfacing with delicate objects, but these actuators/robots are still bulky and require many hours to fabricate, limiting their widespread use. This article reports a novel design and manufacturing method for ultrathin soft robots and actuators (∼70 μm) using a laser-cutting machine that cuts/welds sheets of thermoplastic polyurethane (TPU) from a 2D CAD drawing.",
+      "note": "The original site listed this paper (as \"Laser Cutting as a Rapid Fabrication Method for Thin Soft Pneumatic Actuators\") with the venue and link of the Advanced Functional Materials 2018 paper; the verified venue is Soft Robotics."
+    },
+    {
+      "id": "alaie-2018-micropatterning-nonplanar",
+      "title": "Micropatterning of Nonplanar Surfaces on 3D Devices Using Conformal Template Vacuum Bagging",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Sanlin S. Robinson",
+        "Amir Ali Amiri Moghadam",
+        "Jordyn Auge",
+        "Amit Datye",
+        "Hannah Sidoti",
+        "Tejas Doshi",
+        "Saleh Hassanzadeh Gharaie",
+        "James K. Min",
+        "Bobak Mosadegh",
+        "Simon Dunham"
+      ],
+      "venue": "Advanced Materials Technologies",
+      "venueShort": "Adv. Mater. Technol.",
+      "year": 2018,
+      "volume": "3",
+      "issue": "5",
+      "pages": "1700353",
+      "type": "journal",
+      "doi": "10.1002/admt.201700353",
+      "url": "https://doi.org/10.1002/admt.201700353",
+      "topics": [
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Micropatterning provides a powerful means for engineering surface properties, such as friction, adhesion, and biocompatibility, with promise for medical device applications. While soft lithography allows for micropatterning on curved surfaces, there are limitations to the level of curvature and object complexity achievable. A cost effective and simple method is realized for micropatterning complex 3D objects and is demonstrated for a variety of micropatterns, materials, and devices."
+    },
+    {
+      "id": "robinson-2018-soft-occluder-laa",
+      "title": "Patient-specific design of a soft occluder for the left atrial appendage",
+      "authors": [
+        "Sanlin S. Robinson",
+        "Seyedhamidreza Alaie",
+        "Hannah Sidoti",
+        "Jordyn Auge",
+        "Lohendran Baskaran",
+        "Kenneth Avilés-Fernández",
+        "Samantha D. Hollenberg",
+        "Robert F. Shepherd",
+        "James K. Min",
+        "Simon N. Dunham",
+        "Bobak Mosadegh"
+      ],
+      "venue": "Nature Biomedical Engineering",
+      "venueShort": "Nat. Biomed. Eng.",
+      "year": 2018,
+      "volume": "2",
+      "issue": "1",
+      "pages": "8-16",
+      "type": "journal",
+      "doi": "10.1038/s41551-017-0180-z",
+      "url": "https://doi.org/10.1038/s41551-017-0180-z",
+      "pmid": "31015654",
+      "topics": [
+        "medical-devices"
+      ],
+      "featured": true,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "3D printing has been used to create a wide variety of anatomical models and tools for procedural planning and training. Yet, the printing of permanent, soft endocardial implants remains challenging because of the need for haemocompatibility and durability of the printed materials. Here, we describe an approach for the rapid prototyping of patient-specific cardiovascular occluders via 3D printing and static moulding of inflatable silicone/polyurethane balloons derived from volume-rendered computed tomography scans."
+    },
+    {
+      "id": "robinson-2017-laa-occluder-tct-abstract",
+      "title": "Patient-Specific Design of an Elastomeric Left Atrial Appendage Occluder",
+      "authors": [
+        "Sanlin Robinson",
+        "Seyedhamidreza Alaie",
+        "Jordyn Auge",
+        "Lohendran Baskaran",
+        "James Min",
+        "Simon Dunham",
+        "Bobak Mosadegh"
+      ],
+      "venue": "Journal of the American College of Cardiology",
+      "venueShort": "J. Am. Coll. Cardiol.",
+      "year": 2017,
+      "volume": "70",
+      "issue": "18",
+      "pages": "B257",
+      "type": "conference",
+      "doi": "10.1016/j.jacc.2017.09.645",
+      "url": "https://doi.org/10.1016/j.jacc.2017.09.645",
+      "topics": [
+        "medical-devices"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "note": "Meeting abstract (TCT-692)."
+    },
+    {
+      "id": "mousavi-2016-basic-mems-actuators",
+      "title": "Basic MEMS Actuators",
+      "authors": [
+        "Arash Kheyraddini Mousavi",
+        "Seyedhamidreza Alaie",
+        "Zayd Chad Leseman"
+      ],
+      "venue": "Encyclopedia of Nanotechnology (Springer)",
+      "venueShort": "Encyclopedia of Nanotechnology",
+      "year": 2016,
+      "pages": "205-220",
+      "type": "book-chapter",
+      "doi": "10.1007/978-94-017-9780-1_292",
+      "url": "https://doi.org/10.1007/978-94-017-9780-1_292",
+      "topics": [
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref"
+    },
+    {
+      "id": "ghasemi-baboly-2016-aln-phononic-resonators",
+      "title": "Ultra-high frequency, high Q/volume micromechanical resonators in a planar AlN phononic crystal",
+      "authors": [
+        "M. Ghasemi Baboly",
+        "S. Alaie",
+        "C. M. Reinke",
+        "I. El-Kady",
+        "Z. C. Leseman"
+      ],
+      "venue": "Journal of Applied Physics",
+      "venueShort": "J. Appl. Phys.",
+      "year": 2016,
+      "volume": "120",
+      "issue": "3",
+      "pages": "034502",
+      "type": "journal",
+      "doi": "10.1063/1.4958671",
+      "url": "https://doi.org/10.1063/1.4958671",
+      "topics": [
+        "phononic-crystals",
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "This paper presents the first design and experimental demonstration of an ultrahigh frequency complete phononic crystal (PnC) bandgap aluminum nitride (AlN)/air structure operating in the GHz range. A complete phononic bandgap of this design is used to efficiently and simultaneously confine elastic vibrations in a resonator. The PnC structure is fabricated by etching a square array of air holes in an AlN slab. The fabricated PnC resonator resonates at 1.117 GHz, which corresponds to an out-of-plane mode."
+    },
+    {
+      "id": "hossain-2016-thermoelectric-power-factor",
+      "title": "Measurement of the thermoelectric power factor of films over the 10-400 K range",
+      "authors": [
+        "Mohammad Abir Hossain",
+        "Seyedhamidreza Alaie",
+        "Mehran Tehrani"
+      ],
+      "venue": "Review of Scientific Instruments",
+      "venueShort": "Rev. Sci. Instrum.",
+      "year": 2016,
+      "volume": "87",
+      "issue": "4",
+      "pages": "045111",
+      "type": "journal",
+      "doi": "10.1063/1.4946997",
+      "url": "https://doi.org/10.1063/1.4946997",
+      "pmid": "27131711",
+      "topics": [
+        "thermal-transport"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "The design and development of a novel apparatus for the simultaneous measurement of electrical resistivity and Seebeck coefficient of films is reported here. Mounting stage is integrated inside a cryostat chamber enabling measurements over the 10-400 K temperature range, intended for organic thermoelectrics. Finite element method was used to analyze the thermo-mechanical response of the sample holder. The apparatus was validated against high purity nickel film, and a very good agreement was found."
+    },
+    {
+      "id": "alaie-2016-optomechanical-resonators-phononic",
+      "title": "Enhancing Mechanical Quality Factors of Micro-Toroidal Optomechanical Resonators Using Phononic Crystals",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Mani Hossein-Zadeh",
+        "Mohammadhosein Ghasemi Baboly",
+        "Mohammadreza Zamani",
+        "Zayd Chad Leseman"
+      ],
+      "venue": "Journal of Microelectromechanical Systems",
+      "venueShort": "J. Microelectromech. Syst.",
+      "year": 2016,
+      "volume": "25",
+      "issue": "2",
+      "pages": "311-319",
+      "type": "journal",
+      "doi": "10.1109/jmems.2015.2504332",
+      "url": "https://doi.org/10.1109/jmems.2015.2504332",
+      "topics": [
+        "phononic-crystals",
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Fabrication of efficient optomechanical resonators with high mechanical Q-factors without degrading their optical Q-factors or reducing effective mass is challenging. One of the limiting sources of mechanical loss for silica micro-toroids is the clamping loss. Previous efforts on reducing this loss were focused on reducing the connectivity between the toroid and the pillar, which results in reduced effective mass and degraded phase noise. We explore a new approach for reducing the mechanical loss that relies on phononic crystals (PnCs).",
+      "note": "The original site linked this article (Journal of Microelectromechanical Systems, 2016) but showed the title and authors of the 2019 JoVE paper \"Rapid Manufacturing of Thin Soft Pneumatic Actuators and Robots\"."
+    },
+    {
+      "id": "abbas-2016-platinum-thin-films",
+      "title": "Nanoscale size effects on the mechanical properties of platinum thin films and cross-sectional grain morphology",
+      "authors": [
+        "K Abbas",
+        "S Alaie",
+        "M Ghasemi Baboly",
+        "M M M Elahi",
+        "D H Anjum",
+        "S Chaieb",
+        "Z C Leseman"
+      ],
+      "venue": "Journal of Micromechanics and Microengineering",
+      "venueShort": "J. Micromech. Microeng.",
+      "year": 2016,
+      "volume": "26",
+      "issue": "1",
+      "pages": "015007",
+      "type": "journal",
+      "doi": "10.1088/0960-1317/26/1/015007",
+      "url": "https://doi.org/10.1088/0960-1317/26/1/015007",
+      "topics": [
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "The mechanical behavior of polycrystalline Pt thin films is reported for thicknesses of 75 nm, 100 nm, 250 nm, and 400 nm. These thicknesses correspond to transitions between nanocrystalline grain morphology types as found in TEM studies. Thinner samples display a brittle behavior, but as thickness increases the grain morphology evolves, leading to a ductile behavior. During evolution of the morphology, dramatic differences in elastic moduli (105–160 GPa) and strengths (560–1700 MPa) are recorded and explained by the variable morphology."
+    },
+    {
+      "id": "alaie-2016-phd-dissertation",
+      "title": "Theory, Fabrication, and Experimentation of Phononic Crystals in MEMS at Micro/Nano Scale: Engineering of Thermal and RF Phonons to Applications in Thermoelectrics and Microresonators",
+      "authors": [
+        "Seyedhamidreza Alaie"
+      ],
+      "venue": "Ph.D. dissertation, University of New Mexico",
+      "venueShort": "Ph.D. dissertation, UNM",
+      "year": 2016,
+      "type": "thesis",
+      "url": "https://digitalrepository.unm.edu/me_etds/24",
+      "topics": [
+        "phononic-crystals",
+        "thermal-transport",
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "openalex"
+    },
+    {
+      "id": "alaie-2015-thermal-transport-phononic-crystals",
+      "title": "Thermal transport in phononic crystals and the observation of coherent phonon scattering at room temperature",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Drew F. Goettler",
+        "Mehmet Su",
+        "Zayd C. Leseman",
+        "Charles M. Reinke",
+        "Ihab El-Kady"
+      ],
+      "venue": "Nature Communications",
+      "venueShort": "Nat. Commun.",
+      "year": 2015,
+      "volume": "6",
+      "issue": "1",
+      "pages": "7228",
+      "type": "journal",
+      "doi": "10.1038/ncomms8228",
+      "url": "https://doi.org/10.1038/ncomms8228",
+      "pmid": "26105560",
+      "topics": [
+        "phononic-crystals",
+        "thermal-transport"
+      ],
+      "featured": true,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Large reductions in the thermal conductivity of thin silicon membranes have been demonstrated in various porous structures. However, the role of coherent boundary scattering in such structures has become a matter of some debate. Here we report on the first experimental observation of coherent phonon boundary scattering at room temperature in 2D phononic crystals formed by the introduction of air holes in a silicon matrix with minimum feature sizes >100 nm."
+    },
+    {
+      "id": "alaie-2015-fib-platinum-thermal-conductivity",
+      "title": "Thermal conductivity and nanocrystalline structure of platinum deposited by focused ion beam",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Drew F Goettler",
+        "Ying-Bing Jiang",
+        "Khawar Abbas",
+        "Mohammadhosein Ghasemi Baboly",
+        "D H Anjum",
+        "S Chaieb",
+        "Zayd C Leseman"
+      ],
+      "venue": "Nanotechnology",
+      "venueShort": "Nanotechnology",
+      "year": 2015,
+      "volume": "26",
+      "issue": "8",
+      "pages": "085704",
+      "type": "journal",
+      "doi": "10.1088/0957-4484/26/8/085704",
+      "url": "https://doi.org/10.1088/0957-4484/26/8/085704",
+      "pmid": "25649468",
+      "topics": [
+        "thermal-transport",
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Pt deposited by focused ion beam (FIB) is a common material used for attachment of nanosamples, repair of integrated circuits, and synthesis of nanostructures. Despite its common use little information is available on its thermal properties. In this work, Pt deposited by FIB is characterized thermally, structurally, and chemically. Its thermal conductivity is found to be substantially lower than the bulk value of Pt, 7.2 W m(-1) K(-1) versus 71.6 W m(-1) K(-1) at room temperature. The low thermal conductivity is attributed to the nanostructure of the material and its chemical composition."
+    },
+    {
+      "id": "kazemi-2014-graphene-nano-objects-spie",
+      "title": "Graphene nano-objects tailored by interference lithography",
+      "authors": [
+        "Alireza Kazemi",
+        "Xiang He",
+        "Javad Ghasemi",
+        "Seyed H. Alaie",
+        "Noel M. Dawson",
+        "Brianna Klein",
+        "Karissa Kiesow",
+        "Douglas Wozniak",
+        "Terefe Habteyes",
+        "Steven R. J. Brueck",
+        "Sanjay Krishna"
+      ],
+      "venue": "Proc. SPIE 9168, Carbon Nanotubes, Graphene, and Associated Devices VII",
+      "venueShort": "Proc. SPIE 9168",
+      "year": 2014,
+      "volume": "9168",
+      "pages": "91680B",
+      "type": "conference",
+      "doi": "10.1117/12.2060003",
+      "url": "https://doi.org/10.1117/12.2060003",
+      "topics": [
+        "advanced-manufacturing"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "We propose a facile approach to fabricate graphene nano-objects (GNOs) using interference lithography (IL) and direct self-assembly of nanoparticles. Uniformly spaced parallel photoresist (PR) lines and periodic hole arrays are proposed as an etch mask for producing graphene nanoribbons (GNRs), and graphene nanomesh (GNM), respectively. In a different experiment, the PR line arrays are transferred to uniform oxide channels, and silica nanoparticle dispersions with an average size of 10 nm are spun on the patterned surface, leaving a monolayer uniform nanoparticle assembly on the graphene."
+    },
+    {
+      "id": "ghasemi-baboly-2013-coupled-oscillations",
+      "title": "The effect of stiffness and mass on coupled oscillations in a phononic crystal",
+      "authors": [
+        "M. Ghasemi Baboly",
+        "M. F. Su",
+        "C. M. Reinke",
+        "S. Alaie",
+        "D. F. Goettler",
+        "I. El-Kady",
+        "Z. C. Leseman"
+      ],
+      "venue": "AIP Advances",
+      "venueShort": "AIP Adv.",
+      "year": 2013,
+      "volume": "3",
+      "issue": "11",
+      "pages": "112121",
+      "type": "journal",
+      "doi": "10.1063/1.4834335",
+      "url": "https://doi.org/10.1063/1.4834335",
+      "topics": [
+        "phononic-crystals"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Insight into phononic bandgap formation is presented using a first principles-type approach where phononic lattices are treated as coupled oscillators connected via massless tethers. The stiffness of the tethers and the mass of the oscillator are varied and their influences on the bandgap formation are deduced. This analysis is reinforced by conducting numerical simulations to examine the modes bounding the bandgap and highlighting the effect of the above parameters."
+    },
+    {
+      "id": "alaie-2013-suspended-island-platform",
+      "title": "Microfabricated suspended island platform for the measurement of in-plane thermal conductivity of thin films and nanostructured materials with consideration of contact resistance",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Drew F. Goettler",
+        "Khawar Abbas",
+        "Mehmet F. Su",
+        "Charles M. Reinke",
+        "Ihab El-Kady",
+        "Zayd C. Leseman"
+      ],
+      "venue": "Review of Scientific Instruments",
+      "venueShort": "Rev. Sci. Instrum.",
+      "year": 2013,
+      "volume": "84",
+      "issue": "10",
+      "pages": "105003",
+      "type": "journal",
+      "doi": "10.1063/1.4824076",
+      "url": "https://doi.org/10.1063/1.4824076",
+      "pmid": "24182154",
+      "topics": [
+        "thermal-transport",
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "A technique based on suspended islands is described to measure the in-plane thermal conductivity of thin films and nano-structured materials, and is also employed for measurements of several samples with a single measurement platform. Using systematic steps for measurements, the characterization of the thermal resistances of a sample and its contacts are studied. The calibration of the contacts in this method is independent of the geometry, size, materials, and uniformity of contacts."
+    },
+    {
+      "id": "liu-2013-sub-pg-mass-sensing",
+      "title": "Sub-pg mass sensing and measurement with an optomechanical oscillator",
+      "authors": [
+        "Fenfei Liu",
+        "Seyedhamidreza Alaie",
+        "Zayd C. Leseman",
+        "Mani Hossein-Zadeh"
+      ],
+      "venue": "Optics Express",
+      "venueShort": "Opt. Express",
+      "year": 2013,
+      "volume": "21",
+      "issue": "17",
+      "pages": "19555-19567",
+      "type": "journal",
+      "doi": "10.1364/oe.21.019555",
+      "url": "https://doi.org/10.1364/oe.21.019555",
+      "pmid": "24105503",
+      "topics": [
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Mass sensing based on mechanical oscillation frequency shift in micro/nano scale mechanical oscillators is a well-known and widely used technique. Piezo-electric, electronic excitation/detection and free-space optical detection are the most common techniques used for monitoring the minute frequency shifts induced by added mass."
+    },
+    {
+      "id": "alaie-2013-flexural-extensional-phononic",
+      "title": "Effects of flexural and extensional excitation modes on the transmission spectrum of phononic crystals operating at gigahertz frequencies",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Mehmet F. Su",
+        "Drew F. Goettler",
+        "Ihab El-Kady",
+        "Zayd Leseman"
+      ],
+      "venue": "Journal of Applied Physics",
+      "venueShort": "J. Appl. Phys.",
+      "year": 2013,
+      "volume": "113",
+      "issue": "10",
+      "pages": "103513",
+      "type": "journal",
+      "doi": "10.1063/1.4790485",
+      "url": "https://doi.org/10.1063/1.4790485",
+      "topics": [
+        "phononic-crystals"
+      ],
+      "featured": false,
+      "onOriginalSite": true,
+      "verifiedBy": "crossref",
+      "abstract": "Phononic crystals (PnCs) are a class of materials that are capable of manipulating elastodynamic waves. Much of the research on PnCs, both theoretical and experimental, focus on studying the transmission spectrum of PnCs in an effort to characterize and engineer their phononic band gaps. Although most studies have shown acceptable agreement between the theoretical and experimental bandgaps, perfect matches are elusive."
+    },
+    {
+      "id": "liu-2013-mass-sensing-cleo",
+      "title": "On the Performance and Sensitivity Limit of Mass Sensing with Optomechanical Oscillation",
+      "authors": [
+        "Fenfei Liu",
+        "Seyedhamidreza Alaie",
+        "Yang Deng",
+        "Zayd C. Leseman",
+        "Mani Hossein-Zadeh"
+      ],
+      "venue": "CLEO: 2013 (Conference on Lasers and Electro-Optics), paper CM4O.8",
+      "venueShort": "CLEO 2013",
+      "year": 2013,
+      "pages": "CM4O.8",
+      "type": "conference",
+      "doi": "10.1364/cleo_si.2013.cm4o.8",
+      "url": "https://doi.org/10.1364/cleo_si.2013.cm4o.8",
+      "topics": [
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "We characterize the mass sensing properties of microtoroidal optomechanical oscillator (OMO). We show a record sensitivity slope of 1300 Hz/pg and study the impact of mass distribution, mode selection and noise on mass sensitivity."
+    },
+    {
+      "id": "alaie-2012-thermal-conductivity-sinx-imece",
+      "title": "Measurement of In-Plane Thermal Conductivity Using Suspended SiNx Islands",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Drew F. Goettler",
+        "Khawar Abbas",
+        "Ihab El-Kady",
+        "Zayd C. Leseman"
+      ],
+      "venue": "ASME International Mechanical Engineering Congress and Exposition (IMECE2012), Volume 9: Micro- and Nano-Systems Engineering and Packaging, Parts A and B",
+      "venueShort": "ASME IMECE 2012",
+      "year": 2012,
+      "pages": "611-615",
+      "type": "conference",
+      "doi": "10.1115/imece2012-88786",
+      "url": "https://doi.org/10.1115/imece2012-88786",
+      "topics": [
+        "thermal-transport",
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "In order to measure in-plane thermal conductivity, electrical resistivity, and Seebeck Coefficient of Phononic Crystals (PnCs) a micro device is designed and fabricated to host different nano-scale samples. The device is comprised of two SiNx suspended membranes with patterned by Pt on top and covered by AlN. The Pt deposited on these two membranes or islands are dual-purpose temperature sensors and heaters. One side of a sample can be attached to each of the two islands. In this way 1-D heat flow can be established in the material to be tested."
+    },
+    {
+      "id": "abbas-2012-thermal-actuators",
+      "title": "Design and characterization of a low temperature gradient and large displacement thermal actuators for in situ mechanical testing of nanoscale materials",
+      "authors": [
+        "Khawar Abbas",
+        "Seyedhamidreza Alaie",
+        "Zayd C Leseman"
+      ],
+      "venue": "Journal of Micromechanics and Microengineering",
+      "venueShort": "J. Micromech. Microeng.",
+      "year": 2012,
+      "volume": "22",
+      "issue": "12",
+      "pages": "125027",
+      "type": "journal",
+      "doi": "10.1088/0960-1317/22/12/125027",
+      "url": "https://doi.org/10.1088/0960-1317/22/12/125027",
+      "topics": [
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref"
+    },
+    {
+      "id": "omidi-2012-cnt-composite-cylinders",
+      "title": "Analysis of the vibrational behavior of the composite cylinders reinforced with non-uniform distributed carbon nanotubes using micro-mechanical approach",
+      "authors": [
+        "Meisam Omidi",
+        "S. Alaie",
+        "Amir Rousta"
+      ],
+      "venue": "Meccanica",
+      "venueShort": "Meccanica",
+      "year": 2012,
+      "volume": "47",
+      "issue": "4",
+      "pages": "817-833",
+      "type": "journal",
+      "doi": "10.1007/s11012-011-9450-0",
+      "url": "https://doi.org/10.1007/s11012-011-9450-0",
+      "topics": [],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref"
+    },
+    {
+      "id": "goettler-2011-33ghz-phononic-crystal",
+      "title": "Realization of a 33 GHz phononic crystal fabricated in a freestanding membrane",
+      "authors": [
+        "Drew F. Goettler",
+        "Mehmet F. Su",
+        "Charles M. Reinke",
+        "Seyedhamidreza Alaie",
+        "Patrick E. Hopkins",
+        "Roy H. Olsson",
+        "Ihab El-Kady",
+        "Zayd C. Leseman"
+      ],
+      "venue": "AIP Advances",
+      "venueShort": "AIP Adv.",
+      "year": 2011,
+      "volume": "1",
+      "issue": "4",
+      "pages": "042001",
+      "type": "journal",
+      "doi": "10.1063/1.3676170",
+      "url": "https://doi.org/10.1063/1.3676170",
+      "topics": [
+        "phononic-crystals"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "Phononic crystals (PnCs) are man-made structures with periodically varying material properties such as density, ρ, and elastic modulus, E. Periodic variations of the material properties with nanoscale characteristic dimensions yield PnCs that operate at frequencies above 10 GHz, allowing for the manipulation of thermal properties. In this article, a 2D simple cubic lattice PnC operating at 33 GHz is reported. The PnC is created by nanofabrication with a focused ion beam."
+    },
+    {
+      "id": "mousavi-2010-strain-energy-release-imece",
+      "title": "Nonlinear Approach for Strain Energy Release Rate in Micro Cantilevers",
+      "authors": [
+        "Arash Kheyraddini Mousavi",
+        "Seyedhamidreza Alaie",
+        "Maheshwar R. Kashamolla",
+        "Zayd Chad Leseman"
+      ],
+      "venue": "ASME International Mechanical Engineering Congress and Exposition (IMECE2010), Volume 10: Micro and Nano Systems",
+      "venueShort": "ASME IMECE 2010",
+      "year": 2010,
+      "pages": "51-56",
+      "type": "conference",
+      "doi": "10.1115/imece2010-38905",
+      "url": "https://doi.org/10.1115/imece2010-38905",
+      "topics": [
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "An analytical Mixed Mode I & II crack propagation model is used to analyze the experimental results of stiction failed micro cantilevers on a rigid substrate and to determine the critical strain energy release rate (adhesion energy). Using nonlinear beam deflection theory, the shape of the beam being peeled off of a rigid substrate can be accurately modeled. Results show that the model can fit the experimental data with an average root mean square error of less than 5 ran even at relatively large deflections which happens in some MEMS applications."
+    },
+    {
+      "id": "alaie-2010-fea-phononic-crystal-imece",
+      "title": "Finite Element Analysis of a Phononic Crystal at Gigahertz Frequencies",
+      "authors": [
+        "Seyedhamidreza Alaie",
+        "Arash K. Mousavi",
+        "Mehmet Su",
+        "Zayd C. Leseman"
+      ],
+      "venue": "ASME International Mechanical Engineering Congress and Exposition (IMECE2010), Volume 13: Sound, Vibration and Design",
+      "venueShort": "ASME IMECE 2010",
+      "year": 2010,
+      "pages": "389-393",
+      "type": "conference",
+      "doi": "10.1115/imece2010-39005",
+      "url": "https://doi.org/10.1115/imece2010-39005",
+      "topics": [
+        "phononic-crystals"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "In this paper, the vibrational behavior of a phononic crystal is studied at gigahertz frequencies. The phononic crystal is comprised of a silicon slab with tungsten inclusions filtering out waves within the frequency range of 0.7 GHz to 1.1 GHz. Two-dimensional harmonic finite element analysis (FEA) is employed to model the transmission of stresswaves launched from a transmitter and passing through the crystal. The numerical results are compared with another prevalent numerical method, finite difference time domain (FDTD), as well as with experimental results."
+    },
+    {
+      "id": "abbas-2010-radiation-pressure-imece",
+      "title": "Use of Radiation Pressure to Calibrate Sub Micro-Newton Forces and Damping Ratios",
+      "authors": [
+        "Khawar Abbas",
+        "Seyedhamidreza Alaie",
+        "Mani Hossein-Zadeh",
+        "Zayd C. Leseman"
+      ],
+      "venue": "ASME International Mechanical Engineering Congress and Exposition (IMECE2010), Volume 10: Micro and Nano Systems",
+      "venueShort": "ASME IMECE 2010",
+      "year": 2010,
+      "pages": "57-61",
+      "type": "conference",
+      "doi": "10.1115/imece2010-38984",
+      "url": "https://doi.org/10.1115/imece2010-38984",
+      "topics": [
+        "mems-nems"
+      ],
+      "featured": false,
+      "onOriginalSite": false,
+      "verifiedBy": "crossref",
+      "abstract": "We present a noncontact method to calibrate micro/nanostructures using sub-nN forces. In this work, a microcantilever’s material properties as well as damping ratio are determined using two independent laser systems. A continuous wave laser system is used as a heterodyne interferometer to determine displacements while another laser system is pulsed in order to produce radiation pressure. A noncontact method is preferred while calibrating sub-μN forces since no material is transferred between the calibrating apparatus and (NEMS/MEMS) to be calibrated."
+    }
+  ]
+}

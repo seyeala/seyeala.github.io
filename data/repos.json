@@ -1,0 +1,444 @@
+{
+  "updated": "2026-12-23",
+  "account": "seyeala",
+  "profileUrl": "https://github.com/seyeala",
+  "categories": [
+    {
+      "slug": "research",
+      "label": "Research code",
+      "blurb": "Acquisition, alignment and experiment-automation code for pressure-sensing and ultrasound echo experiments."
+    },
+    {
+      "slug": "ml-methods",
+      "label": "Machine-learning methods",
+      "blurb": "Models and curve-fitting methods, including networks written from scratch in MATLAB and custom TensorFlow layers."
+    },
+    {
+      "slug": "llm",
+      "label": "Language-model tooling",
+      "blurb": "Fine-tuning, numeric-input experiments and agent tooling for language models."
+    },
+    {
+      "slug": "teaching",
+      "label": "Teaching",
+      "blurb": "Course notebooks, assignments and class exercises."
+    },
+    {
+      "slug": "other",
+      "label": "Other projects",
+      "blurb": "Side projects outside the lab's core research, including engineering-design and market-analysis code."
+    }
+  ],
+  "repos": [
+    {
+      "name": "echpressure2",
+      "url": "https://github.com/seyeala/echpressure2",
+      "title": "echpressure2: pressure–echo alignment and signal processing",
+      "description": "Python package and command-line tools that index, calibrate and time-align pressure-sensor logs with oscilloscope echo waveforms, extract waveform features through pluggable adapters, and export machine-learning-ready datasets. The README acknowledges support from NIH/NIBIB award R21EB030654.",
+      "category": "research",
+      "language": "Python",
+      "topics": [
+        "ultrasound",
+        "pressure sensing",
+        "signal processing",
+        "data alignment",
+        "dataset tooling"
+      ],
+      "updated": "2026-09-28",
+      "featured": true,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "phantomtest",
+      "url": "https://github.com/seyeala/phantomtest",
+      "title": "PhantomTest: acquisition and control for tissue-mimicking phantom experiments",
+      "description": "NI-DAQmx analog-input and analog-output utilities for tissue-mimicking phantom experiments: pressure-signal acquisition, waveform generation, timestamped CSV logging and coordination with PicoScope echo capture, configured through YAML files. The README states it was developed under NIH R21 award R21EB030654.",
+      "category": "research",
+      "language": "Python",
+      "topics": [
+        "data acquisition",
+        "NI-DAQmx",
+        "tissue phantom",
+        "experiment automation",
+        "ultrasound"
+      ],
+      "updated": "2026-09-28",
+      "featured": true,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "autonomus_data_collection_setup_fatigue_pressure_chamber_",
+      "url": "https://github.com/seyeala/autonomus_data_collection_setup_fatigue_pressure_chamber_",
+      "title": "Fatigue pressure-chamber data-collection setup",
+      "description": "SolidWorks parts and assembly for a fatigue pressure-chamber test setup, with Python (OpenCV) scripts that capture camera images at set intervals during pressure cycling and convert image sequences to video.",
+      "category": "research",
+      "language": "Python",
+      "topics": [
+        "fatigue testing",
+        "pressure chamber",
+        "image acquisition",
+        "SolidWorks",
+        "OpenCV"
+      ],
+      "updated": "2026-05-31",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "echotempralvspressure",
+      "url": "https://github.com/seyeala/echotempralvspressure",
+      "title": "Echo–pressure dataset indexer",
+      "description": "Small Python tool that scans data folders, pairs each echo CSV file with the folder's pressure.csv, and writes a JSON index, a summary CSV and an error log. Runs locally or on Google Colab.",
+      "category": "research",
+      "language": "Python",
+      "topics": [
+        "dataset indexing",
+        "ultrasound echo",
+        "pressure data",
+        "CSV",
+        "CLI"
+      ],
+      "updated": "2026-08-28",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "Piecwise-Polynomial-Models-with-Shared-Coefficients-in-Tensorflow",
+      "url": "https://github.com/seyeala/Piecwise-Polynomial-Models-with-Shared-Coefficients-in-Tensorflow",
+      "title": "Piecewise polynomial models with shared coefficients in TensorFlow",
+      "description": "TensorFlow/Keras notebook that fits two datasets with a dual polynomial model sharing one set of coefficients, using custom layers, a custom loss and a sigmoid-conditioned break point, inspired by the Mooney-Rivlin hyperelastic model. Includes the uniaxial-tensile and planar-shear test data; the README cites the related HardwareX article.",
+      "category": "ml-methods",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "TensorFlow",
+        "curve fitting",
+        "Mooney-Rivlin",
+        "hyperelasticity",
+        "custom layers"
+      ],
+      "updated": "2025-03-02",
+      "featured": true,
+      "relatedPublication": "10.1016/j.ohx.2024.e00608",
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "Transformer_Classifier_POS_in_matlab",
+      "url": "https://github.com/seyeala/Transformer_Classifier_POS_in_matlab",
+      "title": "Transformer part-of-speech classifier in MATLAB",
+      "description": "A transformer encoder for part-of-speech tagging written with basic MATLAB functions, including multi-headed attention, positional encoding, feed-forward layers, a classifier head and hand-written forward and backward passes.",
+      "category": "ml-methods",
+      "language": "MATLAB",
+      "topics": [
+        "transformer",
+        "MATLAB",
+        "from scratch",
+        "POS tagging",
+        "backpropagation"
+      ],
+      "updated": "2024-01-08",
+      "featured": true,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "neural-network-classifier-for-MNIST-implemented-in-matlab",
+      "url": "https://github.com/seyeala/neural-network-classifier-for-MNIST-implemented-in-matlab",
+      "title": "MNIST neural-network classifier in MATLAB",
+      "description": "A fully connected neural network for MNIST digit classification written with basic MATLAB functions: self-implemented feed-forward and back-propagation, tanh hidden layers, softmax output and SGD with an optional velocity term. The README reports about 98% test accuracy.",
+      "category": "ml-methods",
+      "language": "MATLAB",
+      "topics": [
+        "MNIST",
+        "MATLAB",
+        "from scratch",
+        "backpropagation",
+        "SGD"
+      ],
+      "updated": "2024-01-07",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "HX_Mooney_Rivlin-CurevFit",
+      "url": "https://github.com/seyeala/HX_Mooney_Rivlin-CurevFit",
+      "title": "Mooney-Rivlin parameter curve fitting",
+      "description": "Colab notebook that fits Mooney-Rivlin parameters to uniaxial and planar stress-strain data using TensorFlow.",
+      "category": "ml-methods",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "Mooney-Rivlin",
+        "curve fitting",
+        "TensorFlow",
+        "hyperelasticity"
+      ],
+      "updated": "2024-06-21",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "rag-t5-maxlora",
+      "url": "https://github.com/seyeala/rag-t5-maxlora",
+      "title": "RAG-T5-MaxLoRA: LoRA/QLoRA fine-tuning and evaluation",
+      "description": "Research codebase for LoRA/QLoRA-style fine-tuning and evaluation of encoder-decoder models such as FLAN-T5 and decoder-only causal models, with architecture-aware adapter defaults, Alpaca and SST-2 data preparation, adapter merging, a Gradio chat demo and a test suite.",
+      "category": "llm",
+      "language": "Python",
+      "topics": [
+        "LoRA",
+        "QLoRA",
+        "FLAN-T5",
+        "fine-tuning",
+        "PEFT"
+      ],
+      "updated": "2026-09-28",
+      "featured": true,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "LLM_Numeric_inputs",
+      "url": "https://github.com/seyeala/LLM_Numeric_inputs",
+      "title": "Numeric inputs for language models",
+      "description": "PyTorch experiment that wraps a pre-trained GPT-2 model with trainable input and output projection layers for numeric values while the transformer layers stay frozen, with scripts for number-to-number, text-to-number and mixed alignment training.",
+      "category": "llm",
+      "language": "Python",
+      "topics": [
+        "GPT-2",
+        "numeric inputs",
+        "projection layers",
+        "PyTorch",
+        "alignment training"
+      ],
+      "updated": "2024-05-10",
+      "featured": true,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "Registered_OS_NVDA_Tools",
+      "url": "https://github.com/seyeala/Registered_OS_NVDA_Tools",
+      "title": "Durable agent runtime and tool catalogue",
+      "description": "Python package (agent_runtime) for running agent tasks durably: a client submits a task and a separate worker runs it and can resume from the last completed step, with DBOS or Temporal engines, models and tools defined in configuration files, NVIDIA retrieval tools, budgets and approvals, and offline tests.",
+      "category": "llm",
+      "language": "Python",
+      "topics": [
+        "agent runtime",
+        "durable execution",
+        "tool calling",
+        "DBOS",
+        "Temporal"
+      ],
+      "updated": "2026-12-18",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "HW1_Applied_Deep_learning_ME405",
+      "url": "https://github.com/seyeala/HW1_Applied_Deep_learning_ME405",
+      "title": "ME 405 Applied Deep Learning: homework 1 starter",
+      "description": "Starter material for an ME 405 Applied Deep Learning homework on visual state detection with transfer learning: the assignment PDF, a Colab starter notebook, and a pip-installable Gradio wrapper for image and video classification that can be tried from a phone.",
+      "category": "teaching",
+      "language": "Python",
+      "topics": [
+        "applied deep learning",
+        "transfer learning",
+        "Gradio",
+        "image classification",
+        "course material"
+      ],
+      "updated": "2025-10-02",
+      "featured": true,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "ME228_2025_spring",
+      "url": "https://github.com/seyeala/ME228_2025_spring",
+      "title": "ME 228 (Spring 2025) notebooks",
+      "description": "Colab notebooks for ME 228: Newton's law of cooling, free and forced vibration of mass-spring systems, and convergence of series with Taylor and Maclaurin expansions, each combining derivations, Python plots and homework problems.",
+      "category": "teaching",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "ODEs",
+        "vibration",
+        "series",
+        "Colab",
+        "course material"
+      ],
+      "updated": "2025-04-08",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "class_excercise",
+      "url": "https://github.com/seyeala/class_excercise",
+      "title": "TensorFlow.js webcam classification demo",
+      "description": "Minimal web page that loads an exported TensorFlow.js model, starts the webcam and streams live class predictions, with a small Python helper that patches missing input shapes in exported model files.",
+      "category": "teaching",
+      "language": "JavaScript",
+      "topics": [
+        "TensorFlow.js",
+        "webcam",
+        "image classification",
+        "class exercise"
+      ],
+      "updated": "2025-11-25",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    },
+    {
+      "name": "poject_applied_deep_learning",
+      "url": "https://github.com/seyeala/poject_applied_deep_learning",
+      "title": "ME 405 Applied Deep Learning: open-ended project brief",
+      "description": "The assignment brief (PDF) for the Fall 2025 ME 405 open-ended applied deep learning project, in which students define their own problem, build a dataset, train a model and deploy a simple demo.",
+      "category": "teaching",
+      "language": "PDF",
+      "topics": [
+        "applied deep learning",
+        "course project",
+        "assignment"
+      ],
+      "updated": "2025-11-20",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": false,
+      "quality": "stub"
+    },
+    {
+      "name": "ME425AIAsssitant",
+      "url": "https://github.com/seyeala/ME425AIAsssitant",
+      "title": "ME 425 Course Assistant: terms of use and privacy policy",
+      "description": "Terms of use and privacy policy for the ME 425 Course Assistant, an educational tool that helps students review Applied Deep Learning for Mechanical Engineering course material at NMSU. The repository contains only this document.",
+      "category": "teaching",
+      "language": "Markdown",
+      "topics": [
+        "course assistant",
+        "terms of use",
+        "privacy policy"
+      ],
+      "updated": "2025-12-05",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "stub"
+    },
+    {
+      "name": "Note-on-ODE",
+      "url": "https://github.com/seyeala/Note-on-ODE",
+      "title": "Lecture note on free and forced vibration (ODEs)",
+      "description": "A single Colab notebook: an Engineering Analysis lecture note on free and forced vibration of mass-spring systems with worked solutions, interactive plots and homework problems. The same notebook also appears in ME228_2025_spring.",
+      "category": "teaching",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "ODEs",
+        "vibration",
+        "lecture note",
+        "Colab"
+      ],
+      "updated": "2025-03-19",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "stub"
+    },
+    {
+      "name": "MECH-ENG-DNA",
+      "url": "https://github.com/seyeala/MECH-ENG-DNA",
+      "title": "MECH-ENG-DNA: beam wall-mount design with traceable verification",
+      "description": "Development-stage engineering project for a wall-mounted aluminium beam with 3D-printed brackets, keeping requirements, CAD, meshes, finite-element runs, source evidence and automated checks together under a documented assurance framework. The README states it is not an engineering release.",
+      "category": "other",
+      "language": "Python",
+      "topics": [
+        "mechanical design",
+        "finite element analysis",
+        "traceability",
+        "verification",
+        "CAD"
+      ],
+      "updated": "2026-12-20",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "simple_market_regressions",
+      "url": "https://github.com/seyeala/simple_market_regressions",
+      "title": "Cross-market regressions",
+      "description": "Config-driven framework that trains, saves, reloads and explains a one-layer TensorFlow/Keras linear regression predicting a target instrument's next-session return from source-instrument and FX returns.",
+      "category": "other",
+      "language": "Python",
+      "topics": [
+        "finance",
+        "linear regression",
+        "TensorFlow",
+        "time series"
+      ],
+      "updated": "2026-08-27",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "momentum-forecast",
+      "url": "https://github.com/seyeala/momentum-forecast",
+      "title": "Momentum Forecast",
+      "description": "Small Python package of deterministic formulas and fitting utilities for momentum-line forecasting: log returns, trading-cost accounting, Gaussian continuation probabilities, signal-to-noise scores and AR(1) persistence. It does not fetch market data or run backtests.",
+      "category": "other",
+      "language": "Python",
+      "topics": [
+        "finance",
+        "time series",
+        "statistics",
+        "forecasting"
+      ],
+      "updated": "2026-08-21",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "substantial"
+    },
+    {
+      "name": "Market-State-News-Tensor-Architecture",
+      "url": "https://github.com/seyeala/Market-State-News-Tensor-Architecture",
+      "title": "Market-state and news-tensor toolkit",
+      "description": "Partly implemented point-in-time research toolkit for market features, return and trading labels, and cost-aware validation designed to avoid look-ahead leakage; the README lists event tensors and context features as not started.",
+      "category": "other",
+      "language": "Python",
+      "topics": [
+        "finance",
+        "feature engineering",
+        "point-in-time data",
+        "labels"
+      ],
+      "updated": "2026-06-12",
+      "featured": false,
+      "relatedPublication": null,
+      "hasReadme": true,
+      "quality": "small"
+    }
+  ]
+}

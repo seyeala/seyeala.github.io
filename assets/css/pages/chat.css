@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Chat styles: chatbot.html and the floating launcher (assets/js/chat-widget.js).
+   Tokens only (see assets/css/site.css), so light and dark both work.
+   The answers inside the chat are styled from assets/js/chat-core.js, because
+   the Deep Chat component renders them in a shadow root.
+   ========================================================================== */
+
+/* ---- Shared: chat frame -------------------------------------------------- */
+.chat-shell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.chat-shell__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.chat-shell__mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.875rem; height: 1.875rem;
+  border-radius: 50%;
+  background: var(--accent-solid);
+  color: var(--on-accent);
+}
+.chat-shell__mark .icon { width: 1rem; height: 1rem; }
+.chat-shell__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-shell__title small { display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
+.chat-shell__bar .badge { flex: none; }
+.chat-shell__bar .icon-btn { flex: none; width: 2.25rem; height: 2.25rem; }
+.chat-shell__bar .icon-btn .icon { width: 1.125rem; height: 1.125rem; }
+.chat-shell__text-btn {
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.chat-shell__text-btn:hover { color: var(--text); background: var(--surface); border-color: var(--border); }
+.chat-shell__text-btn .icon { width: 0.9em; height: 0.9em; }
+.chat-shell__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--surface);
+}
+.chat-shell__body deep-chat { display: block; width: 100%; height: 100%; }
+.chat-shell__foot {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.chat-loading, .chat-unavailable {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.chat-loading { justify-items: center; text-align: center; }
+.chat-unavailable p { margin: 0; }
+.chat-unavailable strong { color: var(--text); }
+
+/* ---- chatbot.html --------------------------------------------------------- */
+/* Compact page title (instead of .page-hero) so the chat panel, including its
+   question box, fits in the first viewport. --chat-head-h is the space the
+   title block takes above the panel. */
+.chat-page { --chat-head-h: 12.5rem; }
+.chat-section { padding-top: var(--space-5); }
+.chat-head { margin-bottom: var(--space-4); max-width: 46rem; }
+.chat-head .eyebrow { margin-bottom: var(--space-1); }
+.chat-head h1 { margin: 0 0 var(--space-2); font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); }
+.chat-head__lead { margin: 0; color: var(--text-muted); font-size: var(--fs-base); line-height: 1.5; }
+.chat-shell__foot strong { color: var(--text); }
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.chat-page .chat-shell {
+  height: calc(100vh - var(--header-h) - var(--chat-head-h));
+  height: calc(100dvh - var(--header-h) - var(--chat-head-h));
+  min-height: 22rem;
+  max-height: 46rem;
+}
+.chat-side { display: grid; gap: var(--space-5); min-width: 0; }
+.chat-side h2 { font-size: var(--fs-lg); margin: 0 0 var(--space-2); }
+.chat-side p { color: var(--text-muted); font-size: var(--fs-sm); }
+.chat-examples { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.chat-examples li { margin: 0; max-width: 100%; }
+.chat-examples .chip { white-space: normal; text-align: left; height: auto; line-height: 1.3; padding-block: 0.45rem; }
+
+.tool-list { margin: var(--space-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.tool-list li { margin: 0; padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.tool-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.tool-list__name {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.tool-list__params { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.4; color: var(--text-muted); overflow-wrap: anywhere; }
+.tool-list__desc { margin: 0.2rem 0 0; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.5; }
+
+@media (min-width: 62rem) {
+  .chat-page { --chat-head-h: 10.5rem; }
+  .chat-layout { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--space-7); }
+  /* the chat stays in view while the side column scrolls */
+  .chat-page .chat-shell { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+}
+@media (max-width: 40rem) {
+  .chat-head__lead { font-size: var(--fs-sm); }
+  .chat-shell__title small { display: none; }
+  .chat-page .chat-shell__bar .badge { display: none; }
+}
+
+/* ---- Floating launcher (every page except chatbot.html) ------------------ */
+.chat-launcher {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 200;               /* above the header (100), below the skip link (300) */
+  pointer-events: none;       /* only the button and the panel take clicks */
+}
+.chat-launcher > * { pointer-events: auto; }
+
+.chat-launcher__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.1rem 0 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: var(--shadow-md), 0 6px 18px -6px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  margin-left: auto;
+}
+.chat-launcher__btn:hover { background: var(--accent-solid-hover); transform: translateY(-1px); }
+.chat-launcher__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chat-launcher__btn .icon { width: 1.25rem; height: 1.25rem; }
+.chat-launcher.is-open .chat-launcher__btn { padding: 0; width: 3rem; justify-content: center; }
+.chat-launcher.is-open .chat-launcher__label { display: none; }
+
+.chat-launcher__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  width: min(26rem, calc(100vw - 2rem));
+  height: min(40rem, calc(100vh - var(--header-h) - 6rem));
+  height: min(40rem, calc(100dvh - var(--header-h) - 6rem));
+  min-height: 18rem;
+  transform-origin: bottom right;
+  animation: chat-pop 0.16s ease-out;
+}
+.chat-launcher__panel[hidden] { display: none; }
+@keyframes chat-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Phones: small round button; the panel becomes a full-screen sheet */
+@media (max-width: 40rem) {
+  .chat-launcher__btn { width: 3rem; padding: 0; justify-content: center; }
+  .chat-launcher__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chat-launcher.is-open { inset: 0; }
+  .chat-launcher.is-open .chat-launcher__btn { display: none; }
+  .chat-launcher__panel {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    animation-name: chat-sheet;
+  }
+  .chat-launcher__panel .chat-shell__bar { padding-top: max(var(--space-2), env(safe-area-inset-top)); }
+  .chat-launcher__panel .chat-shell__foot { padding-bottom: max(var(--space-2), env(safe-area-inset-bottom)); }
+  /* keep the last footer line clear of the round button */
+  .has-chat-launcher .site-footer__bottom { padding-right: 3.5rem; }
+  .chat-sheet-open { overflow: hidden; }
+}
+/* Tablets and small laptops: the pill would sit on the right-aligned last footer line */
+@media (min-width: 40.01rem) and (max-width: 80rem) {
+  .has-chat-launcher .site-footer__bottom { padding-bottom: 4.5rem; }
+}
+/* The open mobile menu owns the screen: hide the closed launcher under it */
+.nav-open .chat-launcher:not(.is-open) { display: none; }
+@keyframes chat-sheet {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher__panel { animation: none; }
+  .chat-launcher__btn { transition: none; }
+  .chat-launcher__btn:hover { transform: none; }
+}
+@media print {
+  .chat-launcher, .chat-page .chat-shell { display: none !important; }
+}

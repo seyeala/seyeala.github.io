@@ -1,0 +1,46 @@
+/* Page styles for join.html and updates.html. Tokens only (see assets/css/site.css). */
+
+/* In-page navigation under the page hero */
+.page-toc { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.page-toc .chip { text-decoration: none; }
+
+/* Opportunities callout: text beside the actions on wide screens */
+.join-opening { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); padding: var(--space-5); }
+.join-opening__text { flex: 1 1 24rem; max-width: 44rem; }
+.join-opening__text > :last-child { margin-bottom: 0; }
+.join-opening .callout__title { font-size: var(--fs-md); margin-bottom: var(--space-2); }
+.join-opening .btn-row { flex: 0 1 auto; }
+
+/* Contact card */
+.contact-card { font-style: normal; }
+.contact-card .card__text { margin-bottom: var(--space-4); }
+.contact-card .card__footer { padding-top: var(--space-5); }
+
+/* Service card (single, readable width) */
+.join-service { max-width: 40rem; }
+
+/* Plain list of external links inside a card */
+.link-list { margin: 0; padding: 0; list-style: none; }
+.link-list li { margin: 0; padding-block: var(--space-2); border-top: 1px solid var(--border); }
+.link-list li:first-child { border-top: 0; padding-top: 0; }
+.link-list li:last-child { padding-bottom: 0; }
+.link-list .icon { width: 0.9em; height: 0.9em; vertical-align: -0.08em; color: var(--text-muted); }
+
+/* Responsive calendar embed (white mat: Google Calendar always renders light) */
+.calendar-embed { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
+.calendar-embed iframe { display: block; width: 100%; height: clamp(26rem, 70vh, 40rem); border: 0; }
+.calendar-embed__note { margin: var(--space-3) 0 0; }
+
+/* News grouped by year */
+.news-years { display: grid; gap: var(--space-7); max-width: 52rem; }
+.news-year { display: grid; gap: var(--space-4); }
+.news-year__title { margin: 0; font-size: var(--fs-xl); color: var(--accent); font-variant-numeric: tabular-nums; }
+.news-year .timeline__text { color: var(--text); font-size: var(--fs-base); }
+@media (min-width: 48rem) {
+  .news-year { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .news-year__title { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+}
+
+@media print {
+  .page-toc, .calendar-embed { display: none; }
+}

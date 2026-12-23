@@ -1,0 +1,455 @@
+{
+  "updated": "2026-12-23",
+  "profile": {
+    "name": "Seyedhamidreza Alaie",
+    "shortName": "Hamid Alaie",
+    "honorific": "Dr. Alaie",
+    "title": "Assistant Professor",
+    "department": "Mechanical & Aerospace Engineering",
+    "university": "New Mexico State University",
+    "universityShort": "NMSU",
+    "email": "alaie@nmsu.edu",
+    "phone": "575-646-2805",
+    "photo": "assets/img/profile-400.jpg",
+    "bio": [
+      "Dr. Alaie is an assistant professor at New Mexico State University. Previously, he was a postdoctoral associate at the medical college of Cornell University, and an adjunct lecturer in the college of technologies of The City University of New York.",
+      "He obtained his Ph.D. in engineering from the University of New Mexico. He also holds three master’s degrees in computer science, optical science and mechanical engineering.",
+      "His current research interests are in the areas of phononic crystals, microfabrication of polymeric systems, applications of machine learning in design and fabrication of miniaturized systems, and advanced manufacturing of medical implants. He was awarded an R21 Trailblazer grant by NIH/NIBIB for research on development of novel transcatheter medical implants.",
+      "His research has resulted in over 20 articles published in prestigious journals such as Nature Communications, Nature Biomedical Engineering, Advanced Functional Materials, and ACS Applied Materials & Interfaces."
+    ],
+    "featuredJournals": [
+      {
+        "label": "Nature Communications",
+        "url": "https://www.nature.com/articles/ncomms8228"
+      },
+      {
+        "label": "Nature Biomedical Engineering",
+        "url": "https://www.nature.com/articles/s41551-017-0180-z"
+      },
+      {
+        "label": "Advanced Functional Materials",
+        "url": "https://doi.org/10.1002/adfm.201804147"
+      },
+      {
+        "label": "ACS Applied Materials & Interfaces",
+        "url": "https://pubs.acs.org/doi/abs/10.1021/acsami.8b11949"
+      }
+    ],
+    "previousPositions": [
+      "Postdoctoral associate at the medical college of Cornell University",
+      "Adjunct lecturer in the college of technologies of The City University of New York"
+    ],
+    "education": [
+      "Ph.D. in engineering, University of New Mexico",
+      "Master's degree in computer science (listed on the original ML page as \"Master of Science in Computer Science (Machine Learning Track)\")",
+      "Master's degree in optical science",
+      "Master's degree in mechanical engineering"
+    ],
+    "interests": [
+      "Phononic crystals",
+      "Microfabrication of polymeric systems",
+      "Applications of machine learning in design and fabrication of miniaturized systems",
+      "Advanced manufacturing of medical implants"
+    ],
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=QzISygIAAAAJ&hl=en",
+      "github": "https://github.com/seyeala?tab=repositories",
+      "linkedin": "https://www.linkedin.com/in/seyedhamidreza-alaie-%E2%80%9Chamid%E2%80%9D-82693960",
+      "researchgate": "https://www.researchgate.net/profile/Seyedhamidreza_Alaie",
+      "nihBibliography": "https://www.ncbi.nlm.nih.gov/sites/myncbi/1jUDgZhrz5eA9/bibliography/53461937/public/?sortby=pubDate&sdirection=descending",
+      "cv": "CV.pdf"
+    },
+    "institutionLinks": [
+      {
+        "label": "NMSU Website",
+        "url": "https://www.nmsu.edu/"
+      },
+      {
+        "label": "ME & Aero Home",
+        "url": "https://mae.nmsu.edu"
+      }
+    ]
+  },
+  "research": {
+    "overviewHeading": "Overview of Multi/Interdisciplinary Research",
+    "overview": "Dr. Alaie's research involves multiple disciplines. This approach brings together a wealth of knowledge from various fields to tackle complex problems and innovate with new solutions.",
+    "image": "assets/img/research-overview-1600.jpg",
+    "imageAlt": "Multi/Interdisciplinary Research Image",
+    "imageContent": {
+      "note": "Text that appears inside the figure V03.jpg (transcribed from the image).",
+      "disciplines": [
+        "Physics",
+        "Mechanical Engineering",
+        "Machine Learning",
+        "Biomedical Engineering"
+      ],
+      "callouts": [
+        {
+          "label": "Heat Transport in Periodic Materials",
+          "journal": "Nature Communications",
+          "quote": "Thermal transport in phononic crystals and the observation of coherent phonon scattering at room temperature",
+          "year": 2015
+        },
+        {
+          "label": "Acoustic Waves in Periodic Materials",
+          "journal": "Journal of Applied Physics",
+          "quote": "The effect of stiffness and mass on coupled oscillations in a phononic crystal",
+          "year": 2013
+        },
+        {
+          "label": "Analysis of Signal Using Deep Learning",
+          "journal": "Journal of Machine Learning with Applications"
+        },
+        {
+          "label": "Medical Implant",
+          "journal": "Nature Biomedical Engineering",
+          "coverText": "Patient-specific 3D-printed cardiac plugs"
+        }
+      ]
+    },
+    "areas": [
+      {
+        "slug": "medical-devices",
+        "label": "Medical Devices"
+      },
+      {
+        "slug": "machine-learning",
+        "label": "Machine Learning"
+      },
+      {
+        "slug": "phononic-crystals",
+        "label": "Phononic Crystals"
+      },
+      {
+        "slug": "advanced-manufacturing",
+        "label": "Advanced Manufacturing"
+      },
+      {
+        "slug": "mems-nems",
+        "label": "MEMS/NEMS"
+      }
+    ],
+    "funding": [
+      {
+        "agency": "NIH/NIBIB",
+        "mechanism": "R21 Mechanism, Trailblazer",
+        "role": "PI",
+        "period": "2021-2025",
+        "title": "Film-like Acoustic Microresonators for Wireless Monitoring of Intracardiac Pressure using Ultrasound",
+        "original": "NIH-NIBIB (R21 Mechanism, Trailblazer), PI. 2021-2025 Film-like Acoustic Microresonators for Wireless Monitoring of Intracardiac Pressure using Ultrasound."
+      }
+    ],
+    "resourcesHeading": "Public Repositories",
+    "resources": [
+      {
+        "label": "OSF Open Source Hardware",
+        "url": "https://osf.io/jg7uv/files/osfstorage"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/seyeala?tab=repositories"
+      }
+    ],
+    "machineLearning": {
+      "note": "Content of the original ml.html page (not linked from the original navigation).",
+      "credentials": [
+        "Master of Science in Computer Science (Machine Learning Track)",
+        "Ph.D. in engineering"
+      ],
+      "publicationsHeading": "Machine Learning Publications",
+      "publications": [
+        {
+          "title": "Application of Deep Neural Networks for Regression Problem in Polymeric Acoustic Transponders for Pressure Measurement",
+          "venue": "Machine Learning with Applications",
+          "year": "2023",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2666827023000300?via%3Dihub",
+          "original": "Application of Deep Neural Networks for Regression Problem in Polymeric Acoustic Transponders for Pressure Measurement. Machine Learning with Applications, 2023."
+        },
+        {
+          "authors": "Alaie, S. et al.",
+          "title": "Application of Deep Neural Network in the Design of Microresonators Subject to Microfabrication Constraints",
+          "venue": "ASME/IMECE 2020",
+          "year": "2020",
+          "url": "https://asmedigitalcollection.asme.org/IMECE/proceedings-abstract/IMECE2020/84652/V013T13A001/1099533",
+          "original": "Alaie, S. et al, Application of Deep Neural Network in the Design of Microresonators Subject to Microfabrication Constraints. ASME/IMECE 2020, 2023."
+        }
+      ],
+      "repositoriesHeading": "Machine Learning Repository",
+      "repositories": [
+        {
+          "text": "Simultaneous Training of Piecewise Polynomial Models using Custom Layers with Shared Weights in TensorFlow.",
+          "label": "GitHub",
+          "url": "https://github.com/seyeala/Piecwise-Polynomial-Models-with-Shared-Coefficients-in-Tensorflow"
+        },
+        {
+          "text": "All Repositories in GitHub.",
+          "label": "GitHub",
+          "url": "https://github.com/seyeala"
+        }
+      ]
+    }
+  },
+  "lab": {
+    "image": "assets/img/lab-layout-1600.jpg",
+    "imageAlt": "Lab Layout",
+    "intro": null,
+    "groups": [
+      {
+        "name": "Photolithography",
+        "items": [
+          "Spin coater (shared with soft lithography setup)",
+          "An in-house LED system for exposure of silicon dies (Thorlabs Mid Power Collimated LED @ 365nm; M365LP1)"
+        ]
+      },
+      {
+        "name": "Soft Lithography and Silicone Processing",
+        "items": [
+          "Spin coater (shared with photolithography setup)",
+          "Designated desiccator with Oil Vane Pump (3 Pa) and desiccator for degassing"
+        ]
+      },
+      {
+        "name": "Nitinol Shape Setting and Catheter Equipment",
+        "items": [
+          "Fabrication of significant fixtures (copper, polymer, and ceramics)",
+          "Furnace"
+        ]
+      },
+      {
+        "name": "3D Printing",
+        "items": [
+          "4 FDM 3D printers with build capabilities up to 450 x 400 x 400mm",
+          "4 SLA printers with bed sizes of 8x8 inch"
+        ]
+      },
+      {
+        "name": "Software",
+        "items": [
+          "ANSYS Mechanical"
+        ]
+      },
+      {
+        "name": "Computers",
+        "items": [
+          "Laptop Lenovo (Lenovo ThinkPad, Intel Core i7 vPro 7th Gen CPU, 16GB Ram)",
+          "Laptop HP (HP EliteBook 850 G4, Intel Core i5 vPro 7th Gen CPU)"
+        ]
+      }
+    ]
+  },
+  "team": {
+    "heading": "Members",
+    "pi": {
+      "name": "Seyedhamidreza Alaie",
+      "role": "Assistant Professor",
+      "email": "alaie@nmsu.edu",
+      "phone": "575-646-2805",
+      "photo": "assets/img/profile-400.jpg",
+      "bio": "Dr. Alaie is an assistant professor at New Mexico State University. Previously, he was a postdoctoral associate at the medical college of Cornell University, and an adjunct lecturer in the college of technologies of The City University of New York. He obtained his Ph.D. in engineering from the University of New Mexico. He also holds three master’s degrees in computer science, optical science and mechanical engineering. His current research interests are in the areas of phononic crystals, microfabrication of polymeric systems, applications of machine learning in design and fabrication of miniaturized systems, and advanced manufacturing of medical implants. He was awarded an R21 Trailblazer grant by NIH/NIBIB for research on development of novel transcatheter medical implants. His research has resulted in over 20 articles published in prestigious journals such as Nature Communications, Nature Biomedical Engineering, Advanced Functional Materials, and ACS Applied Materials & Interfaces.",
+      "links": {
+        "scholar": "https://scholar.google.com/citations?user=QzISygIAAAAJ&hl=en",
+        "researchgate": "https://www.researchgate.net/profile/Seyedhamidreza_Alaie",
+        "nihBibliography": "https://www.ncbi.nlm.nih.gov/sites/myncbi/1jUDgZhrz5eA9/bibliography/53461937/public/?sortby=pubDate&sdirection=descending"
+      }
+    },
+    "members": [
+      {
+        "name": "Hemanta Dulal",
+        "role": "M.S. in Mechanical Engineering",
+        "status": "alumni",
+        "bio": "Hemanta Dulal joined Dr. Alaie's Research Lab in 2022. He completed his MS degree in Mechanical Engineering at NMSU in 2023 and graduated in 2024. He is currently a faculty member in Mechanical Engineering Technology at NCStatecollege.",
+        "joined": 2022,
+        "email": null,
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/hemanta-dulal-b6362a117/",
+          "employer": {
+            "label": "NCStatecollege",
+            "url": "https://ncstatecollege.edu/about/directory/"
+          }
+        },
+        "photo": null
+      },
+      {
+        "name": "Nicklaus Boydson",
+        "role": "Former Undergraduate Research Assistant",
+        "status": "alumni",
+        "bio": "Nicklaus Boydson joined Dr. Alaie's Research Lab as an undergraduate research assistant in 2023. He completed his undergraduate studies and is currently a Systems Engineer I (MSO).",
+        "joined": 2023,
+        "email": null,
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/nicklaus-boydston-934a08289"
+        },
+        "photo": "assets/img/team-dsc01028-square-400.jpg"
+      },
+      {
+        "name": "Oscar Lara",
+        "role": "Undergraduate Assistant",
+        "status": "current",
+        "bio": "Oscar Lara joined Dr. Alaie's Research Lab as an undergraduate assistant in 2023. He is currently pursuing his studies at NMSU in 3D Animation and Visual Effects. His work includes generation of schematics for educational and research presentations as well as videos for training the other group members.",
+        "joined": 2023,
+        "email": null,
+        "links": {
+          "linkedin": "https://mx.linkedin.com/in/oscar-lara-marquez-185517247"
+        },
+        "photo": null
+      },
+      {
+        "name": "Jesus Eduardo Mata De la O",
+        "role": "M.S. student (former undergraduate research assistant)",
+        "status": "current",
+        "bio": "Jesus Eduardo Mata De la O joined Dr. Alaie's Research Lab as an undergraduate research assistant in 2023. Currently, he is an MS student in Dr. Alaie's research lab.",
+        "joined": 2023,
+        "email": null,
+        "links": {},
+        "photo": null
+      }
+    ],
+    "asOf": "Member descriptions are reproduced from the original team page and may not reflect current positions."
+  },
+  "news": [
+    {
+      "date": "2023-12",
+      "displayDate": "December 2023",
+      "text": "Hemanta completed his MS degree in Mechanical Engineering. Congratulations, Hemanta!"
+    },
+    {
+      "date": "2023-12",
+      "displayDate": "December 2023",
+      "text": "Nicklaus completed his undergraduate studies and will start as a Systems Engineer I. Congratulations, Nicklaus!"
+    },
+    {
+      "date": "2023-05",
+      "displayDate": "May 2023",
+      "text": "Jesus completed his undergraduate degree in Mechanical Engineering and will start his graduate studies in Fall. Congratulations, Jesus!"
+    }
+  ],
+  "service": [
+    {
+      "category": "Conference Session Chair",
+      "text": "Topic Chair at ASME IMECE conference",
+      "links": [
+        {
+          "label": "Topic Chair at ASME IMECE conference",
+          "url": "https://event.asme.org/IMECE"
+        }
+      ]
+    },
+    {
+      "category": "Conference Session Chair",
+      "text": "Round table mediator at ASME-IMECE 2021",
+      "links": [
+        {
+          "label": "Round table mediator at ASME-IMECE 2021",
+          "url": "https://event.asme.org/IMECE-2021/Program/Seyedhamidreza-Alaie"
+        }
+      ]
+    },
+    {
+      "category": "Peer Review",
+      "text": "",
+      "links": [],
+      "placeholder": true
+    }
+  ],
+  "opportunities": {
+    "text": [
+      "Ph.D. Student Opening: If you have received admission to the NMSU Ph.D. program in Mechanical Engineering and you are interested in research in Dr. Alaie's research lab, you are encouraged to email him."
+    ],
+    "links": [
+      {
+        "label": "alaie@nmsu.edu",
+        "url": "mailto:alaie@nmsu.edu"
+      }
+    ]
+  },
+  "outreach": {
+    "text": [
+      "Learn about outreach on the NMSU website."
+    ],
+    "links": [
+      {
+        "label": "New Mexico State University",
+        "url": "https://www.nmsu.edu/"
+      }
+    ]
+  },
+  "calendar": {
+    "text": [
+      "Events:"
+    ],
+    "embedTitle": "Public Events",
+    "embedTimezone": "America/Denver"
+  },
+  "teaching": [],
+  "chatbot": {
+    "text": [
+      "To be updated"
+    ],
+    "placeholder": true
+  },
+  "meta": {
+    "sourcePages": [
+      "about.html",
+      "research.html",
+      "laboratory.html",
+      "team.html",
+      "service.html",
+      "opportunities.html",
+      "outreach.html",
+      "calendar.html",
+      "News.html",
+      "chatbot.html",
+      "ml.html"
+    ],
+    "placeholderPages": [
+      "chatbot.html"
+    ],
+    "originalNavigation": [
+      [
+        "Home",
+        "about.html"
+      ],
+      [
+        "Research",
+        "research.html"
+      ],
+      [
+        "Laboratory",
+        "laboratory.html"
+      ],
+      [
+        "Publications",
+        "publications.html"
+      ],
+      [
+        "Team",
+        "team.html"
+      ],
+      [
+        "Service",
+        "service.html"
+      ],
+      [
+        "Opportunities",
+        "opportunities.html"
+      ],
+      [
+        "Calendar",
+        "calendar.html"
+      ],
+      [
+        "Outreach",
+        "outreach.html"
+      ],
+      [
+        "Chatbot",
+        "chatbot.html"
+      ],
+      [
+        "News",
+        "News.html"
+      ]
+    ],
+    "copyright": "All copyright reserved."
+  }
+}
