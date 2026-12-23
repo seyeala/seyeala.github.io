@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/css" href="../../css/site.css"?>
 <?xml-stylesheet type="text/css" href="../../css/pages/software.css"?>
-<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labeledby="sx-nitinol-fatigue-title sx-nitinol-fatigue-desc">
+<svg class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labelledby="sx-nitinol-fatigue-title sx-nitinol-fatigue-desc">
   <title id="sx-nitinol-fatigue-title">Schematic: Nitinol fatigue pressure-chamber rig</title>
   <desc id="sx-nitinol-fatigue-desc">A camera views a sample in a pressure chamber. A timed capture script combines the camera images with settings typed in by the operator and saves images labeled with sample, pressure and estimated cycle count. A second script joins the images into a video.</desc>
   <defs>
