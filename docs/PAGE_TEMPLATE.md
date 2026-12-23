@@ -11,7 +11,7 @@ Rules for page builders:
 - Do NOT edit `site.css` / `site.js`. If a page needs extra styles, put them in a `<style>` block in that page's `<head>` (after the `site.css` link) or in `assets/css/<page>.css`, and use the tokens (`var(--accent)`, `var(--border)`, …) so both themes work. Never hard-code colours.
 - All internal links are relative (`research.html`, `assets/img/…`). All pages live in the repo root.
 - One `<h1>` per page (inside `.page-hero`). Sections use `<h2>`, cards and list items `<h3>`.
-- Page file names: `index.html`, `research.html`, `publications.html`, `software.html`, `lab.html`, `updates.html`, `join.html`, `chatbot.html`, plus `404.html` (the only page with `<base href="/">`, because GitHub Pages serves it at any path).
+- Page file names: `index.html`, `research.html`, `publications.html`, `software.html`, `ai-demo.html`, `lab.html`, `updates.html`, `join.html`, `chatbot.html`, plus `404.html` (the only page with `<base href="/">`, because GitHub Pages serves it at any path).
 - Publication rows are never written by hand: they are generated from `data/publications.json` in one shared format (`compactHtml()` in `assets/js/publications.js`). Blocks between `<!-- STATIC:name -->` markers are rewritten by `node tools/prerender.js`; see `README.md`.
 - `chatbot.html` uses a compact title block (`.chat-head`) instead of `.page-hero`, so the chat panel fits in the first viewport.
 - Topic slugs (used in `publications.html?topic=<slug>` and as section ids `research.html#<slug>`): `medical-devices`, `machine-learning`, `phononic-crystals`, `advanced-manufacturing`, `mems-nems`. The homepage also links to `research.html#sponsored-research`.
@@ -59,6 +59,7 @@ Rules for page builders:
         <a href="research.html">Research</a>
         <a href="publications.html">Publications</a>
         <a href="software.html">Software &amp; ML</a>
+        <a href="ai-demo.html">AI Demo</a>
         <a href="lab.html">Lab &amp; Team</a>
         <a href="updates.html">News</a>
         <a href="join.html">Join &amp; Contact</a>
@@ -108,7 +109,7 @@ Notes on the skeleton:
 - The inline theme script must stay in `<head>` before the stylesheet (prevents a flash of the wrong theme). The theme is stored in `localStorage` under the key `theme` (`"light"` / `"dark"`) and applied as `<html data-theme="…">`.
 - `site.js` is loaded with `defer` in `<head>`. It fills `#site-header` and `#site-footer` (replacing the `<noscript>` content), so both elements must exist with those ids and classes.
 - The current navigation entry is detected from the file name. To force it, set `<body data-page="research.html">`.
-- The floating chat launcher (`assets/js/chat-widget.js`) is appended automatically on every page. To opt out (e.g. on `chatbot.html`), use `<body data-no-chat>`.
+- The floating chat launcher (`assets/js/chat-widget.js`) is appended automatically on every page. To opt out (as on `chatbot.html`, and on `ai-demo.html`, where the button would cover the sliders on a phone), use `<body data-no-chat>`.
 - The homepage (`index.html`) uses canonical `https://seyeala.github.io/` and additionally carries the JSON-LD `Person` block; other pages do not need JSON-LD.
 - Page-specific scripts that need the header/footer or icons can rely on `DOMContentLoaded`; `site.js` (deferred, listed first) has run by then.
 
@@ -145,7 +146,7 @@ If you render HTML with JavaScript (publication lists, repo cards), call `Site.h
 | `--radius-sm`, `--radius`, `--radius-lg` | 6, 10, 16px |
 | `--header-h` | sticky header height (4rem) |
 
-Breakpoints used: 30rem, 40rem, 48rem, 56rem, 62rem, 68rem (below 68rem the navigation collapses into the menu button).
+Breakpoints used: 30rem, 40rem, 48rem, 56rem, 62rem, 75rem (below 75rem the navigation collapses into the menu button).
 
 ## 3. Layout
 

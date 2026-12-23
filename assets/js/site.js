@@ -15,6 +15,7 @@
     { href: 'research.html', label: 'Research' },
     { href: 'publications.html', label: 'Publications' },
     { href: 'software.html', label: 'Software & ML' },
+    { href: 'ai-demo.html', label: 'AI Demo' },
     { href: 'lab.html', label: 'Lab & Team' },
     { href: 'updates.html', label: 'News' },
     { href: 'join.html', label: 'Join & Contact' }
@@ -207,7 +208,7 @@
       if (header.classList.contains('is-open') && e.target.isConnected && !header.contains(e.target)) setOpen(false);
     });
     if (window.matchMedia) {
-      var mq = window.matchMedia('(min-width: 68rem)');
+      var mq = window.matchMedia('(min-width: 75rem)');
       var onChange = function (e) { if (e.matches) setOpen(false); };
       if (mq.addEventListener) mq.addEventListener('change', onChange);
       else if (mq.addListener) mq.addListener(onChange);

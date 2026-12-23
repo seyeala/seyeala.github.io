@@ -18,6 +18,7 @@ The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `
 | Research | `research.html` | Overview figure, five research areas with representative papers, sponsored research, open resources |
 | Publications | `publications.html` | Full list with search, topic / type filters, abstracts, citations and BibTeX |
 | Software & ML | `software.html` | Featured projects with schematics, machine-learning publications and the curated GitHub repositories |
+| AI Demo | `ai-demo.html` | "Would you sign off on this design?": a real tube-fit problem to judge, three recorded AI runs, and what still blocks release |
 | Lab & Team | `lab.html` | Principal investigator, members, alumni, facilities and equipment |
 | News | `updates.html` | News by year |
 | Join & Contact | `join.html` | Opening, contact details, service, outreach |
@@ -34,6 +35,7 @@ assets/css/pages/*.css       page-specific styles
 assets/js/site.js            header, navigation, footer, theme toggle, icons; loads the chat launcher
 assets/js/publications.js    publications page (also the shared publication-row format)
 assets/js/software.js        software page
+assets/js/ai-demo.js         AI Demo: the checks, drawings and controls
 assets/js/chat-core.js       site assistant: tools, router, formatters
 assets/js/chat-widget.js     floating "Ask" launcher
 assets/vendor/deep-chat/     vendored chat web component (MIT)
@@ -42,6 +44,7 @@ assets/img/projects/*.svg    schematics of the featured projects
 data/                        the site's content as JSON (see below)
 docs/                        PAGE_TEMPLATE.md (components), CHATBOT.md (assistant and backend)
 tools/prerender.js           optional helper that refreshes the static HTML from data/
+tools/test-ai-demo.js        optional check of the AI Demo against its recorded results
 ```
 
 ## Preview locally
@@ -54,7 +57,7 @@ then open <http://localhost:8000/>. A web server is needed (opening the files di
 
 ## Data files and how to update the site
 
-Most content lives in four JSON files. The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
+Most content lives in four JSON files (a fifth, `data/ai-demo.json`, belongs to the AI Demo). The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
 
 ```
 node tools/prerender.js
@@ -122,9 +125,20 @@ Run `node tools/prerender.js`; the home page shows the first three items and `up
 1. Add the person to `team.members` in `data/site.json` (`name`, `role`, `status`: `current` or `alumni`, `bio`, `joined`, `links`). The assistant answers from this.
 2. Copy an `<article class="card person">` block in `lab.html` into the Members or Alumni grid and edit it. For a photo, put a square image in `assets/img/` and use the `<picture>` markup shown in `docs/PAGE_TEMPLATE.md`; without a photo use the initials avatar (`<span class="avatar avatar--lg">AB</span>`). Do not hotlink LinkedIn images; those links expire.
 
+### The AI Demo — `data/ai-demo.json`
+
+`ai-demo.html` replays recorded results; no AI runs on the page. `data/ai-demo.json` holds them unchanged: the two recorded v2 iterations from the public MECH-ENG-DNA repository (the commit is named in the file), and every attempt of three AI runs recorded on December 23, 2026, with each agent's closing report. Do not edit recorded values. `assets/js/ai-demo.js` is a JavaScript port of that repository's checks and calculates everything else live. After a change run
+
+```
+node tools/prerender.js
+node tools/test-ai-demo.js
+```
+
+The test recalculates the recorded iterations and every AI attempt and stops on any difference. With `--repo <clone of MECH-ENG-DNA>` and `--logs <folder with run1.jsonl …>` it also compares the data file with the originals. The assistant's answer to "AI demo" comes from `demos` in `data/site.json`.
+
 ### Other content
 
-Biography, research-area text, equipment, service, contact details and the opening are written directly in the HTML pages. The same facts are mirrored in `data/site.json` for the assistant, so change both. Navigation, footer and "Last updated" are in `assets/js/site.js` (`NAV`, `PROFILES`, `LAST_UPDATED`). `sitemap.xml` lists the eight pages; update it if a page is added.
+Biography, research-area text, equipment, service, contact details and the opening are written directly in the HTML pages. The same facts are mirrored in `data/site.json` for the assistant, so change both. Navigation, footer and "Last updated" are in `assets/js/site.js` (`NAV`, `PROFILES`, `LAST_UPDATED`). `sitemap.xml` lists the nine pages; update it if a page is added.
 
 Events calendar and peer-review service are intentionally not shown yet; `join.html` has comments marking where they go.
 

@@ -5,7 +5,7 @@
    The pages ship a static copy of everything the JavaScript renders from
    data/*.json, so the site works without JavaScript and for search engines.
    After editing data/publications.json, data/repos.json, data/projects.json,
-   a drawing in assets/img/projects/ or data/site.json run
+   data/ai-demo.json, a drawing in assets/img/projects/ or data/site.json run
 
        node tools/prerender.js
 
@@ -18,9 +18,10 @@
      software.html      featured projects (data/projects.json + SVG drawings),
                         machine-learning publications and repository cards
      updates.html       news grouped by year
+     ai-demo.html       drawings, recorded runs and results (data/ai-demo.json)
 
-   It uses the same render functions as the browser (assets/js/publications.js
-   and assets/js/software.js), so static and live markup cannot drift. The
+   It uses the same render functions as the browser (assets/js/publications.js,
+   assets/js/software.js and assets/js/ai-demo.js), so static and live markup cannot drift. The
    featured projects exist only as static HTML: they are rendered here.
    No dependencies; needs only Node.js.
    ========================================================================== */
@@ -30,6 +31,7 @@ var path = require('path');
 var ROOT = path.join(__dirname, '..');
 var pubsJs = require(path.join(ROOT, 'assets/js/publications.js'));
 var softwareJs = require(path.join(ROOT, 'assets/js/software.js'));
+var demoJs = require(path.join(ROOT, 'assets/js/ai-demo.js'));
 
 function read(file) { return fs.readFileSync(path.join(ROOT, file), 'utf8'); }
 function json(file) { return JSON.parse(read(file)); }
@@ -198,6 +200,12 @@ update('software.html', function (html) {
   html = block(html, 'projects-learning', projectsHtml('learning', 4), 'software.html');
   html = block(html, 'pubs', softwareJs.renderPubs(pubData, repoData), 'software.html');
   return block(html, 'repos', softwareJs.renderGroups(repoData, pubData), 'software.html');
+});
+
+/* ---- ai-demo.html -------------------------------------------------------- */
+update('ai-demo.html', function (html) {
+  var blocks = demoJs.staticBlocks(json('data/ai-demo.json'));
+  return Object.keys(blocks).reduce(function (h, name) { return block(h, name, blocks[name], 'ai-demo.html'); }, html);
 });
 
 console.log(changed.length ? 'Updated: ' + changed.join(', ') : 'Everything is up to date.');

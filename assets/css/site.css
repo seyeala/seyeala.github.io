@@ -332,7 +332,7 @@ pre code { background: none; border: 0; padding: 0; }
 .site-nav__list li { margin: 0; }
 .site-nav__link {
   display: block;
-  padding: 0.45rem 0.7rem;
+  padding: 0.45rem 0.6rem;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-size: var(--fs-sm);
@@ -392,7 +392,7 @@ pre code { background: none; border: 0; padding: 0; }
 .noscript-nav a { color: var(--text); text-decoration: none; }
 .noscript-nav a:hover { color: var(--accent); }
 
-@media (max-width: 67.99rem) {
+@media (max-width: 74.99rem) {
   .nav-toggle { display: inline-grid; }
   .site-nav {
     display: none;

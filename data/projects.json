@@ -114,7 +114,13 @@
       "repos": [
         { "name": "MECH-ENG-DNA", "url": "https://github.com/seyeala/MECH-ENG-DNA", "label": "View on GitHub" }
       ],
-      "related": [],
+      "related": [
+        {
+          "label": "Try the AI Demo",
+          "url": "ai-demo.html",
+          "icon": "sparkle"
+        }
+      ],
       "keywords": ["engineering design", "beam", "bracket"],
       "schematic": "assets/img/projects/mech-eng-dna.svg",
       "alt": "In development. Requirements feed a CAD model of a 400 mm beam held between two wall brackets. The CAD parts go to a fit check and a stress analysis. Their results, the requirements and the physical test records, which are still empty, feed a report marking each requirement as pass, fail, blocked or error."
