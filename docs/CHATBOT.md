@@ -36,7 +36,6 @@ Tools are declared in one registry (`TOOLS` in `chat-core.js`), each with `name`
 | `research_overview` | `area`, `section` (`overview`, `funding`, `resources`) | areas with publication counts, interests, funding, resources |
 | `contact_and_opportunities` | none | email, phone, openings, profile links |
 | `news` | `limit` | news items, newest first |
-| `demos` | none | interactive pages listed under `demos` in `site.json` (the AI Demo) |
 
 `SiteChat.getToolDefinitions()` returns them in the function-calling shape used by LLM APIs:
 

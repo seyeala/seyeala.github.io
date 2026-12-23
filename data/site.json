@@ -306,14 +306,6 @@
     ],
     "asOf": "Member descriptions are reproduced from the original team page and may not reflect current positions."
   },
-  "demos": [
-    {
-      "title": "Would you sign off on this design?",
-      "url": "ai-demo.html",
-      "text": "An interactive page, three to four minutes, on a real design from the public MECH-ENG-DNA repository. See why a 3D-printed plug jams in an aluminum tube, judge a fix, and replay three recorded runs by an AI agent on the same problem.",
-      "note": "The AI runs are recordings, not live AI. The design is an untested candidate, and its release is blocked. The AI runs are new attempts at the same problem; the records do not say who made version 2."
-    }
-  ],
   "news": [
     {
       "date": "2023-12",

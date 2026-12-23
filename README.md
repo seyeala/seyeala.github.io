@@ -18,7 +18,7 @@ The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `
 | Research | `research.html` | Overview figure, five research areas with representative papers, sponsored research, open resources |
 | Publications | `publications.html` | Full list with search, topic / type filters, abstracts, citations and BibTeX |
 | Software & ML | `software.html` | Featured projects with schematics, machine-learning publications and the curated GitHub repositories |
-| AI Demo | `ai-demo.html` | "Would you sign off on this design?": a real tube-fit problem to judge, three recorded AI runs, and what still blocks release |
+| AI Demo (unlisted) | `ai-demo.html` | Not linked from any page while it is being improved. "Would you sign off on this design?": a real tube-fit problem to judge, three recorded AI runs, and what still blocks release |
 | Lab & Team | `lab.html` | Principal investigator, members, alumni, facilities and equipment |
 | News | `updates.html` | News by year |
 | Join & Contact | `join.html` | Opening, contact details, service, outreach |
@@ -134,11 +134,11 @@ node tools/prerender.js
 node tools/test-ai-demo.js
 ```
 
-The test recalculates the recorded iterations and every AI attempt and stops on any difference. With `--repo <clone of MECH-ENG-DNA>` and `--logs <folder with run1.jsonl …>` it also compares the data file with the originals. The assistant's answer to "AI demo" comes from `demos` in `data/site.json`.
+The test recalculates the recorded iterations and every AI attempt and stops on any difference. With `--repo <clone of MECH-ENG-DNA>` and `--logs <folder with run1.jsonl …>` it also compares the data file with the originals. The page is unlisted for now: no menu entry, homepage banner, project link, sitemap entry or assistant answer. Commit `8d15d16` shows how it was linked.
 
 ### Other content
 
-Biography, research-area text, equipment, service, contact details and the opening are written directly in the HTML pages. The same facts are mirrored in `data/site.json` for the assistant, so change both. Navigation, footer and "Last updated" are in `assets/js/site.js` (`NAV`, `PROFILES`, `LAST_UPDATED`). `sitemap.xml` lists the nine pages; update it if a page is added.
+Biography, research-area text, equipment, service, contact details and the opening are written directly in the HTML pages. The same facts are mirrored in `data/site.json` for the assistant, so change both. Navigation, footer and "Last updated" are in `assets/js/site.js` (`NAV`, `PROFILES`, `LAST_UPDATED`). `sitemap.xml` lists the eight linked pages; update it if a page is added.
 
 Events calendar and peer-review service are intentionally not shown yet; `join.html` has comments marking where they go.
 
