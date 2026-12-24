@@ -59,6 +59,7 @@ Rules for page builders:
         <a href="research.html">Research</a>
         <a href="publications.html">Publications</a>
         <a href="software.html">Software &amp; ML</a>
+        <a href="ai-demo.html">AI Demo</a>
         <a href="lab.html">Lab &amp; Team</a>
         <a href="updates.html">News</a>
         <a href="join.html">Join &amp; Contact</a>
@@ -145,7 +146,7 @@ If you render HTML with JavaScript (publication lists, repo cards), call `Site.h
 | `--radius-sm`, `--radius`, `--radius-lg` | 6, 10, 16px |
 | `--header-h` | sticky header height (4rem) |
 
-Breakpoints used: 30rem, 40rem, 48rem, 56rem, 62rem, 68rem (below 68rem the navigation collapses into the menu button).
+Breakpoints used: 30rem, 40rem, 48rem, 56rem, 62rem, 75rem (below 75rem the navigation collapses into the menu button).
 
 ## 3. Layout
 

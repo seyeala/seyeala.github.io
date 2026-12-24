@@ -3,33 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Gap Explorer — Seyedhamidreza Alaie</title>
-  <meta name="description" content="Explore a recorded AI research-gap project: two gaps, their grades, the reasoning on record, and the papers behind every score.">
+  <title>AI Demo — Seyedhamidreza Alaie</title>
+  <meta name="description" content="AI demos from Dr. Alaie’s research. First demo: GAP-LRD, a system of AI agents that look for research gaps, check each other and grade the result.">
   <link rel="canonical" href="https://seyeala.github.io/ai-demo.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seyedhamidreza Alaie">
-  <meta property="og:title" content="Gap Explorer: a recorded AI search for research gaps — Seyedhamidreza Alaie">
-  <meta property="og:description" content="Explore a recorded AI research-gap project: two gaps, their grades, the reasoning on record, and the papers behind every score.">
+  <meta property="og:title" content="AI Demo — Seyedhamidreza Alaie">
+  <meta property="og:description" content="AI demos from Dr. Alaie’s research. First demo: GAP-LRD, a system of AI agents that look for research gaps, check each other and grade the result.">
   <meta property="og:url" content="https://seyeala.github.io/ai-demo.html">
   <meta property="og:image" content="https://seyeala.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Seyedhamidreza Alaie, Assistant Professor, Mechanical &amp; Aerospace Engineering, New Mexico State University">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gap Explorer: a recorded AI search for research gaps — Seyedhamidreza Alaie">
-  <meta name="twitter:description" content="Explore a recorded AI research-gap project: two gaps, their grades, the reasoning on record, and the papers behind every score.">
+  <meta name="twitter:title" content="AI Demo — Seyedhamidreza Alaie">
+  <meta name="twitter:description" content="AI demos from Dr. Alaie’s research. First demo: GAP-LRD, a system of AI agents that look for research gaps, check each other and grade the result.">
   <meta name="twitter:image" content="https://seyeala.github.io/assets/img/og.png">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
   <script>
     (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#121114':'#ffffff');}}catch(e){}})();
   </script>
-  <!-- With scripts the explorer replaces the static summary; if its script does not arrive, the summary stays. -->
-  <script>document.documentElement.classList.add('js-gx');document.addEventListener('DOMContentLoaded',function(){if(!window.GapExplorer){document.documentElement.classList.remove('js-gx');}});</script>
+  <!-- With scripts a demo opens from its icon; if a script does not arrive, the static summary is shown instead. -->
+  <script>document.documentElement.classList.add('js-gx');document.addEventListener('DOMContentLoaded',function(){if(!window.GapExplorer||!window.Demos){document.documentElement.classList.remove('js-gx');}});</script>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/pages/demos.css">
   <link rel="stylesheet" href="assets/css/pages/gap-explorer.css">
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
   <script src="assets/js/gap-explorer.js" defer></script>
 </head>
 <body data-no-chat>
@@ -42,6 +43,7 @@
         <a href="research.html">Research</a>
         <a href="publications.html">Publications</a>
         <a href="software.html">Software &amp; ML</a>
+        <a href="ai-demo.html">AI Demo</a>
         <a href="lab.html">Lab &amp; Team</a>
         <a href="updates.html">News</a>
         <a href="join.html">Join &amp; Contact</a>
@@ -51,15 +53,27 @@
   </header>
 
   <main id="main">
-    <section class="gx-top" aria-labelledby="gx-page-title">
+    <section class="demo-top" aria-labelledby="demos-title">
       <div class="container gx-wide">
-        <p class="eyebrow">AI Demo</p>
-        <h1 id="gx-page-title">Gap Explorer</h1>
-        <p class="gx-top__lead">GAP-LRD is a system of separate AI agents that look for research gaps, check each other and grade the result. This is one recorded project. Open any grade to see the reason, the evidence and the paper.</p>
+        <h1 id="demos-title">AI Demo</h1>
+        <p class="demo-top__lead">Select an icon to open a demo below it.</p>
+        <!-- One <li> per demo. data-demo is the id of its panel. See README.md. -->
+        <ul class="demo-icons">
+          <li>
+            <button class="demo-icon" type="button" data-demo="demo-gap-lrd" aria-expanded="false" aria-controls="demo-gap-lrd">
+              <span class="demo-icon__tile" aria-hidden="true"><svg viewBox="5 4 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M31.500 14.200A13 13 0 1 0 34 22"/><path d="M30.600 30.600 41 41"/><path d="M14 22h4.500M25.500 22H30"/><circle cx="38" cy="11" r="3"/></svg></span>
+              <span class="demo-icon__name">GAP-LRD</span>
+              <span class="demo-icon__sub">Research gap finder</span>
+            </button>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <div class="container gx-wide gx-stage">
+    <div class="container gx-wide demo-empty" aria-hidden="true"><p>The demo opens here.</p></div>
+
+    <section class="container gx-wide gx-stage demo-panel" id="demo-gap-lrd" aria-label="GAP-LRD demo" data-hash="#/">
+      <p class="demo-panel__lead"><b>GAP-LRD</b> is a system of separate AI agents that look for research gaps, check each other and grade the result. This is one recorded project. Open any grade to see the reason, the evidence and the paper.</p>
       <div class="gx" id="gap-explorer" data-src="data/gap-explorer.json">
         <div class="gx-static" id="gx-static">
           <noscript><p class="gx-note">The interactive explorer needs JavaScript. This is the summary of the recorded project.</p></noscript>
@@ -81,7 +95,7 @@
 <!-- /STATIC:explorer-home -->
         </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer id="site-footer" class="site-footer">

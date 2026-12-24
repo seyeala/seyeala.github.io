@@ -9,7 +9,7 @@
    2. Every reference inside the file resolves, and the numbers agree.
    3. Every view renders, every link inside a view leads to a view, and all
       outside links use https.
-   4. The page is unlisted and its static summary is up to date.
+   4. The page is linked and its static summary is up to date.
    ========================================================================== */
 'use strict';
 var fs = require('fs'), path = require('path'), assert = require('assert');
@@ -174,13 +174,17 @@ test('unknown or damaged links are refused', function () {
 test('text is escaped in the static copy', function () { assert.strictEqual(gx.toHtml({ tag: 'p', props: { title: '"<' }, kids: ['<img onerror=1>&'] }), '<p title="&#34;&#60;">&#60;img onerror=1&#62;&#38;</p>'); });
 
 /* ---- 4. Page ---- */
-test('the page is unlisted and its static summary is current', function () {
+test('the page is linked, its icons have panels and its static summary is current', function () {
   var html = read('ai-demo.html');
-  assert.ok(html.indexOf('<meta name="robots" content="noindex">') !== -1);
+  assert.ok(html.indexOf('noindex') === -1);
   assert.ok(html.indexOf(gx.staticHome(data).map(gx.toHtml).join('\n')) !== -1, 'run node tools/prerender.js');
-  fs.readdirSync(ROOT).filter(function (f) { return /\.(html|xml)$/.test(f) && f !== 'ai-demo.html'; })
-    .concat(['assets/js/site.js', 'assets/js/chat-core.js', 'assets/js/chat-widget.js', 'data/site.json', 'data/projects.json', 'data/repos.json'])
-    .forEach(function (f) { assert.ok(!/ai-demo|gap-explorer/.test(read(f)), f + ' links to the page'); });
+  var icons = html.match(/data-demo="[^"]+"/g);
+  assert.ok(icons.length);
+  icons.forEach(function (i) { assert.ok(html.indexOf(' id="' + i.slice(11, -1) + '"') !== -1, i); });
+  fs.readdirSync(ROOT).filter(function (f) { return /\.html$/.test(f) && /class="noscript-nav"/.test(read(f)); })
+    .concat(['sitemap.xml', 'assets/js/site.js', 'data/site.json']).forEach(function (f) { assert.ok(/ai-demo\.html/.test(read(f)), f + ' does not link to the page'); });
+  /* the numbers on the home page */
+  [['results-screened', '1,094'], ['in-class-studies', '14']].forEach(function (p) { if (x.counts[p[0]]) assert.strictEqual(x.counts[p[0]].value.toLocaleString('en-US'), p[1]); assert.ok(read('index.html').indexOf('<b>' + p[1] + '</b>') !== -1); });
   assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|\beval\(/.test(read('assets/js/gap-explorer.js')), 'data must be inserted as text');
 });
 console.log(passed + ' checks passed');

@@ -59,6 +59,7 @@
   var PAGES = {
     publications: 'publications.html',
     software: 'software.html',
+    demo: 'ai-demo.html',
     projects: 'software.html#projects',
     lab: 'lab.html',
     team: 'lab.html#team',
@@ -653,6 +654,16 @@
           items: items.slice(0, limit).map(function (n) { return { date: n.date, displayDate: n.displayDate, text: n.text }; })
         };
       }
+    },
+
+    {
+      name: 'demos',
+      description: 'Interactive demonstrations on this site, such as the AI Demo page.',
+      parameters: { type: 'object', properties: {}, additionalProperties: false },
+      run: function (args, data) {
+        var items = data.site.demos || [];
+        return { total: items.length, demos: items };
+      }
     }
   ];
 
@@ -707,7 +718,7 @@
    'this that these those there here what which who whom whose where when why how any some all each every more most much many ' +
    'show list find tell give get see know need want like please about regarding related also just only so than then into over ' +
    'dr doctor prof professor alaie alaies hamid seyedhamidreza have has had not no yes ok s t ' +
-   'lab labs laboratory group work works working worked').split(' ').forEach(function (w) { STOP[w] = 1; });
+   'use uses used using lab labs laboratory group work works working worked').split(' ').forEach(function (w) { STOP[w] = 1; });
 
   /* Words that signal an intent; they are stripped from the search query.
      route() merges the lists of EVERY intent that fired, so in a question
@@ -753,6 +764,7 @@
     greeting: /^(hi|hello|hey|howdy|good (morning|afternoon|evening)|greetings)( there)?$/,
     thanks: /^((ok|okay|great|many|perfect|awesome|cool|nice|got it) )*(thanks|thank you|thx|cheers)( (so much|very much|a lot|a bunch|a ton|again))?$/,
     help: /^(help|what can you do|what can i ask|what do you do|what are you|who are you|how does this work|what can you help( me)? with|examples?)$/,
+    demo: /\b(demos?|demonstrations?|gap lrd|gap explorer|gap finder|research gaps?)\b/,
     pubs: /\b(publications?|papers?|articles?|journals?|published|publish(es)?|wrote|written|authored|preprints?|thesis|theses|dissertations?|proceedings|book chapters?|doi)\b/,
     repos: /\b(github|repos?|repositor(y|ies)|codes?|software|open source|source code|notebooks?)\b/,
     reposStrong: /\b(github|repos?|repositor(y|ies)|codes?|open source|source code|notebooks?)\b/,
@@ -836,6 +848,10 @@
     if (RE.greeting.test(plain)) return { kind: 'greeting', calls: [], corrected: null };
     if (RE.thanks.test(plain)) return { kind: 'thanks', calls: [], corrected: null };
     if (RE.help.test(plain)) return { kind: 'help', calls: [], corrected: null };
+    /* before spelling correction: "demo" is a page of this site */
+    if (RE.demo.test(plain) && !RE.pubs.test(plain) && !RE.reposStrong.test(plain) && (data.site.demos || []).length) {
+      return { kind: 'tools', calls: [{ name: 'demos', args: {} }], corrected: null };
+    }
 
     var fixed = correctTokens(raw, data.vocabulary);
     var tokens = fixed.tokens;
@@ -1043,6 +1059,14 @@
   }
 
   var FORMATTERS = {
+    demos: function (r) {
+      if (!r.demos.length) return '<p>There is no demo on the site yet.</p>';
+      return '<p>There is an interactive AI demo on this site:</p><ul class="sc-list">' + r.demos.map(function (x) {
+        return '<li class="sc-item">' + link(x.url, x.title, 'sc-item__title') + '<span class="sc-item__text">' + esc(x.text) + '</span>' +
+          '<span class="sc-item__meta">' + esc(x.note) + '</span></li>';
+      }).join('') + '</ul><p>' + link(PAGES.demo, 'Open the AI Demo', 'sc-more') + '</p>';
+    },
+
     search_publications: function (r) {
       var filters = [];
       if (r.query) filters.push('matching <strong>' + esc(r.query) + '</strong>');

@@ -306,6 +306,14 @@
     ],
     "asOf": "Member descriptions are reproduced from the original team page and may not reflect current positions."
   },
+  "demos": [
+    {
+      "title": "GAP-LRD: research gap finder",
+      "url": "ai-demo.html",
+      "text": "Four AI agents search the literature, check each other and grade research gaps. Explore one recorded project, on whether AI-designed resonators still work once they are fabricated, from its grades down to the quotes and papers.",
+      "note": "A recorded snapshot, not live AI. The grades come from AI agents, not from independent human review."
+    }
+  ],
   "news": [
     {
       "date": "2023-12",

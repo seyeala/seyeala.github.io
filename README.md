@@ -18,7 +18,7 @@ The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `
 | Research | `research.html` | Overview figure, five research areas with representative papers, sponsored research, open resources |
 | Publications | `publications.html` | Full list with search, topic / type filters, abstracts, citations and BibTeX |
 | Software & ML | `software.html` | Featured projects with schematics, machine-learning publications and the curated GitHub repositories |
-| AI Demo (unlisted) | `ai-demo.html` | The Gap Explorer: a clickable, recorded snapshot of two finished cycles of a GAP-LRD project (two research gaps, their grades, the reasoning on record, quotes and papers). Not linked from any page |
+| AI Demo | `ai-demo.html` | A row of demo icons; each opens its demo below. So far one, GAP-LRD: the Gap Explorer, a clickable, recorded snapshot of two finished cycles of a GAP-LRD project (two research gaps, their grades, the reasoning on record, quotes and papers). |
 | Lab & Team | `lab.html` | Principal investigator, members, alumni, facilities and equipment |
 | News | `updates.html` | News by year |
 | Join & Contact | `join.html` | Opening, contact details, service, outreach |
@@ -35,6 +35,7 @@ assets/css/pages/*.css       page-specific styles
 assets/js/site.js            header, navigation, footer, theme toggle, icons; loads the chat launcher
 assets/js/publications.js    publications page (also the shared publication-row format)
 assets/js/software.js        software page
+assets/js/demos.js           AI Demo: the icons that open and close a demo
 assets/js/gap-explorer.js    AI Demo: views, links and error states of the Gap Explorer
 assets/js/chat-core.js       site assistant: tools, router, formatters
 assets/js/chat-widget.js     floating "Ask" launcher
@@ -138,11 +139,11 @@ The first command refreshes the summary shown without JavaScript and behind the 
 
 Every view has its own address, for example `ai-demo.html#/card/fidelity/rubric`, `#/score/advantage-cycle-2-legitimacy` or `#/paper/hoj-2021`. A `?from=` part only keeps the trail; "Copy link" leaves it out. Text from the data file is always inserted as text, never as HTML. The steps of the guided tour are in `TOUR` in `assets/js/gap-explorer.js`.
 
-The page is unlisted: `noindex`, no menu entry, and no link from any page, the sitemap or the assistant.
+To add a demo, copy one `<li>` in `.demo-icons` and one `<section class="demo-panel">` in `ai-demo.html`. Give the panel its own `id` and its own `data-hash` (for example `#second/`): the demo is open while the address starts with it. Its script should wait for the `demo-open` event on the panel. The home page banner is in `index.html`; the assistant reads `demos` in `data/site.json`.
 
 ### Other content
 
-Biography, research-area text, equipment, service, contact details and the opening are written directly in the HTML pages. The same facts are mirrored in `data/site.json` for the assistant, so change both. Navigation, footer and "Last updated" are in `assets/js/site.js` (`NAV`, `PROFILES`, `LAST_UPDATED`). `sitemap.xml` lists the eight linked pages; update it if a page is added.
+Biography, research-area text, equipment, service, contact details and the opening are written directly in the HTML pages. The same facts are mirrored in `data/site.json` for the assistant, so change both. Navigation, footer and "Last updated" are in `assets/js/site.js` (`NAV`, `PROFILES`, `LAST_UPDATED`). `sitemap.xml` lists the nine pages; update it if a page is added.
 
 Events calendar and peer-review service are intentionally not shown yet; `join.html` has comments marking where they go.
 

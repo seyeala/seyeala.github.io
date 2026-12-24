@@ -712,6 +712,9 @@
   function boot() {
     var app = document.getElementById('gap-explorer');
     if (!app) return;
+    /* inside a closed demo panel: wait until its icon is used (assets/js/demos.js) */
+    var panel = app.closest('.demo-panel');
+    if (panel && !panel.classList.contains('is-open')) { panel.addEventListener('demo-open', boot, { once: true }); return; }
     var fallback = document.getElementById('gx-static'), source = app.getAttribute('data-src');
     var x = null, failure = null, current = null, idx = 0, scrolls = {}, pressed = null, tour = -1, copyTimer;
     var $ = {};
@@ -786,7 +789,7 @@
           set($.view, main); set($.side, side); /* build first, then label */
           drawNav(v.nav); drawCrumbs(v.crumbs);
           app.classList.toggle('is-single', !$.side.childNodes.length);
-          document.title = (r.type === 'home' ? '' : v.title + ' — ') + 'Gap Explorer — Seyedhamidreza Alaie';
+          document.title = (r.type === 'home' ? '' : v.title + ' — ') + 'GAP-LRD — AI Demo — Seyedhamidreza Alaie';
           current = r;
         }
       } catch (err) { if (window.console) console.error(err); current = null; showError('view'); }
@@ -803,14 +806,15 @@
     /* history: every entry of this page carries its position, so Back can tell what is behind it */
     function stamp(n, url) { try { history.replaceState({ gx: n }, '', url || location.href); } catch (e) { /* e.g. sandboxed */ } idx = n; }
     window.addEventListener('hashchange', function () {
+      if (panel && !panel.classList.contains('is-open')) { closed = true; return; }
       var st = history.state, how = 'new';
       if (location.hash === '#main') { if (!st) stamp(idx + 1); return; }
       if (st && typeof st.gx === 'number') { how = st.gx !== idx ? 'back' : 'new'; idx = st.gx; }
-      else { stamp(idx + 1); if (moving) how = 'tour'; }
-      moving = false;
+      else { stamp(closed ? 0 : idx + 1); if (moving) how = 'tour'; }
+      moving = closed = false;
       show(how);
     });
-    var moving = false;
+    var moving = false, closed = false;
     function goBack() {
       if ($.back.getAttribute('aria-disabled') === 'true') return;
       if (idx > 0) history.back();
