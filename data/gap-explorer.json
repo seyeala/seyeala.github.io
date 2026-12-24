@@ -1,0 +1,6262 @@
+{
+ "schema": "gap-explorer/1",
+ "project": {
+  "title": "Do AI-designed resonators and metamaterials still work once they are fabricated?",
+  "question": "Do AI-designed resonators and metamaterials still work once they are fabricated?",
+  "intro": "Resonators are tiny structures that vibrate at a chosen frequency; phones, clocks and sensors rely on them. Computers can now draw resonator shapes that no person would sketch, and on screen they perform very well. This project asks what published measurements say about them after they are made in a cleanroom or a printer.",
+  "status": "Both gaps are still open and still provisional. No study read so far answers either one, and the search is incomplete.",
+  "statusLabel": "Snapshot after two finished cycles",
+  "recordedNotice": "This is a recorded snapshot of finished work, not live AI. Nothing is computed or generated while you browse.",
+  "howItWorks": "GAP-LRD is a system in which separate AI agents look for research gaps and grade them. In each cycle a Planner, a Researcher, an Auditor and a Grader work one after another, and each checks what came before.",
+  "dates": {
+   "recorded": "2026-12-23",
+   "note": "Both cycles were run on this day (UTC)."
+  },
+  "cycles": [
+   {
+    "id": "cycle-1",
+    "label": "Cycle 1",
+    "plain": "First map of the literature. Neither gap was answered. The Auditor found that the nearest study had been described too thinly, and that known papers were still unread, so both cards received low grades for how well the claim had been checked.",
+    "stages": [
+     "planner-cycle-1",
+     "researcher-cycle-1",
+     "auditor-cycle-1",
+     "grader-cycle-1"
+    ]
+   },
+   {
+    "id": "cycle-2",
+    "label": "Cycle 2",
+    "plain": "The corrections were made and the search widened. The advantage card moved up one step. The fidelity card did not, because the Auditor found a 2005 paper on the same question that none of the searches had returned.",
+    "stages": [
+     "planner-cycle-2",
+     "researcher-cycle-2",
+     "auditor-cycle-2",
+     "grader-cycle-2"
+    ]
+   }
+  ],
+  "counts": [
+   {
+    "id": "results-screened",
+    "label": "Search results screened",
+    "value": 1094,
+    "byCycle": [
+     467,
+     627
+    ],
+    "plain": "Different search results, each checked by a word filter. Those that passed were judged by title and abstract."
+   },
+   {
+    "id": "citation-leads",
+    "label": "Citation leads checked",
+    "value": 678,
+    "byCycle": [
+     227,
+     451
+    ],
+    "plain": "Papers reached by following citations. A paper can be counted in both cycles."
+   },
+   {
+    "id": "papers-registered",
+    "label": "Papers registered",
+    "value": 45,
+    "byCycle": [
+     24,
+     21
+    ],
+    "plain": "Papers kept as sources, each with one exact quote. Two are known only by their abstract."
+   },
+   {
+    "id": "in-class-studies",
+    "label": "In-class studies read",
+    "value": 14,
+    "byCycle": [
+     11,
+     3
+    ],
+    "plain": "Studies of the kind the cards are about, with text read or searched."
+   },
+   {
+    "id": "wanted-unread",
+    "label": "Papers wanted but unread",
+    "value": 32,
+    "plain": "Search results that should be read in full but could not be opened. Papers found later by the Auditor are not in this number."
+   },
+   {
+    "id": "audit-findings",
+    "label": "Audit findings",
+    "value": 17,
+    "byCycle": [
+     9,
+     8
+    ],
+    "plain": "9 warnings and 8 notes from the Auditor. One more warning, about a failed search, was raised automatically."
+   },
+   {
+    "id": "studies-that-answer",
+    "label": "Studies that answer a card",
+    "value": 0,
+    "plain": "No study read so far meets a full checklist."
+   }
+  ],
+  "limits": [
+   {
+    "id": "ai-agents",
+    "text": "The four roles are AI agents working separately. This is not independent human review."
+   },
+   {
+    "id": "grades",
+    "text": "The grades are outputs of those roles. They are not scientific acceptance of anything."
+   },
+   {
+    "id": "incomplete",
+    "text": "The search is incomplete. \"No study read so far\" does not mean that no such study exists, and unread papers are named here."
+   },
+   {
+    "id": "thresholds",
+    "text": "The thresholds (for example 20 designs or 3 runs) are this project's own proposals. They do not come from the literature."
+   },
+   {
+    "id": "industry",
+    "text": "Companies may hold data they have not published. The search cannot see it."
+   },
+   {
+    "id": "papers",
+    "text": "A paper that does not meet a card's checklist had other aims. The checklist is ours, not a measure of the paper's quality."
+   }
+  ],
+  "wording": {
+   "plain": "\"Plain summary\" marks text written for this page to explain the record in everyday language.",
+   "recorded": "\"Reasoning on record\" is what an agent wrote at the time, word for word, apart from the two edits below.",
+   "brackets": "Square brackets hold our replacements: internal references are replaced by the name of a paper, card or idea, for example [Høj et al. 2021].",
+   "cuts": "[...] marks words we left out, mostly internal references and passages about bookkeeping.",
+   "fails": "In recorded text, \"fails\" means that a study does not meet one item of this project's own checklist. It is not a judgment of the paper.",
+   "corrected": "The record is shown as it was written. Where a later agent corrected a statement, a link leads to the correction."
+  }
+ },
+ "labels": {
+  "paperKinds": {
+   "in-class": "Counts for the cards: a made and measured acoustic micro-device designed by AI or an algorithm",
+   "abstract-only": "Only an abstract could be read",
+   "near-neighbour": "Close neighbour: used for comparison, cannot answer a card",
+   "review": "Review article",
+   "theory": "Theory or simulation: background only",
+   "unread": "Known to the project, not read"
+  },
+  "checkStates": {
+   "met": "Met",
+   "not-met": "Not met",
+   "probably-met": "Probably met (inferred from a figure, not counted as met)",
+   "undecided": "Undecided",
+   "not-stated": "Not stated in the paper"
+  },
+  "severities": {
+   "failure": {
+    "label": "Failure",
+    "plain": "A claim is false or cannot be used. None was raised in either cycle."
+   },
+   "warning": {
+    "label": "Warning",
+    "plain": "Something is wrong or missing and must be repaired. The claim still holds as worded."
+   },
+   "note": {
+    "label": "Note",
+    "plain": "A smaller correction or an observation."
+   }
+  },
+  "findingStatus": {
+   "open": "Open at the time of the snapshot",
+   "resolved": "Closed by the Auditor in cycle 2"
+  }
+ },
+ "glossary": [
+  {
+   "id": "resonator",
+   "term": "Resonator",
+   "plain": "A tiny structure that vibrates at a chosen frequency, such as a drum, beam or string."
+  },
+  {
+   "id": "quality-factor",
+   "term": "Quality factor (Q)",
+   "plain": "How long a resonator keeps ringing. Higher means less energy is lost. Qf is Q multiplied by frequency."
+  },
+  {
+   "id": "metamaterial",
+   "term": "Metamaterial, phononic crystal",
+   "plain": "A repeated pattern whose shape, rather than its material alone, controls how sound or vibration passes through it."
+  },
+  {
+   "id": "inverse-design",
+   "term": "Inverse design",
+   "plain": "Stating the wanted behaviour and letting an algorithm find the shape."
+  },
+  {
+   "id": "run",
+   "term": "Fabrication run",
+   "plain": "One separate pass through the step that defines the shape. Several chips from one pass count as one run."
+  },
+  {
+   "id": "in-class",
+   "term": "In class",
+   "plain": "Belongs to the kind of study the cards are about: an acoustic or elastic resonator or metamaterial, with a feature below 1 mm, designed by machine learning or an algorithm, then made and measured."
+  },
+  {
+   "id": "retained",
+   "term": "Retained study",
+   "plain": "A study the project registered, with its text stored and read or searched."
+  },
+  {
+   "id": "conjunct",
+   "term": "Conjunct",
+   "plain": "One item of a card's checklist. A single study has to meet all of them."
+  },
+  {
+   "id": "nearest-miss",
+   "term": "Nearest miss",
+   "plain": "The study that comes closest to meeting the checklist."
+  },
+  {
+   "id": "chase",
+   "term": "Citation chase",
+   "plain": "Checking every paper that a study cites, or that cites it."
+  },
+  {
+   "id": "hit",
+   "term": "Hit",
+   "plain": "One result returned by a literature search."
+  },
+  {
+   "id": "tier",
+   "term": "Tier 1, tier 2",
+   "plain": "First a word filter, then a read of title and abstract."
+  },
+  {
+   "id": "finite-element",
+   "term": "Finite element model",
+   "plain": "A detailed computer simulation of a shape. COMSOL is one such program."
+  }
+ ],
+ "rubric": {
+  "intro": "Each card gets two grades. Legitimacy says how well the claim \"something is missing\" has been checked. Importance adds up five questions about why an answer would matter. A low grade means that little has been shown so far; it does not mean the question is unimportant.",
+  "note": "The full scoring guide is not published. These labels are a short public description of it.",
+  "criteria": [
+   {
+    "id": "legitimacy",
+    "label": "Legitimacy",
+    "question": "How well has the claim that something is missing been checked?",
+    "max": 5
+   },
+   {
+    "id": "importance",
+    "label": "Importance",
+    "question": "How much would an answer matter, as far as the record can show?",
+    "max": 20,
+    "parts": [
+     "state-of-evidence",
+     "design-choices",
+     "work-that-waits",
+     "reach",
+     "raised-by-others"
+    ]
+   },
+   {
+    "id": "state-of-evidence",
+    "label": "State of the evidence",
+    "question": "What is known today, and how wide is the hole?",
+    "max": 4,
+    "partOf": "importance"
+   },
+   {
+    "id": "design-choices",
+    "label": "Design choices",
+    "question": "Would the answer change what someone designs or builds?",
+    "max": 4,
+    "partOf": "importance"
+   },
+   {
+    "id": "work-that-waits",
+    "label": "Work that waits",
+    "question": "Is other work held up until this is known?",
+    "max": 4,
+    "partOf": "importance"
+   },
+   {
+    "id": "reach",
+    "label": "Reach",
+    "question": "How many kinds of device does the question touch?",
+    "max": 4,
+    "partOf": "importance"
+   },
+   {
+    "id": "raised-by-others",
+    "label": "Raised by others",
+    "question": "Do people outside this project ask for it too?",
+    "max": 4,
+    "partOf": "importance"
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "fidelity",
+   "label": "Card 1",
+   "title": "Do made devices match their predictions?",
+   "shortTitle": "Fidelity",
+   "question": "How closely do measured devices match their predicted response, across many designs and several fabrication runs?",
+   "status": "open-provisional",
+   "statusText": "Open and provisional: no study read so far answers it, and the search is incomplete.",
+   "plain": "A design program predicts how a tiny resonator will vibrate. Once it is made, the measured value can be close or far off. Papers usually show this for one design or a few. This card asks for one study with many designs, made several times, with failures counted, so that one can tell whether an error comes from the design, the run, the single device or the measurement.",
+   "claim": {
+    "plain": "No study read so far reports this comparison over many designs and several separate runs, with failures included and the error split by its source.",
+    "recorded": [
+     {
+      "text": "For resonant or band-structured acoustic/elastic micro-devices chosen by machine learning or inverse design, no retained study reports predicted-versus-measured error over many designs and several independent fabrication runs, with failures included and the error split into design, run, device and measurement parts. [...]",
+      "edited": true
+     }
+    ]
+   },
+   "classItems": [
+    "It works by acoustic or elastic resonance, or by its band structure.",
+    "At least one working feature is smaller than 1 mm (the project's own limit).",
+    "Machine learning or a design algorithm chose the design.",
+    "Devices were made and their response was measured."
+   ],
+   "checklist": [
+    {
+     "id": "many-designs",
+     "name": "Many",
+     "label": "Many designs",
+     "plain": "At least 20 different designs were measured.",
+     "threshold": "20 designs",
+     "thresholdIsOurs": true
+    },
+    {
+     "id": "repeated-runs",
+     "name": "Runs",
+     "label": "Repeated runs",
+     "plain": "There were at least 3 separate fabrication runs, and at least 5 of the designs were made again in every run.",
+     "threshold": "3 runs, 5 designs in each",
+     "thresholdIsOurs": true
+    },
+    {
+     "id": "repeat-devices",
+     "name": "Reps",
+     "label": "Repeat devices",
+     "plain": "Each repeated design had at least 2 devices in each run.",
+     "threshold": "2 devices",
+     "thresholdIsOurs": true
+    },
+    {
+     "id": "failures-counted",
+     "name": "Unselected",
+     "label": "Failures counted",
+     "plain": "Every fabricated design is reported, failures included, with the yield.",
+     "threshold": null,
+     "thresholdIsOurs": false
+    },
+    {
+     "id": "error-split",
+     "name": "Split",
+     "label": "Error split by source",
+     "plain": "The error of each design against its prediction is given, and can be divided into design, run, device and measurement parts.",
+     "threshold": null,
+     "thresholdIsOurs": false
+    }
+   ],
+   "refutedBy": "A single study that meets every item on the checklist, whatever its result, would show that the gap is not there.",
+   "problem": [
+    {
+     "cycle": "cycle-1",
+     "by": "researcher-cycle-1",
+     "plain": "Examples exist at both ends: one resonator about 1% from its predicted frequency, and one crystal at 5.25 GHz instead of 5.9 GHz. With one design or a few per paper, nobody can say what drives the difference.",
+     "recorded": [
+      {
+       "text": "Published in-class devices show that the measured response can sit close to the prediction (about 1% in frequency for one spiderweb resonator) or well away from it (5.25 GHz measured against 5.9 GHz predicted for one optomechanical crystal). Each such comparison rests on one design or a few, so it cannot say how the error is shared between design, run, device and measurement.",
+       "edited": false
+      }
+     ]
+    },
+    {
+     "cycle": "cycle-2",
+     "by": "researcher-cycle-2",
+     "plain": "The same picture with one more example: a crystal measured at 5.1 GHz instead of 5.7 GHz.",
+     "recorded": [
+      {
+       "text": "Published in-class devices can sit close to the prediction (about 1% in frequency for one spiderweb resonator) or well away from it (5.25 GHz against 5.9 GHz, and 5.1 GHz against 5.7 GHz, for two optomechanical crystals; the second was chosen by automated parameter search). Each comparison rests on one design or a few, so it cannot say how the error is shared between design, run, device and measurement.",
+       "edited": false
+      }
+     ]
+    }
+   ],
+   "grades": [
+    {
+     "cycle": "cycle-1",
+     "legitimacy": 1,
+     "importance": 7,
+     "axes": {
+      "state-of-evidence": 1,
+      "design-choices": 2,
+      "work-that-waits": 1,
+      "reach": 2,
+      "raised-by-others": 1
+     }
+    },
+    {
+     "cycle": "cycle-2",
+     "legitimacy": 1,
+     "importance": 7,
+     "axes": {
+      "state-of-evidence": 1,
+      "design-choices": 2,
+      "work-that-waits": 1,
+      "reach": 2,
+      "raised-by-others": 1
+     }
+    }
+   ],
+   "change": {
+    "scores": [],
+    "plain": "The scores did not move. In cycle 1 the nearest study was described too thinly and an industrial study with 283 samples was unread. The first was repaired. The second still held in cycle 2, and a 2005 paper that no search had returned was added to it."
+   },
+   "thresholdTest": "The Auditor tested whether the thresholds create the gap. With every threshold halved, still no study qualifies. If only 5 designs were asked for, the gap would rest on two missing items alone: the yield and the split of the error.",
+   "nearest": [
+    {
+     "paper": "hoj-2021",
+     "role": "Nearest study read",
+     "plain": "Six designs of the 20 asked for. Its main figure suggests that five designs were repeated at four film thicknesses, so repeated runs are likely, but the paper does not state this. It does not report a yield.",
+     "episodes": [
+      "fidelity-nearest-study"
+     ]
+    },
+    {
+     "paper": "shi-2026",
+     "role": "Same group, follow-up",
+     "plain": "Many devices for each of four optimised designs, with pass rates. The number of runs is not stated.",
+     "episodes": []
+    },
+    {
+     "paper": "li-2017",
+     "role": "Same class, added in cycle 2",
+     "plain": "Five beam designs, one result each. Against the model that chose the shapes, the last beam was about 22% off in frequency.",
+     "episodes": []
+    },
+    {
+     "paper": "perroni-scharf-2025",
+     "role": "Most designs in any field",
+     "plain": "Far above the design count, with 274. It studies printed lattices that absorb energy, not resonators, and no design was repeated across sessions.",
+     "episodes": []
+    },
+    {
+     "paper": "moutoulas-2020",
+     "role": "Shows failures counted",
+     "plain": "Reports 24 made and 22 working, which is the kind of reporting this card asks for. One conventional design on one wafer.",
+     "episodes": []
+    },
+    {
+     "paper": "kamalian-2005",
+     "role": "Unread, could be nearer",
+     "plain": "Described by its abstract as exactly this comparison, for designs from a genetic algorithm. The design count is unknown. Until it is read, the nearest study is provisional.",
+     "episodes": []
+    },
+    {
+     "paper": "x-liu-2026",
+     "role": "Abstract only, could be nearer",
+     "plain": "The abstract mentions 283 fabricated samples. It does not say how they were chosen or how many runs there were.",
+     "episodes": []
+    }
+   ],
+   "findings": [
+    "nearest-study-underread",
+    "narrower-wording",
+    "missed-in-class-study",
+    "unread-could-matter",
+    "citations-not-followed",
+    "what-counts-as-in-class",
+    "does-theory-answer-it",
+    "counts-and-quotes-checked",
+    "missed-algorithm-designed-mems",
+    "design-share-range",
+    "surviving-share-corrected",
+    "decision-maker-unsourced",
+    "rejected-papers-sampled",
+    "class-rule-unclear",
+    "theory-and-industry",
+    "unread-papers-named",
+    "search-service-refusal"
+   ],
+   "openQuestions": [
+    "industrial-samples",
+    "nearest-study-runs",
+    "evolutionary-designs",
+    "meeting-abstract",
+    "theory-or-measurement"
+   ]
+  },
+  {
+   "id": "advantage",
+   "label": "Card 2",
+   "title": "Does the AI advantage survive fabrication?",
+   "shortTitle": "Advantage",
+   "question": "When a design program promises a better device than a conventional one, how much of that advantage is left after both are made and measured?",
+   "status": "open-provisional",
+   "statusText": "Open and provisional: no study read so far answers it, and the search is incomplete.",
+   "plain": "An algorithm may promise a device several times better than a standard design. The fair test is to make sets of both kinds in the same runs, measure them the same way, and give the remaining advantage with its uncertainty. The studies read compare a few optimised devices with one or two others.",
+   "claim": {
+    "plain": "No study read so far makes sets of AI-designed and conventional devices side by side and reports, with uncertainty, how much of the predicted advantage remains.",
+    "recorded": [
+     {
+      "text": "For the same class, no retained study compares sets of AI-designed and conventionally designed devices made in the same fabrication runs and reports how much of the predicted advantage remains in measurement, with uncertainty. [...]",
+      "edited": true
+     }
+    ]
+   },
+   "classItems": [
+    "It works by acoustic or elastic resonance, or by its band structure.",
+    "At least one working feature is smaller than 1 mm (the project's own limit).",
+    "Machine learning or a design algorithm chose the design.",
+    "Devices were made and their response was measured."
+   ],
+   "checklist": [
+    {
+     "id": "made-together",
+     "name": "Paired",
+     "label": "Made together",
+     "plain": "AI and conventional designs were made in the same runs and measured the same way.",
+     "threshold": null,
+     "thresholdIsOurs": false
+    },
+    {
+     "id": "fair-rival",
+     "name": "Fair",
+     "label": "Fair rival",
+     "plain": "Both sets had the same design space, limits and performance measure, and the effort spent on tuning the conventional set is stated.",
+     "threshold": null,
+     "thresholdIsOurs": false
+    },
+    {
+     "id": "enough-designs",
+     "name": "Breadth",
+     "label": "Enough designs",
+     "plain": "There were at least 10 designs in each set, over at least 2 separate runs.",
+     "threshold": "10 designs per set, 2 runs",
+     "thresholdIsOurs": true
+    },
+    {
+     "id": "uncertainty-given",
+     "name": "Interval",
+     "label": "Uncertainty given",
+     "plain": "Both the predicted and the measured advantage are reported, and the measured one has an uncertainty range.",
+     "threshold": null,
+     "thresholdIsOurs": false
+    }
+   ],
+   "refutedBy": "A single study that meets every item on the checklist would show that the gap is not there, whether the AI designs came out ahead or behind.",
+   "problem": [
+    {
+     "cycle": "cycle-1",
+     "by": "researcher-cycle-1",
+     "plain": "A simulation in optics shows a computed optimum losing almost all of its benefit when fabrication spread is included. In-class papers claim better devices, but mostly against published values or one reference design.",
+     "recorded": [
+      {
+       "text": "A robust-design calculation for a photonic cavity shows an optimum falling from a Purcell factor of about 256.5 to about 0.7 once process spread is included, so a computed advantage may not survive being made. In-class papers claim better measured devices than earlier ones, but mostly against literature values or a single reference design.",
+       "edited": false
+      }
+     ]
+    },
+    {
+     "cycle": "cycle-2",
+     "by": "researcher-cycle-2",
+     "plain": "One study now allows the surviving share to be worked out for two beams. The Auditor later corrected the two numbers in this statement.",
+     "recorded": [
+      {
+       "text": "In the one in-class study read that allows it, the retained share of the predicted change was about 0.92 for one shape-optimised beam and 0.44 for another (our ratios, one device each). A robust-design calculation for a photonic cavity shows an optimum falling from a Purcell factor of about 256.5 to about 0.7 under process spread. So the loss can be small or large, and other in-class papers claim better devices mostly against literature values or a single reference design.",
+       "edited": false
+      }
+     ],
+     "correctedBy": "surviving-share-corrected"
+    }
+   ],
+   "grades": [
+    {
+     "cycle": "cycle-1",
+     "legitimacy": 1,
+     "importance": 6,
+     "axes": {
+      "state-of-evidence": 1,
+      "design-choices": 2,
+      "work-that-waits": 1,
+      "reach": 2,
+      "raised-by-others": 0
+     }
+    },
+    {
+     "cycle": "cycle-2",
+     "legitimacy": 2,
+     "importance": 7,
+     "axes": {
+      "state-of-evidence": 1,
+      "design-choices": 2,
+      "work-that-waits": 1,
+      "reach": 2,
+      "raised-by-others": 1
+     }
+    }
+   ],
+   "change": {
+    "scores": [
+     {
+      "criterion": "legitimacy",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "criterion": "importance",
+      "from": 6,
+      "to": 7
+     },
+     {
+      "criterion": "raised-by-others",
+      "from": 0,
+      "to": 1
+     }
+    ],
+    "plain": "Two scores went up by one. The claim is better checked: the three nearest studies were read, the citations of two of them were followed in both directions, and all three miss the checklist by a wide margin. And more papers from other groups were counted as asking whether optimised performance survives fabrication: two found in cycle 2 and a review read in cycle 1."
+   },
+   "thresholdTest": "The thresholds do not create this gap. Among the in-class studies read, the smaller set holds one certain conventional design; the checklist asks for ten, and half of that would be five.",
+   "nearest": [
+    {
+     "paper": "hoj-2021",
+     "role": "Nearest study read (three-way tie)",
+     "plain": "Five optimised designs against one reference design, measured the same way. The comparison figure shows the five best devices of each design, without an uncertainty range.",
+     "episodes": [
+      "fidelity-nearest-study"
+     ]
+    },
+    {
+     "paper": "shi-2026",
+     "role": "Nearest study read (three-way tie)",
+     "plain": "Four optimised designs made beside two earlier ones, one of them conventional. No measured advantage with an uncertainty range is given.",
+     "episodes": []
+    },
+    {
+     "paper": "li-2017",
+     "role": "Nearest study read (three-way tie)",
+     "plain": "Shape-optimised beams against one plain beam. The only in-class study read where the surviving share of the predicted change can be worked out.",
+     "episodes": [
+      "retained-share"
+     ]
+    },
+    {
+     "paper": "hiesener-2026",
+     "role": "Closest pairing in any field",
+     "plain": "Four optimised optical devices beside the four they started from, in one foundry process; one shared run is inferred, not stated. Outside the class, because losses in optics and in acoustics have different causes.",
+     "episodes": []
+    },
+    {
+     "paper": "vij-2025",
+     "role": "Optics, second closest",
+     "plain": "Five algorithm designs and two conventional ones on one sample, with 8 to 9 devices each.",
+     "episodes": []
+    },
+    {
+     "paper": "phononic-slabs-2024",
+     "role": "Unread, could join the tie",
+     "plain": "Resonators with and without an algorithm-chosen crystal. Nothing in its abstract points to ten designs per set or an uncertainty range.",
+     "episodes": []
+    }
+   ],
+   "findings": [
+    "nearest-study-underread",
+    "missed-in-class-study",
+    "unread-could-matter",
+    "citations-not-followed",
+    "baseline-count",
+    "what-counts-as-in-class",
+    "does-theory-answer-it",
+    "counts-and-quotes-checked",
+    "missed-algorithm-designed-mems",
+    "surviving-share-corrected",
+    "decision-maker-unsourced",
+    "rejected-papers-sampled",
+    "class-rule-unclear",
+    "theory-and-industry",
+    "unread-papers-named",
+    "search-service-refusal"
+   ],
+   "openQuestions": [
+    "industrial-samples",
+    "nearest-study-runs",
+    "unread-comparisons",
+    "theory-or-measurement"
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "id": "fidelity-cycle-1-legitimacy",
+   "card": "fidelity",
+   "cycle": "cycle-1",
+   "criterion": "legitimacy",
+   "value": 1,
+   "max": 5,
+   "plain": "The claim is clearly stated, and no study read answers it. The nearest study had been described too thinly, and an industrial study with 283 samples had not been read.",
+   "recorded": [
+    {
+     "text": "[...] the search is incomplete, the nearest study [Høj et al. 2021] is under-read (repeated runs and replicates probably exist, see its Fig. 3a), and the industrial paper and [Høj et al. 2021] data are unread. Not closed: six designs of 20 and no yield. [...]",
+     "edited": true
+    }
+   ],
+   "whyNotHigher": [
+    {
+     "text": "[...] the card records [Høj et al. 2021] as meeting 0 of 5 conjuncts with runs and repeats not stated, while its Fig. 3a shows five designs at three or more film thicknesses with several devices each. The 283-sample industrial paper could be nearer still and is unread. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-1-importance",
+   "card": "fidelity",
+   "cycle": "cycle-1",
+   "criterion": "importance",
+   "value": 7,
+   "max": 20,
+   "plain": "The five scores below add up to 7 of 20.",
+   "recorded": [
+    {
+     "text": "[...] The nearest study ([Høj et al. 2021]) is identified but described wrongly, the industrial paper and the [Høj et al. 2021] data are unread, and the search is incomplete. [...]",
+     "edited": true
+    }
+   ],
+   "sum": "1 + 2 + 1 + 2 + 1 = 7",
+   "parts": [
+    "fidelity-cycle-1-state-of-evidence",
+    "fidelity-cycle-1-design-choices",
+    "fidelity-cycle-1-work-that-waits",
+    "fidelity-cycle-1-reach",
+    "fidelity-cycle-1-raised-by-others"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "fidelity-cycle-1-state-of-evidence",
+   "card": "fidelity",
+   "cycle": "cycle-1",
+   "criterion": "state-of-evidence",
+   "value": 1,
+   "max": 4,
+   "plain": "Eleven in-class texts were checked and none gives the error split this card asks for.",
+   "recorded": [
+    {
+     "text": "[...] eleven in-class texts were read or searched for counts, none reports the split of predicted-versus-measured error over many designs and runs [...] [Høj et al. 2021] may supply repeated runs in its data, but it has six designs and no yield [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026",
+    "quote-shin-2021",
+    "quote-hambraeus-2026",
+    "quote-cupertino-2024"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-1-design-choices",
+   "card": "fidelity",
+   "cycle": "cycle-1",
+   "criterion": "design-choices",
+   "value": 2,
+   "max": 4,
+   "plain": "Designers already build in a safety margin for fabrication error. The answer would tell them how large it should be.",
+   "recorded": [
+    {
+     "text": "[...] Sets the process margin that designers now assume (eroded and dilated cases in [Høj et al. 2021], up to 2 nm in the optomechanical crystal) [...]",
+     "edited": true
+    },
+    {
+     "text": "[...] [Høj et al. 2021] optimises for assumed eroded, normal and dilated versions, and the optomechanical crystal is stochastically eroded or dilated by up to 2 nm in each iteration. Neither text derives the margin from measured run or device spread; the split asked for would set it, and would show whether to change the design or the process.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-hambraeus-2026"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-1-work-that-waits",
+   "card": "fidelity",
+   "cycle": "cycle-1",
+   "criterion": "work-that-waits",
+   "value": 1,
+   "max": 4,
+   "plain": "A review ties the value of computer-made designs to devices that reproduce them. A crystal study says that frequency differences between devices make networks hard to scale.",
+   "recorded": [
+    {
+     "text": "[...] A 2026 review says the value of an inverse-design workflow depends on whether the response can be reproduced in a fabricated device. A study of conventional optomechanical crystals says scaling to networks is hindered by device-to-device frequency variation.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-meo-2026",
+    "quote-hatipoglu-2023"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-1-reach",
+   "card": "fidelity",
+   "cycle": "cycle-1",
+   "criterion": "reach",
+   "value": 2,
+   "max": 4,
+   "plain": "The same information is missing for several kinds of device: membranes, a crystal, a silicon structure and a printed lattice.",
+   "recorded": [
+    {
+     "text": "[...] tensioned membranes (kHz to MHz), a GHz optomechanical crystal, a silicon elastic metastructure and a printed phononic lattice.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-hambraeus-2026",
+    "quote-dubcek-2021",
+    "quote-wormser-2017"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-1-raised-by-others",
+   "card": "fidelity",
+   "cycle": "cycle-1",
+   "criterion": "raised-by-others",
+   "value": 1,
+   "max": 4,
+   "plain": "Several papers mention fabrication variation as a concern. None asks for this particular measurement.",
+   "recorded": [
+    {
+     "text": "[...] the review asks for sensitivity to manufacturing tolerances, the micro-resonator array study says knowledge of the variation range would help design a robust device, and the SAW and optomechanical-crystal papers name process variation as a cause of spread. [...]",
+     "edited": true
+    },
+    {
+     "text": "[...] Several papers name fabrication variation as a concern. None names the missing multi-run error split for algorithm-chosen designs.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-meo-2026",
+    "quote-wei-2010",
+    "quote-ma-2026",
+    "quote-hatipoglu-2023"
+   ]
+  },
+  {
+   "id": "advantage-cycle-1-legitimacy",
+   "card": "advantage",
+   "cycle": "cycle-1",
+   "criterion": "legitimacy",
+   "value": 1,
+   "max": 5,
+   "plain": "The studies read are far from meeting the checklist, but four in-class papers were still unread and the nearest study's citations had not been followed.",
+   "recorded": [
+    {
+     "text": "[...] far from closed on what was read (one or two comparison designs of ten, no interval). But the search is incomplete, four in-class texts are unread and the nearest study was not chased in the case logs. [...]",
+     "edited": true
+    }
+   ],
+   "whyNotHigher": [
+    {
+     "text": "[...] four in-class texts are unread [...] the nearest study's citing works were not chased in the case. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026"
+   ]
+  },
+  {
+   "id": "advantage-cycle-1-importance",
+   "card": "advantage",
+   "cycle": "cycle-1",
+   "criterion": "importance",
+   "value": 6,
+   "max": 20,
+   "plain": "The five scores below add up to 6 of 20.",
+   "recorded": [
+    {
+     "text": "[...] The nearest studies have one or two comparison designs against the ten required, so the gap is far from closed on what was read, but the search is incomplete and in-class texts are unread. [...]",
+     "edited": true
+    }
+   ],
+   "sum": "1 + 2 + 1 + 2 + 0 = 6",
+   "parts": [
+    "advantage-cycle-1-state-of-evidence",
+    "advantage-cycle-1-design-choices",
+    "advantage-cycle-1-work-that-waits",
+    "advantage-cycle-1-reach",
+    "advantage-cycle-1-raised-by-others"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "advantage-cycle-1-state-of-evidence",
+   "card": "advantage",
+   "cycle": "cycle-1",
+   "criterion": "state-of-evidence",
+   "value": 1,
+   "max": 4,
+   "plain": "The in-class texts read compare new designs with published values, a simulation or a single sample.",
+   "recorded": [
+    {
+     "text": "[...] [Høj et al. 2021] compares five optimised designs with one reference and plots only the five best devices of each; [Shi et al. 2026] makes four optimised designs beside two earlier ones and prints no measured advantage with an interval; the other in-class texts read compare with earlier publications, simulation or a single sample. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026",
+    "quote-wormser-2017",
+    "quote-shin-2021",
+    "quote-hambraeus-2026"
+   ]
+  },
+  {
+   "id": "advantage-cycle-1-design-choices",
+   "card": "advantage",
+   "cycle": "cycle-1",
+   "criterion": "design-choices",
+   "value": 2,
+   "max": 4,
+   "plain": "The answer bears on a real choice: make the optimised layout, or a well-tuned conventional one.",
+   "recorded": [
+    {
+     "text": "The concrete choice is whether to fabricate an algorithm-optimised layout or a tuned conventional one. [...] A measured advantage with an interval would change it.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-yang-2026"
+   ]
+  },
+  {
+   "id": "advantage-cycle-1-work-that-waits",
+   "card": "advantage",
+   "cycle": "cycle-1",
+   "criterion": "work-that-waits",
+   "value": 1,
+   "max": 4,
+   "plain": "One review links the value of inverse design to made devices. It does not mention an advantage over conventional designs.",
+   "recorded": [
+    {
+     "text": "[...] a 2026 review says the value of an inverse-design workflow depends on whether the optimised response can be reproduced in a fabricated device. It does not speak of an advantage over conventional designs.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-meo-2026"
+   ]
+  },
+  {
+   "id": "advantage-cycle-1-reach",
+   "card": "advantage",
+   "cycle": "cycle-1",
+   "criterion": "reach",
+   "value": 2,
+   "max": 4,
+   "plain": "The same comparison is missing for membranes, a crystal and a printed lattice.",
+   "recorded": [
+    {
+     "text": "[...] tensioned membranes, a GHz optomechanical crystal and a printed phononic lattice.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-hambraeus-2026",
+    "quote-wormser-2017"
+   ]
+  },
+  {
+   "id": "advantage-cycle-1-raised-by-others",
+   "card": "advantage",
+   "cycle": "cycle-1",
+   "criterion": "raised-by-others",
+   "value": 0,
+   "max": 4,
+   "plain": "No paper read in cycle 1 was found to ask for this comparison.",
+   "recorded": [
+    {
+     "text": "[...] No retained paper [...] says that this paired comparison is missing or needed.",
+     "edited": true
+    },
+    {
+     "text": "[...] The two photonic papers discuss loss of performance under disorder, and the review speaks of reproducing a response. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "fidelity-cycle-2-legitimacy",
+   "card": "fidelity",
+   "cycle": "cycle-2",
+   "criterion": "legitimacy",
+   "value": 1,
+   "max": 5,
+   "plain": "The nearest study is now described correctly. But two unread papers might come closer, one of them on this very question.",
+   "recorded": [
+    {
+     "text": "[...] Not closed: the nearest retained study has six designs of 20 and no yield. But two unread studies, one missed by every query, could meet Many [...]",
+     "edited": true
+    }
+   ],
+   "whyNotHigher": [
+    {
+     "text": "[...] [Kamalian et al. 2005] (designs generated by a genetic algorithm, made, measured and compared with prediction) was outside every search, and the industrial paper has 283 fabricated samples of unknown origin. Either could meet Many, which [Høj et al. 2021] fails. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026",
+    "quote-x-liu-2026"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-2-importance",
+   "card": "fidelity",
+   "cycle": "cycle-2",
+   "criterion": "importance",
+   "value": 7,
+   "max": 20,
+   "plain": "The five scores below add up to 7 of 20, as in cycle 1.",
+   "recorded": [
+    {
+     "text": "[...] [Høj et al. 2021] is now described correctly, but a 2005 study that the searches never returned and the unread industrial paper could each meet Many [...]",
+     "edited": true
+    }
+   ],
+   "sum": "1 + 2 + 1 + 2 + 1 = 7",
+   "parts": [
+    "fidelity-cycle-2-state-of-evidence",
+    "fidelity-cycle-2-design-choices",
+    "fidelity-cycle-2-work-that-waits",
+    "fidelity-cycle-2-reach",
+    "fidelity-cycle-2-raised-by-others"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "fidelity-cycle-2-state-of-evidence",
+   "card": "fidelity",
+   "cycle": "cycle-2",
+   "criterion": "state-of-evidence",
+   "value": 1,
+   "max": 4,
+   "plain": "Fourteen in-class texts were checked, three more than before. None gives the error split.",
+   "recorded": [
+    {
+     "text": "[...] 14 in-class texts were read or searched for counts and none reports an error split over many designs and runs. [Høj et al. 2021] has six measured designs, no yield, and a theory fitted afterwards. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026",
+    "quote-li-2017",
+    "quote-shin-2021",
+    "quote-hambraeus-2026",
+    "quote-cupertino-2024",
+    "quote-chan-2012"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-2-design-choices",
+   "card": "fidelity",
+   "cycle": "cycle-2",
+   "criterion": "design-choices",
+   "value": 2,
+   "max": 4,
+   "plain": "The answer would guide two choices: how much fabrication error to design for, and whether to change the layout or correct devices afterwards. The second choice is documented for conventional resonators only.",
+   "recorded": [
+    {
+     "text": "[...] how much process error to build into the optimisation, and whether to change the layout or correct devices afterwards. [Høj et al. 2021] optimises for eroded, normal and dilated versions, and the optomechanical crystal is eroded or dilated by up to 2 nm in each iteration; neither derives that margin from measured spread. The 52 MHz thesis states the alternatives, compensation or trimming, for conventional resonators. The move to algorithm-chosen designs is inference. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-hambraeus-2026",
+    "quote-bontemps-2009"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-2-work-that-waits",
+   "card": "fidelity",
+   "cycle": "cycle-2",
+   "criterion": "work-that-waits",
+   "value": 1,
+   "max": 4,
+   "plain": "Two papers say that designs must keep their performance once made, and a third says that frequency variation makes networks of conventional devices hard to scale.",
+   "recorded": [
+    {
+     "text": "[...] A paper on learned gyroscope layouts names manufacturability evaluation, so that designs keep their performance from simulation to device, as an essential future direction. A 2026 review ties the value of inverse design to reproduction in a made device. A crystal study says that frequency variation makes scaling to networks difficult, for conventional designs.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-c-chen-2024",
+    "quote-meo-2026",
+    "quote-hatipoglu-2023"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-2-reach",
+   "card": "fidelity",
+   "cycle": "cycle-2",
+   "criterion": "reach",
+   "value": 2,
+   "max": 4,
+   "plain": "The same evidence is missing for membranes, crystals, silicon beams and a printed lattice.",
+   "recorded": [
+    {
+     "text": "[...] tensioned membranes (kHz to MHz), GHz optomechanical crystals, silicon MEMS beams and a printed phononic lattice.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-hambraeus-2026",
+    "quote-li-2017",
+    "quote-wormser-2017"
+   ]
+  },
+  {
+   "id": "fidelity-cycle-2-raised-by-others",
+   "card": "fidelity",
+   "cycle": "cycle-2",
+   "criterion": "raised-by-others",
+   "value": 1,
+   "max": 4,
+   "plain": "Three papers from other groups say that the effect of manufacturing should be known or checked. None asks for repeated runs or a split of the error.",
+   "recorded": [
+    {
+     "text": "[...] the effect of manufacturing on designed devices needs to be known or checked: the review on tolerance sensitivity, the learned-gyroscope paper on manufacturability evaluation, and the coupled-resonator study on knowledge of manufacturing variation. They raise the general concern, not repeated runs or an error split [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-meo-2026",
+    "quote-c-chen-2024",
+    "quote-wei-2010"
+   ]
+  },
+  {
+   "id": "advantage-cycle-2-legitimacy",
+   "card": "advantage",
+   "cycle": "cycle-2",
+   "criterion": "legitimacy",
+   "value": 2,
+   "max": 5,
+   "plain": "Up from 1. The three nearest studies were read, the citations of two of them were followed, and all three miss the checklist by a wide margin. Two things are still missing: other comparisons are known but unread, and the citations of the third study were not followed in the project's own logs.",
+   "recorded": [
+    {
+     "text": "[...] [Høj et al. 2021], [Shi et al. 2026] and [Li et al. 2017] are read and miss by a wide margin (one certain conventional design of ten, no interval). [...]",
+     "edited": true
+    },
+    {
+     "text": "[...] [Høj et al. 2021] (five optimised designs, one reference), [Shi et al. 2026] (four, beside one conventional and one earlier optimised design) and [Li et al. 2017] (two optima and two intermediate shapes, one uniform beam). I checked these in the stored texts and Fig. 3b of [Høj et al. 2021]. All miss Breadth (one certain conventional design of ten) and none gives an interval on the measured advantage. [...]",
+     "edited": true
+    }
+   ],
+   "whyNotHigher": [
+    {
+     "text": "[...] the forward chase of [Li et al. 2017], a tied nearest study, is not in the case logs [...] in-class comparisons that nobody has read [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026",
+    "quote-li-2017"
+   ]
+  },
+  {
+   "id": "advantage-cycle-2-importance",
+   "card": "advantage",
+   "cycle": "cycle-2",
+   "criterion": "importance",
+   "value": 7,
+   "max": 20,
+   "plain": "The five scores below add up to 7 of 20, one more than in cycle 1.",
+   "recorded": [
+    {
+     "text": "[...] The nearest studies are read and miss Breadth and Interval by a wide margin [...] open and closed in-class comparisons are unread and the [Li et al. 2017] chase is not logged. [...]",
+     "edited": true
+    }
+   ],
+   "sum": "1 + 2 + 1 + 2 + 1 = 7",
+   "parts": [
+    "advantage-cycle-2-state-of-evidence",
+    "advantage-cycle-2-design-choices",
+    "advantage-cycle-2-work-that-waits",
+    "advantage-cycle-2-reach",
+    "advantage-cycle-2-raised-by-others"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "advantage-cycle-2-state-of-evidence",
+   "card": "advantage",
+   "cycle": "cycle-2",
+   "criterion": "state-of-evidence",
+   "value": 1,
+   "max": 4,
+   "plain": "The nearest studies give the five best devices of each design, no uncertainty range, or one value per beam.",
+   "recorded": [
+    {
+     "text": "[...] [Høj et al. 2021] plots only the five best devices per design, [Shi et al. 2026] prints no advantage with an interval, and [Li et al. 2017] gives one value per beam. Other in-class texts compare with earlier publications or simulation. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-shi-2026",
+    "quote-li-2017",
+    "quote-shin-2021",
+    "quote-hambraeus-2026",
+    "quote-wormser-2017"
+   ]
+  },
+  {
+   "id": "advantage-cycle-2-design-choices",
+   "card": "advantage",
+   "cycle": "cycle-2",
+   "criterion": "design-choices",
+   "value": 2,
+   "max": 4,
+   "plain": "One study shows the choice at work. Its authors calculate that a plain beam at its thickness limit would raise the measured property 4.0 times, while the optimised beam that was made reached 3.3 times. In the other direction the optimised beam did better: 2.6 against 2.25.",
+   "recorded": [
+    {
+     "text": "The concrete choice is whether to make an algorithm-optimised layout or a simpler conventional one. [Li et al. 2017] shows it in class: the paper computes that a plain beam at the thickness limit changes the coefficient by 2.25 or 4.0 times, against 2.6 and 3.3 measured for the optima. [Høj et al. 2021] rests on one reference design. [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-li-2017",
+    "quote-hoj-2021"
+   ]
+  },
+  {
+   "id": "advantage-cycle-2-work-that-waits",
+   "card": "advantage",
+   "cycle": "cycle-2",
+   "criterion": "work-that-waits",
+   "value": 1,
+   "max": 4,
+   "plain": "Two papers say that performance should carry over from simulation to device. Neither mentions an advantage over conventional designs.",
+   "recorded": [
+    {
+     "text": "[...] A paper on learned gyroscope layouts names keeping performance from simulation to made device as an essential future direction, and a 2026 review ties the value of inverse design to reproduction in a made device. Neither speaks of an advantage over conventional designs.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-c-chen-2024",
+    "quote-meo-2026"
+   ]
+  },
+  {
+   "id": "advantage-cycle-2-reach",
+   "card": "advantage",
+   "cycle": "cycle-2",
+   "criterion": "reach",
+   "value": 2,
+   "max": 4,
+   "plain": "The same comparison is missing for membranes, silicon beams, a crystal and a printed lattice.",
+   "recorded": [
+    {
+     "text": "[...] tensioned membranes, silicon MEMS beams, a GHz optomechanical crystal and a printed phononic lattice.",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-hoj-2021",
+    "quote-li-2017",
+    "quote-hambraeus-2026",
+    "quote-wormser-2017"
+   ]
+  },
+  {
+   "id": "advantage-cycle-2-raised-by-others",
+   "card": "advantage",
+   "cycle": "cycle-2",
+   "criterion": "raised-by-others",
+   "value": 1,
+   "max": 4,
+   "plain": "Up from 0. Cycle 2 added two papers from other groups that ask whether an optimised design keeps its promise once made, and the Grader now also counted a review read in cycle 1. None asks for side-by-side sets with an uncertainty range.",
+   "recorded": [
+    {
+     "text": "The card's question, whether what an optimised design promises survives fabrication [...] the learned-gyroscope paper as future work, the 2026 review in its closing remarks, and, outside the class, a photonic paper that finds standard inverse design can perform poorly once made. None asks for paired sets with an interval [...]",
+     "edited": true
+    }
+   ],
+   "evidence": [
+    "quote-c-chen-2024",
+    "quote-meo-2026",
+    "quote-khan-2024"
+   ]
+  }
+ ],
+ "agents": [
+  {
+   "id": "planner",
+   "name": "Planner",
+   "job": "Decides what to search for, and by which rules papers count, before anyone sees a result.",
+   "checks": "Plans the corrections from the last cycle first, then the new searches.",
+   "stages": [
+    {
+     "id": "planner-cycle-1",
+     "cycle": "cycle-1",
+     "did": "Fixed ten searches, six citation chases and the rules for including papers before looking at any search result.",
+     "decisions": [
+      "Split the ten searches between two literature indexes, six and four.",
+      "Gave industrial surface-wave and bulk-wave devices three searches of their own.",
+      "Did not claim a complete search for this cycle."
+     ],
+     "recorded": [
+      {
+       "title": "How the rules were set",
+       "text": "[...] Before any search the Planner fixed ten queries [...] three for SAW/BAW/FBAR [...] six one-hop citation chases [...] No completeness judgment is planned for this cycle: eight of the ten queries read only the top of a longer list.",
+       "edited": true
+      },
+      {
+       "title": "On industry data",
+       "text": "Industry data are often unpublished or in patents and conference papers; OpenAlex may not hold them. \"No retained study\" must not become \"industry has none\".",
+       "edited": false
+      }
+     ],
+     "next": {
+      "by": "researcher-cycle-1",
+      "plain": "The Researcher had to replace one planned citation chase, because the search service refused it as planned.",
+      "findings": []
+     },
+     "findings": [],
+     "scores": []
+    },
+    {
+     "id": "planner-cycle-2",
+     "cycle": "cycle-2",
+     "did": "Planned the corrections first, then ten new searches and eight citation chases. Its first submission did not pass the automatic check; the second did.",
+     "decisions": [
+      "Repaired the word filter and tested it on the 467 earlier results: all four known misses came up and nothing dropped out.",
+      "Left the claims, checklists and thresholds unchanged.",
+      "Asked for a test of whether existing theory already answers either card."
+     ],
+     "recorded": [
+      {
+       "title": "What was fixed in advance",
+       "text": "[...] Criteria, terms, thresholds and queries were fixed before any new title or abstract was seen. The gap claims, closing conditions and thresholds are unchanged. [...]",
+       "edited": true
+      },
+      {
+       "title": "On theory",
+       "text": "What would a measurement add to a Monte Carlo simulation of the same process?",
+       "edited": false
+      }
+     ],
+     "next": {
+      "by": "researcher-cycle-2",
+      "plain": "The Researcher read all matches of three searches instead of the first 15 and added a citation chase the plan did not have. That chase found Li et al. 2017, now one of the nearest studies.",
+      "findings": []
+     },
+     "findings": [],
+     "scores": []
+    }
+   ]
+  },
+  {
+   "id": "researcher",
+   "name": "Researcher",
+   "job": "Runs the searches, reads the papers and writes down what each one reports.",
+   "checks": "Names the study that comes nearest to answering each card.",
+   "stages": [
+    {
+     "id": "researcher-cycle-1",
+     "cycle": "cycle-1",
+     "did": "Screened 467 search results by title and abstract, registered 24 papers and found 11 that belong to the class.",
+     "decisions": [
+      "Named Høj et al. 2021 as the nearest study for both cards, tied with Shi et al. 2026 on the second.",
+      "Kept two borderline papers in the class and marked them as a generous reading.",
+      "Suggested a narrower wording of the fidelity claim, without adopting it."
+     ],
+     "recorded": [
+      {
+       "title": "Points against its own result",
+       "text": "The two nearest in-class studies come from one group and one device family (silicon nitride trampolines), so they may not stand for the class.\nThe missing item is mainly repeated runs and a tuned conventional set. Halving the thresholds does not change the ranking or close a card.\nIndustry holds large measured sets. \"No retained study\" does not mean that industry has none.\nProcess-variation theory (robust optimisation, Monte Carlo) already predicts loss of advantage in simulation; the Auditor should ask whether it answers [advantage] in advance.",
+       "edited": true
+      }
+     ],
+     "next": {
+      "by": "auditor-cycle-1",
+      "plain": "The Auditor found that the nearest study had been read too thinly, that the suggested wording was probably contradicted by that same study, and that one in-class paper had been missed.",
+      "findings": [
+       "nearest-study-underread",
+       "narrower-wording",
+       "missed-in-class-study"
+      ]
+     },
+     "findings": [],
+     "scores": []
+    },
+    {
+     "id": "researcher-cycle-2",
+     "cycle": "cycle-2",
+     "did": "Screened 627 new results, registered 21 more papers and read three more in-class studies. Corrected the record of the nearest study.",
+     "decisions": [
+      "Counted 761 devices in a figure of the nearest study, because its data archive could not be downloaded.",
+      "Withdrew the narrower wording from cycle 1.",
+      "Concluded that theory gives the direction of the effects but not their size."
+     ],
+     "recorded": [
+      {
+       "title": "Points against its own result",
+       "text": "The in-class study that adds most to [advantage] came from a supplement, not from a planned query. The planned words miss papers that say shape optimisation, nonlinear response or gyroscope. More such studies may exist.\n[...]\nThe nearest studies for [fidelity] still come from one group and one device family.\nIndustry holds large measured sets. \"No retained study\" does not mean that industry has none.",
+       "edited": true
+      },
+      {
+       "title": "Is each card more than a combination of known results?",
+       "text": "Yes for both, by our reading: the loss seen in class came from the design model, and the spread seen in conventional devices came partly from causes outside the geometry model. Neither can be read from existing theory.",
+       "edited": false,
+       "correctedBy": [
+        "surviving-share-corrected",
+        "does-theory-answer-it"
+       ]
+      }
+     ],
+     "next": {
+      "by": "auditor-cycle-2",
+      "plain": "The Auditor corrected one pair of numbers, replaced one percentage by a range, questioned one unsourced statement, and found a whole family of papers that the searches had missed.",
+      "findings": [
+       "missed-algorithm-designed-mems",
+       "design-share-range",
+       "surviving-share-corrected",
+       "decision-maker-unsourced"
+      ]
+     },
+     "findings": [],
+     "scores": []
+    }
+   ]
+  },
+  {
+   "id": "auditor",
+   "name": "Auditor",
+   "job": "Tries to prove the Researcher wrong: recounts, rereads and searches for what was missed.",
+   "checks": "Writes findings, each with a severity.",
+   "stages": [
+    {
+     "id": "auditor-cycle-1",
+     "cycle": "cycle-1",
+     "did": "Recounted the in-class studies, checked a random sample of rejected papers and ran its own search. Wrote nine findings: five warnings and four notes.",
+     "decisions": [
+      "Neither claim is false as worded, so no failure was raised.",
+      "The nearest study probably has repeated runs, which the record had missed.",
+      "In a sample of 60 rejected papers, one should have been kept. None belonged to the class."
+     ],
+     "recorded": [
+      {
+       "title": "Overall judgment",
+       "text": "Neither card is closed by a retained study, and I found no unretained study shown to close one. Both asserted gap claims stand as 'no retained study', with an incomplete search. [...] [Høj et al. 2021], recorded as meeting 0 of 5 [fidelity] conjuncts, shows all five optimised designs at about four film thicknesses with several devices each, so repeated runs and replicates are probably present; it still fails Many (5 optimised designs, 6 in all, of 20) and Unselected. [...] The thresholds do not by themselves manufacture either gap: at half thresholds nothing closes, but with Many at 5 [fidelity] would rest on the missing yield and the missing error split. [...]",
+       "edited": true
+      }
+     ],
+     "next": {
+      "by": "grader-cycle-1",
+      "plain": "The Grader agreed with all nine findings after looking at the figure itself. It was more careful on one point: it could confirm at least three film thicknesses, not four.",
+      "findings": [
+       "nearest-study-underread"
+      ]
+     },
+     "findings": [
+      "nearest-study-underread",
+      "narrower-wording",
+      "missed-in-class-study",
+      "unread-could-matter",
+      "citations-not-followed",
+      "baseline-count",
+      "what-counts-as-in-class",
+      "does-theory-answer-it",
+      "counts-and-quotes-checked"
+     ],
+     "scores": []
+    },
+    {
+     "id": "auditor-cycle-2",
+     "cycle": "cycle-2",
+     "did": "Closed eight of the nine earlier findings, recounted the figures with its own program and ran new searches. Wrote eight findings: four warnings and four notes.",
+     "decisions": [
+      "The search words had left out genetic and similar algorithms for microdevices.",
+      "Twelve made and measured works were missing from the project, at least five of them in class by abstract.",
+      "The surviving shares of 0.92 and 0.44 should read 0.88 and 0.35."
+     ],
+     "recorded": [
+      {
+       "title": "Overall judgment",
+       "text": "Neither card is closed by a retained study, and neither is already answered by theory. [...] both claims say 'no retained study' and the search is marked incomplete, so the faults found make no claim false. The strongest case that [fidelity] is closed is not [Høj et al. 2021] but a paper the case never saw: in 2005 Kamalian, Zhang and Agogino made and measured MEMS resonators generated by a genetic algorithm and compared them with prediction. The abstract gives no counts, runs, yield or split, so closure looks unlikely but cannot be excluded, and the industrial paper with 283 samples stands in the same place. The strongest case for [advantage] is weaker: every in-class comparison seen, read or not, sets a few optimised devices against one or two untuned or earlier designs, with no interval. [...]",
+       "edited": true
+      }
+     ],
+     "next": {
+      "by": "grader-cycle-2",
+      "plain": "The Grader agreed with all eight findings and added one remark: the published figure of the nearest study may be complete, although the preprint calls it a selection.",
+      "findings": [
+       "design-share-range"
+      ]
+     },
+     "findings": [
+      "missed-algorithm-designed-mems",
+      "design-share-range",
+      "surviving-share-corrected",
+      "decision-maker-unsourced",
+      "rejected-papers-sampled",
+      "class-rule-unclear",
+      "theory-and-industry",
+      "unread-papers-named"
+     ],
+     "scores": []
+    }
+   ]
+  },
+  {
+   "id": "grader",
+   "name": "Grader",
+   "job": "Weighs the audited record and gives the grades, with a reason for each.",
+   "checks": "Looks again at the sources behind the findings before scoring.",
+   "stages": [
+    {
+     "id": "grader-cycle-1",
+     "cycle": "cycle-1",
+     "did": "Graded both cards on the audited record. Fidelity: legitimacy 1, importance 7. Advantage: legitimacy 1, importance 6.",
+     "decisions": [
+      "Looked at the main figure of the nearest study before grading.",
+      "Kept legitimacy low on both cards because key papers were unread."
+     ],
+     "recorded": [
+      {
+       "title": "Why legitimacy stayed low",
+       "text": "[...] I checked Fig. 3a of the stored [Høj et al. 2021] paper and it shows five optimised designs at three or more film thicknesses with several devices each, so repeated runs and replicates probably exist, while Many (6 of 20) and Unselected (no yield) still fail. The unread [Høj et al. 2021] data and the unread industrial paper with 283 fabricated samples could change that picture. [...]",
+       "edited": true
+      },
+      {
+       "title": "Its check of the figure",
+       "text": "[...] Fig. 3a plots D1 to D5 each with several devices near 10 to 13 nm, at 20 nm and at 50 nm, so there are at least three clearly separate film thicknesses per design [...] Runs and Reps are therefore probably met, by inference; the paper states no run count, discusses a film oxide layer, and run is confounded with thickness. [...]",
+       "edited": true
+      }
+     ],
+     "next": {
+      "by": "planner-cycle-2",
+      "plain": "The Planner of cycle 2 started from these findings.",
+      "findings": []
+     },
+     "findings": [],
+     "scores": [
+      "fidelity-cycle-1-legitimacy",
+      "fidelity-cycle-1-importance",
+      "fidelity-cycle-1-state-of-evidence",
+      "fidelity-cycle-1-design-choices",
+      "fidelity-cycle-1-work-that-waits",
+      "fidelity-cycle-1-reach",
+      "fidelity-cycle-1-raised-by-others",
+      "advantage-cycle-1-legitimacy",
+      "advantage-cycle-1-importance",
+      "advantage-cycle-1-state-of-evidence",
+      "advantage-cycle-1-design-choices",
+      "advantage-cycle-1-work-that-waits",
+      "advantage-cycle-1-reach",
+      "advantage-cycle-1-raised-by-others"
+     ]
+    },
+    {
+     "id": "grader-cycle-2",
+     "cycle": "cycle-2",
+     "did": "Graded both cards afresh. Fidelity: legitimacy 1, importance 7. Advantage: legitimacy 2, importance 7.",
+     "decisions": [
+      "Raised the advantage card one step, because its nearest studies are read and miss by a wide margin.",
+      "Kept the fidelity card at 1 until the 2005 paper and the industrial study are read.",
+      "Gave no credit for the decision maker that the Auditor could not trace to a source."
+     ],
+     "recorded": [
+      {
+       "title": "Fidelity",
+       "text": "[...] A 2005 paper on resonators generated by a genetic algorithm, made, measured and compared with prediction ([Kamalian et al. 2005]), was never returned by the case's searches, and the industrial paper with 283 fabricated samples is unread. By abstract either could meet Many. [...]",
+       "edited": true
+      },
+      {
+       "title": "Advantage",
+       "text": "[...] three in-class studies miss Breadth and Interval by a wide margin (one certain conventional design against ten, no interval). The unread studies could change which study is nearest; their abstracts give no sign of ten designs per set or an interval. [...]",
+       "edited": true
+      },
+      {
+       "title": "What the grades mean",
+       "text": "[...] Grades are role outputs, not scientific acceptance.",
+       "edited": true
+      }
+     ],
+     "next": null,
+     "findings": [],
+     "scores": [
+      "fidelity-cycle-2-legitimacy",
+      "fidelity-cycle-2-importance",
+      "fidelity-cycle-2-state-of-evidence",
+      "fidelity-cycle-2-design-choices",
+      "fidelity-cycle-2-work-that-waits",
+      "fidelity-cycle-2-reach",
+      "fidelity-cycle-2-raised-by-others",
+      "advantage-cycle-2-legitimacy",
+      "advantage-cycle-2-importance",
+      "advantage-cycle-2-state-of-evidence",
+      "advantage-cycle-2-design-choices",
+      "advantage-cycle-2-work-that-waits",
+      "advantage-cycle-2-reach",
+      "advantage-cycle-2-raised-by-others"
+     ]
+    }
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "id": "retained-share",
+   "title": "Two numbers corrected by the Auditor",
+   "plain": "The Researcher worked out how much of a predicted change survived in two optimised beams and wrote 0.92 and 0.44. The Auditor pointed out that these compare whole factors, a scale on which no change at all would still score 0.13. Counted as a share of the predicted change, the values are 0.88 and 0.35. The Grader checked the table in the paper and agreed.",
+   "cards": [
+    "advantage"
+   ],
+   "finding": "surviving-share-corrected",
+   "steps": [
+    {
+     "by": "researcher-cycle-2",
+     "plain": "Wrote 0.92 and 0.44",
+     "values": [
+      "0.92",
+      "0.44"
+     ],
+     "recorded": [
+      {
+       "text": "In the one in-class study read that allows it, the retained share of the predicted change was about 0.92 for one shape-optimised beam and 0.44 for another (our ratios, one device each). [...]",
+       "edited": true
+      }
+     ]
+    },
+    {
+     "by": "auditor-cycle-2",
+     "plain": "Corrected to 0.88 and 0.35",
+     "values": [
+      "0.88",
+      "0.35"
+     ],
+     "recorded": [
+      {
+       "text": "[...] They are ratios of whole factors, in which no advantage at all would still score 0.13. The share of the predicted change is 0.88 and 0.35 from the printed ratios; on a log scale it is 0.92 and 0.59. [...]",
+       "edited": true
+      }
+     ]
+    },
+    {
+     "by": "grader-cycle-2",
+     "plain": "Checked and agreed",
+     "values": [
+      "0.88",
+      "0.35"
+     ],
+     "recorded": [
+      {
+       "text": "[...] I checked Table I: predicted 0.36 and 7.56, measured 0.39 and 3.31. Counted as a share of the change, about 0.88 and 0.35 remain, not 0.92 and 0.44. [...]",
+       "edited": true
+      }
+     ]
+    }
+   ],
+   "after": "At the time of this snapshot the correction is recorded in the audit. The Researcher's original sentence is kept as it was written."
+  },
+  {
+   "id": "failed-first-check",
+   "title": "A first submission that did not pass",
+   "plain": "Every stage ends with an automatic check of what was submitted. In cycle 2 the Planner's first submission was incomplete; it was completed and passed the second time. We show it because failed checks belong in the record too.",
+   "cards": [],
+   "finding": null,
+   "steps": [],
+   "after": "No other stage in these two cycles is recorded as failing its check.",
+   "stage": "planner-cycle-2"
+  },
+  {
+   "id": "fidelity-nearest-study",
+   "title": "A figure that said more than the text",
+   "plain": "The Researcher first recorded the nearest study as meeting none of the five checklist items, because its text states no runs or repeats. The Auditor looked at the main figure and saw five designs at several film thicknesses, which points to repeated runs. The Grader checked the figure too. In cycle 2 the record was corrected to \"probably met, inferred\", which does not count as met.",
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "finding": "nearest-study-underread",
+   "steps": [
+    {
+     "by": "researcher-cycle-1",
+     "plain": "Recorded none of five items as met",
+     "recorded": [
+      {
+       "text": "Many, Unselected, Split fail; Runs and Reps not stated",
+       "edited": false
+      }
+     ]
+    },
+    {
+     "by": "auditor-cycle-1",
+     "plain": "Read the figure",
+     "recorded": [
+      {
+       "text": "[...] Fig. 3a ('measured frequencies and quality factors across all designs and thicknesses') plots all five optimised designs D1 to D5 at film thicknesses of about 12, 13, 20 and 50 nm, with several devices in every column [...]",
+       "edited": true
+      }
+     ]
+    },
+    {
+     "by": "grader-cycle-1",
+     "plain": "Looked at the figure itself",
+     "recorded": [
+      {
+       "text": "[...] Runs and Reps are therefore probably met, by inference; the paper states no run count, discusses a film oxide layer, and run is confounded with thickness. [...]",
+       "edited": true
+      }
+     ]
+    },
+    {
+     "by": "researcher-cycle-2",
+     "plain": "Corrected the record",
+     "recorded": [
+      {
+       "text": "0 of 5 stated; Runs and Reps probably met (inferred)",
+       "edited": false
+      }
+     ]
+    }
+   ],
+   "after": "The study still does not meet the card's checklist: it measures 6 designs, not 20, and gives no yield."
+  }
+ ],
+ "findings": [
+  {
+   "id": "nearest-study-underread",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "warning",
+   "title": "The nearest study was read too thinly",
+   "plain": "The text of Høj et al. 2021 does not state how many runs were made. Its main figure shows five designs at about four film thicknesses, which points to repeated runs. The study still falls short of the design count and gives no yield.",
+   "recorded": [
+    {
+     "text": "The nearest in-class miss is under-read. [Høj et al. 2021] is recorded as meeting 0 of 5 [fidelity] conjuncts, with runs, repeated designs and devices per design 'not stated'. [...] Fig. 3a ('measured frequencies and quality factors across all designs and thicknesses') plots all five optimised designs D1 to D5 at film thicknesses of about 12, 13, 20 and 50 nm, with several devices in every column [...] The Methods grow the nitride on a 100 mm wafer and then pattern that wafer, so different thicknesses imply different wafers and separate lithography and etch passes. [...] This is an inference: no wafer or run count is given, thinning after growth is not excluded, and run is confounded with thickness. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "hoj-2021"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "[Høj et al. 2021] row, prior art, gap note and nearest miss corrected with the old cells kept; the archive was asked for once more and failed. The counts were reproduced by an independent parser (761 markers, 10 to 105 per cell). [...]",
+      "edited": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "narrower-wording",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "warning",
+   "title": "A suggested rewording did not hold",
+   "plain": "The Researcher had suggested a narrower fidelity claim. The nearest study probably contradicts half of it, so the Auditor advised against it. The Auditor also noted that this card stands closer to its thresholds than the record said.",
+   "recorded": [
+    {
+     "text": "The proposed narrower [fidelity] wording says 'no retained study repeats the same AI-chosen designs in several independent fabrication runs and separates' the error parts. Its first half is probably contradicted by [Høj et al. 2021] Fig. 3a (five optimised designs at about four thicknesses), and [Shi et al. 2026] remade one earlier optimised [Høj et al. 2021] design in a later study. [...] So the thresholds alone do not manufacture the [fidelity] gap, but the margin is thinner than the record says and rests on the missing yield and the missing error split.",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity"
+   ],
+   "papers": [
+    "hoj-2021",
+    "shi-2026"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "The narrower [fidelity] wording is withdrawn and the asserted claim is unchanged. [...]",
+      "edited": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "missed-in-class-study",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "warning",
+   "title": "The word filter missed an in-class study",
+   "plain": "A 2012 crystal study had been filtered out because it says \"optimized\" rather than \"inverse design\". In a random sample of 60 of the 252 rejected results, one should have been kept. It was not in the class.",
+   "recorded": [
+    {
+     "text": "[...] an optomechanical crystal chosen by Nelder-Mead optimisation over 8 parameters, fabricated and measured (simulated 5.7 GHz, measured 5.1 GHz). It has one optimised design and closes nothing. [...] Random sample: [...] 60 of 252 'out' rows [...] One row meets an inclusion criterion [...] None is in class or closing, but the 95% upper bound is 6.0%, up to 15 of the 252. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "chan-2012",
+    "sarafraz-2024",
+    "ho-2009"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "[...] Chan 2012, the process-compensated resonators and the graphene drums have rows, and the parameter-search rule is stated. [...]",
+      "edited": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "unread-could-matter",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "warning",
+   "title": "Unread papers could change the picture",
+   "plain": "An industrial study with 283 fabricated samples could not be opened, and four other in-class papers were unread. The cards did not say so clearly enough.",
+   "recorded": [
+    {
+     "text": "[...] Its abstract gives 14,883 industry-verified devices, 283 fabricated samples and an inverse-design engine whose predicted spectra 'align with measurements'. It could meet Many. The abstract puts the 283 samples in a train and test split and does not say that inverse design chose them; it names no runs, yield, variance split or conventional set, so closure looks unlikely, not excluded. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "x-liu-2026",
+    "hoj-2021"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "[...] The items stay open [...] closing this finding does not mean that they were read.",
+      "edited": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "citations-not-followed",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "warning",
+   "title": "The nearest study's citations were not followed",
+   "plain": "Papers that cite the nearest study are a likely place to find a better one. The Auditor checked 86 of them and found no new in-class study, but asked for the check to be done properly inside the project.",
+   "recorded": [
+    {
+     "text": "[...] I ran the forward chase in OpenAlex: 86 citing works, 36 already screened, 50 new, none a new in-class fabricated study on title and abstract [...] This lowers the risk but is not a screened, logged chase in the case. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "hoj-2021",
+    "shi-2026"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "[Høj et al. 2021] and [Shi et al. 2026] were chased forward and backward [...] all 451 leads have a disposition [...]",
+      "edited": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "baseline-count",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "note",
+   "title": "A missing count in a printed-lattice study",
+   "plain": "The number of comparison designs was entered as \"not checked\". The paper lists eight. Because it is not a resonator study, the card does not change.",
+   "recorded": [
+    {
+     "text": "[...] The paper lists eight known primitives, printed and tested as the baseline [...] [Perroni-Scharf et al. 2025] is static and out of class, so the card does not change.",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "advantage"
+   ],
+   "papers": [
+    "perroni-scharf-2025"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "The eight baseline primitives are entered with a quote and the halving sentence is corrected.",
+      "edited": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "what-counts-as-in-class",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "note",
+   "title": "Which studies belong was tested both ways",
+   "plain": "The Auditor checked whether the project had drawn its boundary so as to create the gaps. Including or dropping the borderline papers changes nothing. It asked for a proper search in optics to make sure.",
+   "recorded": [
+    {
+     "text": "[...] Admissions: [Wormser et al. 2017] (hand-made 3D cells after a 2D optimum) and [Wang et al. 2026] (in class only by a 0.35 mm sheet) are lenient and marked so; dropping both changes nothing. [...] Admitting the photonic and static studies retained here closes neither card: the photonic studies have one run, and [Perroni-Scharf et al. 2025] repeats no design. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "wormser-2017",
+    "wang-2026",
+    "z-li-2025"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "Transfer is argued separately for frequency and quality factor, a photonic multi-run search was run and its papers read [...]",
+      "edited": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "does-theory-answer-it",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "note",
+   "title": "Does theory already answer the question?",
+   "plain": "Theory already says that a finely tuned design can lose its advantage. It does not say how much is lost in real devices. Still open after cycle 2, because the answer given then rested partly on something its source only suggests.",
+   "recorded": [
+    {
+     "text": "[...] Process-variation theory (the photonic Gaussian-process study and robust topology optimisation) already predicts that a sharp optimum can lose its advantage. [...] not the measured share that survives, because that also depends on model error outside the process model. [Høj et al. 2021] and [Shi et al. 2026] already used eroded and dilated designs or feature control, so 'AI designs' here are partly robust designs. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "advantage",
+    "fidelity"
+   ],
+   "papers": [
+    "plock-2024",
+    "hoj-2021",
+    "shi-2026"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "counts-and-quotes-checked",
+   "cycle": "cycle-1",
+   "by": "auditor-cycle-1",
+   "severity": "note",
+   "title": "Counts and quotes were checked",
+   "plain": "The Auditor recounted every in-class study and checked that every stored quote occurs in its source. They agreed, apart from the points raised in the other findings and one phrase that was too exact.",
+   "recorded": [
+    {
+     "text": "Counts were recomputed for every in-class row; except as stated above they agree with the stored texts. Dies, chips and copies were not counted as runs or designs. [...] One prior-art phrase is too exact: 'one to seven devices' for the learned designs, while the spiderweb paper states no device count. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "shin-2021"
+   ],
+   "status": "resolved",
+   "graderAgreed": true,
+   "resolution": {
+    "by": "auditor-cycle-2",
+    "recorded": [
+     {
+      "text": "[...] The device phrase is corrected and the five studies without a row have reasons.",
+      "edited": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "missed-algorithm-designed-mems",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "warning",
+   "title": "The searches missed a family of papers",
+   "plain": "No search had combined genetic or similar algorithms with microdevices. The Auditor found 12 made and measured works that the project had never seen. The most important, from 2005, asks the fidelity question itself. The claims still hold as worded, because they speak only of studies read.",
+   "recorded": [
+    {
+     "text": "The search of both cycles missed a known kind of in-class study: MEMS resonators sized or laid out by genetic and similar algorithms, made and measured. [...] The most serious is [Kamalian et al. 2005] (Kamalian, Zhang and Agogino, 2005): designs generated by a genetic algorithm for a range of goals and constraints were made in MUMPs, measured and compared with prediction. [...] The design count is not in the abstract, so Many cannot be excluded and [Høj et al. 2021] may not be the nearest miss; no abstract mentions repeated runs, yield or an error split, so closure looks unlikely but is not excluded. [...] The asserted claims say 'no retained study' and the search is marked incomplete [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "kamalian-2005",
+    "kamalian-agogino-2005",
+    "phononic-slabs-2024"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "design-share-range",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "warning",
+   "title": "One percentage was really a range",
+   "plain": "The Researcher estimated that the choice of design explains about 0.7% of the frequency error in the nearest study. That is the lowest of several defensible values. Using only the group with the most devices gives 11%, and no value can be called measured.",
+   "recorded": [
+    {
+     "text": "[...] 'about 0.7%' is the lowest of the available answers. It weights the 10 to 32 devices per design at 12 and 13 nm, where devices scatter by 3.3%, as heavily as those at 50 nm, where they scatter by 1.4%. [...] Within the 50 nm group (436 of 761 devices) the design share is 11%, with a permutation p of 0.0005 if devices are independent. [...] With five designs, thickness standing for run, and a reference curve that the caption calls 'theory fitted to the measured frequencies', no share can be called measured. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity"
+   ],
+   "papers": [
+    "hoj-2021",
+    "shi-2026"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "surviving-share-corrected",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "warning",
+   "title": "The surviving share was put on the right scale",
+   "plain": "For two optimised beams the Researcher gave 0.92 and 0.44 as the share of the predicted change that survived. On the scale the sentence describes, the values are 0.88 and 0.35. The authors offer a likely cause, simple beam elements in the design model, and word it as their view. The Researcher had stated it as a fact.",
+   "recorded": [
+    {
+     "text": "[...] The [advantage] problem calls 0.92 and 0.44 'the retained share of the predicted change'. They are ratios of whole factors, in which no advantage at all would still score 0.13. The share of the predicted change is 0.88 and 0.35 from the printed ratios; on a log scale it is 0.92 and 0.59. [...] 'The loss came from the design model and not from the process' is the authors' belief ('We believe'). COMSOL, which has no beam elements, still misses the frequency of the same two beams by 5.8 and 7.8%, and no made dimensions are reported, so process error is not ruled out. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "advantage",
+    "fidelity"
+   ],
+   "papers": [
+    "li-2017"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "decision-maker-unsourced",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "warning",
+   "title": "A statement without a source",
+   "plain": "The record named who would use the answer, based on a sentence that was about something else. The Auditor asked for it to be marked as an inference, and the Grader gave it no credit.",
+   "recorded": [
+    {
+     "text": "[...] For [fidelity] the decision maker is given as 'Process designers and device designers together', from the sentence 'This requires a joint effort from process designers and device designers'. In the thesis that sentence is about improving the finite-element model with better knowledge of the process, not about who chooses between compensation and trimming. [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "bontemps-2009"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "rejected-papers-sampled",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "note",
+   "title": "Rejected papers were sampled again",
+   "plain": "Of 80 rejected results checked at random, two should have been kept as background. None was in the class. The larger loss is in the search words, which only a new search can repair.",
+   "recorded": [
+    {
+     "text": "[...] pooled 2 of 80, 2.5%, 0.3 to 8.7%. [...] The sample measures loss among retrieved hits only; the larger loss is in the queries.",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "class-rule-unclear",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "note",
+   "title": "The rule for \"designed by an algorithm\" needs one wording",
+   "plain": "Most decisions about which papers belong were confirmed. One rule contradicts itself on genetic algorithms, and has to be settled before the missed papers are judged. The Auditor also noted that one shared run for eight optical devices is an inference, not something the paper states.",
+   "recorded": [
+    {
+     "text": "[...] [Jia et al. 2026] is rightly out: its six made layouts came from a random generator, and the optimiser ran on another grid in simulation. [...] [Chan et al. 2012] and [Frey 2026] are in by an explicit rule, and dropping them changes no nearest miss [...] [Li et al. 2017] is in. [...] The rule itself conflicts with itself [...] the claim that results hold without parameter search is undefined for the missed genetic-algorithm studies. [...] the text says 'an MPW run' separately for the custom and the library devices; 'in one foundry run' for all eight is an inference, and one custom splitter was measured on four chips.",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "jia-2026",
+    "chan-2012",
+    "frey-2026",
+    "li-2017",
+    "hiesener-2026"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "theory-and-industry",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "note",
+   "title": "Theory and industry data were weighed again",
+   "plain": "Theory does not already answer either card. But optics is further along than the record said, so part of the fidelity question may be a matter of combining known pieces. And the industrial study is still unread.",
+   "recorded": [
+    {
+     "text": "[...] Theory does not already answer either card. [...] part of [fidelity] may then be a missing combination of known pieces, which limits its importance but does not close it. [...] the 283-sample paper remains the main open item, and 'no retained study' is not evidence that industry has none.",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "bontemps-2009",
+    "x-liu-2026",
+    "upadhye-2026"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "unread-papers-named",
+   "cycle": "cycle-2",
+   "by": "auditor-cycle-2",
+   "severity": "note",
+   "title": "The unread papers that matter most were not named",
+   "plain": "The notes on both cards now list what is unread, but three papers that could change the advantage card most were missing from them.",
+   "recorded": [
+    {
+     "text": "Both gap notes now name the industrial paper, the [Høj et al. 2021] archive and the count of 32 unread hits [...] The items that could change [advantage] most are not the ones its note names: [Thermo-elastic damping study, 2017] (topology-optimised beams against a solid beam, 75% above earlier optimised ones), [2015 thesis on losses in MEMS resonators] (particle swarm against an intuitive design, 33% measured) and [Guided surface-wave study, 2023] [...]",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "thermoelastic-2017",
+    "guided-saw-2023",
+    "li-2017"
+   ],
+   "status": "open",
+   "graderAgreed": true
+  },
+  {
+   "id": "search-service-refusal",
+   "cycle": "cycle-1",
+   "by": "automatic-check",
+   "severity": "warning",
+   "title": "One citation search failed",
+   "plain": "The search service refused one planned citation chase, from the papers that cite Shin et al. 2021. A replacement returned 100 of the 108 citing papers, and the other eight were read separately. The failed attempt stays in the record. This warning was raised automatically, once for each card.",
+   "recorded": [
+    {
+     "text": "[...] OpenAlex refused the paged request [...] asks for one page of 100 (100 of 108 returned). All 108 were then read [...] and screened.",
+     "edited": true
+    }
+   ],
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "shin-2021"
+   ],
+   "status": "open",
+   "graderAgreed": null
+  }
+ ],
+ "evidence": [
+  {
+   "id": "quote-shin-2021",
+   "paper": "shin-2021",
+   "quote": "the simulated out-of-plane vibration mode frequencies agrees with experiments to around 1%",
+   "plain": "Example of a close match: a resonator chosen with machine learning whose measured frequency is about 1% from the prediction. One design.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-state-of-evidence",
+    "advantage-cycle-1-state-of-evidence",
+    "fidelity-cycle-2-state-of-evidence",
+    "advantage-cycle-2-state-of-evidence"
+   ]
+  },
+  {
+   "id": "quote-hambraeus-2026",
+   "paper": "hambraeus-2026",
+   "quote": "The mechanical mode is found at ωm /(2π) = 5.25 GHz",
+   "plain": "Example of a larger difference: 5.9 GHz predicted and 5.25 GHz measured for one device.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-state-of-evidence",
+    "fidelity-cycle-1-design-choices",
+    "fidelity-cycle-1-reach",
+    "advantage-cycle-1-state-of-evidence",
+    "advantage-cycle-1-reach",
+    "fidelity-cycle-2-state-of-evidence",
+    "fidelity-cycle-2-design-choices",
+    "fidelity-cycle-2-reach",
+    "advantage-cycle-2-state-of-evidence",
+    "advantage-cycle-2-reach"
+   ]
+  },
+  {
+   "id": "quote-hoj-2021",
+   "paper": "hoj-2021",
+   "quote": "967 devices that include all the topologically optimized resonators, D1–D5, as well as the conventional non-optimized trampoline resonator",
+   "plain": "Nearest study so far for the fidelity card and one of three tied for the advantage card: five optimised membrane designs and one reference design, 967 devices measured.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-legitimacy",
+    "fidelity-cycle-1-state-of-evidence",
+    "fidelity-cycle-1-design-choices",
+    "fidelity-cycle-1-reach",
+    "advantage-cycle-1-legitimacy",
+    "advantage-cycle-1-state-of-evidence",
+    "advantage-cycle-1-design-choices",
+    "advantage-cycle-1-reach",
+    "fidelity-cycle-2-legitimacy",
+    "fidelity-cycle-2-state-of-evidence",
+    "fidelity-cycle-2-design-choices",
+    "fidelity-cycle-2-reach",
+    "advantage-cycle-2-legitimacy",
+    "advantage-cycle-2-state-of-evidence",
+    "advantage-cycle-2-design-choices",
+    "advantage-cycle-2-reach"
+   ]
+  },
+  {
+   "id": "quote-shi-2026",
+   "paper": "shi-2026",
+   "quote": "54/58 for Design 1, 48/57 for Design 2, 27/35 for Design 3, and 46/62 for Design 4",
+   "plain": "Follow-up from the same group. Shows, for four optimised designs, how many measured devices pass a performance limit. Tied nearest study for the advantage card.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-legitimacy",
+    "fidelity-cycle-1-state-of-evidence",
+    "advantage-cycle-1-legitimacy",
+    "advantage-cycle-1-state-of-evidence",
+    "fidelity-cycle-2-legitimacy",
+    "fidelity-cycle-2-state-of-evidence",
+    "advantage-cycle-2-legitimacy",
+    "advantage-cycle-2-state-of-evidence"
+   ]
+  },
+  {
+   "id": "quote-hyatt-2025",
+   "paper": "hyatt-2025",
+   "quote": "we fabricated and characterized five 400-µm-wide and two 600-µm-wide ribbons with Bayesian-optimized diagonal fillets",
+   "plain": "Two machine-learning designs, six or seven devices. Counted when checking how many designs a study covers.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-hyatt-2026",
+   "paper": "hyatt-2026",
+   "quote": "We characterized three optimized circular-fillet sails with tether widths t = {10, 10, 15} µm",
+   "plain": "Three devices of two machine-learning designs. Counted when checking how many designs a study covers.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-cupertino-2024",
+   "paper": "cupertino-2024",
+   "quote": "we achieved a fabrication yield as high as 93% on our best chip and 75% overall chips processed",
+   "plain": "Reports a fabrication yield and repeated measurements, for one machine-learning design.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-state-of-evidence",
+    "fidelity-cycle-2-state-of-evidence"
+   ]
+  },
+  {
+   "id": "quote-dorn-2025",
+   "paper": "dorn-2025",
+   "quote": "Two samples are fabricated on a single wafer",
+   "plain": "One optimised design on one wafer. Used to check design and run counts.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-dubcek-2021",
+   "paper": "dubcek-2021",
+   "quote": "we measured a test-set classification accuracy of 89.5%",
+   "plain": "One silicon structure that sorts spoken words. Shows that the same kind of evidence is missing in a different sort of device.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-reach"
+   ]
+  },
+  {
+   "id": "quote-wormser-2017",
+   "paper": "wormser-2017",
+   "quote": "All samples have been fabricated with the same machine parameters",
+   "plain": "Four printed lattice designs, one sample each. Counted in the class on a generous reading, because the 3D shapes were completed by hand.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-reach",
+    "advantage-cycle-1-state-of-evidence",
+    "advantage-cycle-1-reach",
+    "fidelity-cycle-2-reach",
+    "advantage-cycle-2-state-of-evidence",
+    "advantage-cycle-2-reach"
+   ]
+  },
+  {
+   "id": "quote-wang-2026",
+   "paper": "wang-2026",
+   "quote": "The experimental data are lower than the theoretical values",
+   "plain": "One plate cell designed with a neural network. Counted in the class only because its sheets are thinner than 1 mm.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-z-li-2025",
+   "paper": "z-li-2025",
+   "quote": "we also perform an experimental parametric study on 15 string resonators with varying support design parameters",
+   "plain": "Fifteen string designs were measured, but people set them by hand as a sweep, so they do not count as chosen by an algorithm.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-ma-2026",
+   "paper": "ma-2026",
+   "quote": "After removing incomplete and invalid records, 4,236 resonators are retained",
+   "plain": "Shows that large measured collections exist close to industry. The layouts are conventional; the numbers of designs and runs are not stated.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-raised-by-others"
+   ]
+  },
+  {
+   "id": "quote-ivanov-2020",
+   "paper": "ivanov-2020",
+   "quote": "we measure the fluctuations in Q of the DMs of 9 samples for each membrane generation",
+   "plain": "Device-to-device spread for two conventional membrane designs, nine samples each.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-hatipoglu-2023",
+   "paper": "hatipoglu-2023",
+   "quote": "we fabricated 20 devices with nominally identical geometry positioned adjacent to each other on a chip",
+   "plain": "Device-to-device spread for one conventional crystal design: 20 nominally identical devices on one chip.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-work-that-waits",
+    "fidelity-cycle-1-raised-by-others",
+    "fidelity-cycle-2-work-that-waits"
+   ]
+  },
+  {
+   "id": "quote-wei-2010",
+   "paper": "wei-2010",
+   "quote": "±3% variation of the designed frequency caused by the inevitable manufacturing variation",
+   "plain": "Compares designed and measured frequencies for one array of conventional micro-resonators.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-raised-by-others",
+    "fidelity-cycle-2-raised-by-others"
+   ]
+  },
+  {
+   "id": "quote-vij-2025",
+   "paper": "vij-2025",
+   "quote": "we performed statistical measurements across 8–9 cavities for each design",
+   "plain": "Optical devices: five algorithm designs and two conventional ones on one sample. Used to test whether the same question is already answered in optics.",
+   "supports": [
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-perroni-scharf-2025",
+   "paper": "perroni-scharf-2025",
+   "quote": "In ten 3-hour 3D-printing sessions",
+   "plain": "Printed lattices for absorbing energy: 274 designs in ten printing sessions, none repeated across sessions. Meets the design count, but is not a resonator study.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-yang-2026",
+   "paper": "yang-2026",
+   "quote": "both designs are measured under identical conditions",
+   "plain": "An algorithm-designed accelerometer against an expert design, one device of each.",
+   "supports": [
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "advantage-cycle-1-design-choices"
+   ]
+  },
+  {
+   "id": "quote-piggott-2019",
+   "paper": "piggott-2019",
+   "quote": "three dies, each containing a single instance of all designs",
+   "plain": "Optical devices on three dies of one foundry run. Shows a test layout of the kind the fidelity card asks about, in another field.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-plock-2024",
+   "paper": "plock-2024",
+   "quote": "an unrobust optimum of FP ≈ 256.5 dwindles to only F P ≈ 0.7 when fabrication uncertainties are taken into account",
+   "plain": "Simulation in optics: a predicted optimum loses nearly all of its benefit when fabrication spread is included. Suggests a risk; measures no devices.",
+   "supports": [
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-meo-2026",
+   "paper": "meo-2026",
+   "quote": "the value of an inverse-design workflow depends on whether the optimized wave response can be reproduced in a fabricated device",
+   "plain": "Review. Ties the value of inverse design to reproducing the response in a made device. Does not name either gap.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-1-work-that-waits",
+    "fidelity-cycle-1-raised-by-others",
+    "advantage-cycle-1-work-that-waits",
+    "fidelity-cycle-2-work-that-waits",
+    "fidelity-cycle-2-raised-by-others",
+    "advantage-cycle-2-work-that-waits",
+    "advantage-cycle-2-raised-by-others"
+   ]
+  },
+  {
+   "id": "quote-jin-2022",
+   "paper": "jin-2022",
+   "quote": "we anticipate that the next stage will have the following development directions",
+   "plain": "Review. Lists five directions for the field; none is about fabrication statistics.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-biswas-2026",
+   "paper": "biswas-2026",
+   "quote": "bandgap predictions again validated through high-throughput fabrication and experimental characterization",
+   "plain": "Meeting abstract that mentions high-throughput fabrication of machine-learning designs. Gives no sizes or counts, so it stays an open question.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-1",
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-chan-2012",
+   "paper": "chan-2012",
+   "quote": "amenable to a variety of numerical minimization techniques",
+   "plain": "One crystal design chosen by an automated parameter search: 5.7 GHz predicted, 5.1 GHz measured. Missed in cycle 1, found by the Auditor, added in cycle 2.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "quoteNote": "Said of the eight-parameter design problem that the authors solved with an automated search.",
+   "usedInScores": [
+    "fidelity-cycle-2-state-of-evidence"
+   ]
+  },
+  {
+   "id": "quote-frey-2026",
+   "paper": "frey-2026",
+   "quote": "In this work we primarily use the Nelder–Mead algorithm to optimize the model",
+   "plain": "Doctoral thesis on crystals tuned by an automated parameter search. Counted in the class only if such searches count as design by algorithm.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-li-2017",
+   "paper": "li-2017",
+   "quote": "while those for maximizing the beam nonlinearity are off by a factor of two or more",
+   "plain": "Shape-optimised silicon beams beside a plain one. The only study read of this class that lets the surviving share of a predicted change be worked out.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-2-state-of-evidence",
+    "fidelity-cycle-2-reach",
+    "advantage-cycle-2-legitimacy",
+    "advantage-cycle-2-state-of-evidence",
+    "advantage-cycle-2-design-choices",
+    "advantage-cycle-2-reach"
+   ]
+  },
+  {
+   "id": "quote-x-liu-2026",
+   "paper": "x-liu-2026",
+   "quote": "14 883 industry-verified devices, 10 000 simulated structures, and 283 fabricated samples under a fixed split protocol",
+   "plain": "Industrial study with 283 fabricated samples. Only the abstract could be read, so what it means for either card is open.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-2-legitimacy"
+   ]
+  },
+  {
+   "id": "quote-jia-2026",
+   "paper": "jia-2026",
+   "quote": "For all samples, the ﬁrst two peaks of the frequency-domain show excellent agreement",
+   "plain": "Six measured micro-resonators whose layouts came from a random generator, not from an optimiser, so they are outside the class.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-c-chen-2024",
+   "paper": "c-chen-2024",
+   "quote": "ensuring that high-performance prototypes retain their performance",
+   "plain": "Machine-learning gyroscope layouts, simulation only. Names keeping performance from simulation to made device as future work.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "quoteNote": "From the authors' statement of future work.",
+   "usedInScores": [
+    "fidelity-cycle-2-work-that-waits",
+    "fidelity-cycle-2-raised-by-others",
+    "advantage-cycle-2-work-that-waits",
+    "advantage-cycle-2-raised-by-others"
+   ]
+  },
+  {
+   "id": "quote-giannini-2021",
+   "paper": "giannini-2021",
+   "quote": "we ensure manufacturability through minimum length-scale constraints",
+   "plain": "Optimised resonator layouts, simulation only. Handles manufacturability with a design rule, not a measurement.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-ho-2009",
+   "paper": "ho-2009",
+   "quote": "less than 25 ppm variation",
+   "plain": "Conventional resonators sized to resist process error, 41 devices. Shows how much of the spread a geometry model explains.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-bontemps-2009",
+   "paper": "bontemps-2009",
+   "quote": "This low spread will not be found in measurements, however, unless the other systematic sources of frequency spread are identified first",
+   "plain": "Doctoral thesis on conventional 52 MHz resonators. Main source on what process theory predicts and what it leaves out.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "fidelity-cycle-2-design-choices"
+   ]
+  },
+  {
+   "id": "quote-moutoulas-2020",
+   "paper": "moutoulas-2020",
+   "quote": "22/24 resonators were fully functional, resulting in a 91.6% yield",
+   "plain": "One conventional design: 24 made, 22 working. An example of reporting failures along with successes.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-sarafraz-2024",
+   "paper": "sarafraz-2024",
+   "quote": "set of 16 unique devices",
+   "plain": "Sixteen conventional graphene drums. The mismatch with theory was traced to stress, not to shape.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-zheng-2024",
+   "paper": "zheng-2024",
+   "quote": "with a suspension success rate of nearly 100%",
+   "plain": "Process study of a graphene resonator. Kept as background on process success rates.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-hiesener-2026",
+   "paper": "hiesener-2026",
+   "quote": "Both the PDK and seeded TO variants of each splitter were taped out and fabricated",
+   "plain": "Optical devices: four optimised designs beside the four they started from, in one foundry process. One shared run is inferred, not stated. The closest paired comparison in any field read, though not an acoustic one.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-hiesener-2025",
+   "paper": "hiesener-2025",
+   "quote": "measured across six separate chips from two wafers",
+   "plain": "Optical devices measured on six chips from two wafers. Used to test whether optics already has the multi-run evidence.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-sauerzopf-2025",
+   "paper": "sauerzopf-2025",
+   "quote": "the measured efficiency at the target wavelength drops to only 4.4",
+   "plain": "Optical coupler: efficiency fell from 52% in simulation to 4.4% as drawn, and recovered to 32% after scale and edge corrections.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "quoteNote": "The recorded quote stops before the percent sign: the value is 4.4%.",
+   "usedInScores": []
+  },
+  {
+   "id": "quote-khan-2024",
+   "paper": "khan-2024",
+   "quote": "standard ID can result in devices with poor real-world performance due to deviations from the ideal geometry",
+   "plain": "Optical devices that check a fabrication model on made parts. One of the papers outside the project that raises the general concern.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    },
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": [
+    "advantage-cycle-2-raised-by-others"
+   ]
+  },
+  {
+   "id": "quote-christiansen-2015",
+   "paper": "christiansen-2015",
+   "quote": "small near-uniform geometric variations can cause significant deteriorations in the performance of designs optimized using the standard approach",
+   "plain": "Simulation of a metre-size acoustic cavity: small shape changes can spoil an optimum, and a robust objective can restore it.",
+   "supports": [
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-letty-2026",
+   "paper": "letty-2026",
+   "quote": "These parameters represent assumed local fabrication variations",
+   "plain": "Statistical simulation in optics. States that its fabrication inputs are assumed, which is why a measurement would add something.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-upadhye-2026",
+   "paper": "upadhye-2026",
+   "quote": "it stated a compliance probability of 0.985 while that mix complied in only 0.727 of replications",
+   "plain": "Concrete mixes, not resonators. Example of a model being most over-confident at the option it selects.",
+   "supports": [
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-ranjbar-naeini-2026",
+   "paper": "ranjbar-naeini-2026",
+   "quote": "inevitably introduce dimensional deviations on the order of a few nanometers",
+   "plain": "Measured shape errors of conventional nanobeams, fed into simulation. One of the inputs a prediction of spread would need.",
+   "supports": [
+    {
+     "card": "fidelity",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  },
+  {
+   "id": "quote-g-z-liu-2026",
+   "paper": "g-z-liu-2026",
+   "quote": "fabricated using the same silicon-in-glass process",
+   "plain": "Micro-heaters: one optimised and one conventional, made in the same process. A paired example outside the class.",
+   "supports": [
+    {
+     "card": "advantage",
+     "cycles": [
+      "cycle-2"
+     ]
+    }
+   ],
+   "usedInScores": []
+  }
+ ],
+ "papers": [
+  {
+   "id": "shin-2021",
+   "name": "Shin et al. 2021",
+   "title": "Spiderweb nanomechanical resonators via Bayesian optimization: inspired by nature and guided by machine learning",
+   "authors": "Dongil Shin; Andrea Cupertino; Matthijs H. J. de Jong; Peter G. Steeneken; Miguel A. Bessa; Richard A. Norte",
+   "year": 2021,
+   "venue": "arXiv:2108.04809v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2108.04809v2"
+    },
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1002/adma.202106248"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Example of a close match: a resonator chosen with machine learning whose measured frequency is about 1% from the prediction. One design.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": "no repeated designs"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "only the optimum is shown; number made and failures not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "one design, no variance"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-shin-2021"
+   ],
+   "findings": [
+    "counts-and-quotes-checked",
+    "search-service-refusal"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "hambraeus-2026",
+   "name": "Hambraeus et al. 2026",
+   "title": "Inverse-designed release-free optomechanical crystal with high photon-phonon coupling",
+   "authors": "David Hambraeus; Paul Burger; Johan Kolvik; Philippe Tassin; Raphaël Van Laer",
+   "year": 2026,
+   "venue": "arXiv:2605.03910v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2605.03910v2"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Example of a larger difference: 5.9 GHz predicted and 5.25 GHz measured for one device.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "number made and failures not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "one device"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-hambraeus-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "hoj-2021",
+   "name": "Høj et al. 2021",
+   "title": "Ultra-coherent nanomechanical resonators based on inverse design",
+   "authors": "Høj D, Wang F, Gao W, Hoff UB, Sigmund O, Andersen UL",
+   "year": 2021,
+   "venue": "Nature Communications 12, 5766 (2021)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1038/s41467-021-26102-4"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Nearest study so far for the fidelity card and one of three tied for the advantage card: five optimised membrane designs and one reference design, 967 devices measured.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "6 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "probably-met",
+      "note": "not stated in words; probably met, inferred",
+      "cycle1State": "not-stated"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "probably-met",
+      "note": "not stated in words; probably met, inferred (at least 10 devices)",
+      "cycle1State": "not-stated"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "all measured data are plotted, but the number made, the number broken and the yield are not given"
+     },
+     {
+      "item": "error-split",
+      "state": "undecided",
+      "note": "per-device frequencies exist, but the theory was fitted afterwards and run is confounded with thickness; not met by this data alone",
+      "cycle1State": "not-met"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-stated",
+      "note": "same measurement, same run not stated"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no tuning effort for the reference"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "5 against 1"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "neither advantage is given with an interval"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-hoj-2021"
+   ],
+   "findings": [
+    "nearest-study-underread",
+    "narrower-wording",
+    "unread-could-matter",
+    "citations-not-followed",
+    "does-theory-answer-it",
+    "design-share-range"
+   ],
+   "nearestFor": [
+    "fidelity",
+    "advantage"
+   ]
+  },
+  {
+   "id": "shi-2026",
+   "name": "Shi et al. 2026",
+   "title": "Topology Optimization of High-Performance Optomechanical Resonator",
+   "authors": "Shi Y, Wang F, Høj D, Sigmund O, Andersen UL",
+   "year": 2026,
+   "venue": "Advanced Science 13(2), e12534 (2026; online 2025)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1002/advs.202512534"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Follow-up from the same group. Shows, for four optimised designs, how many measured devices pass a performance limit. Tied nearest study for the advantage card.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "4 optimised designs (6 with the earlier two)"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": "many devices per design, runs not stated"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "the pass rate is of measured devices; number made not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "scatter plots, no variance split; data on request"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-stated",
+      "note": "made alongside, same measurement not stated"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "earlier designs, tuning effort not stated"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "4 against 1 or 2"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no measured advantage with an interval"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-shi-2026"
+   ],
+   "findings": [
+    "narrower-wording",
+    "citations-not-followed",
+    "does-theory-answer-it",
+    "design-share-range"
+   ],
+   "nearestFor": [
+    "fidelity",
+    "advantage"
+   ]
+  },
+  {
+   "id": "hyatt-2025",
+   "name": "Hyatt et al. 2025",
+   "title": "Ultrahigh-Q Torsional Nanomechanics through Bayesian Optimization",
+   "authors": "Atkin D. Hyatt; Aman R. Agrawal; Christian M. Pluchar; Charles A. Condos; Dalziel J. Wilson",
+   "year": 2025,
+   "venue": "arXiv:2506.02325v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2506.02325v1"
+    },
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1021/acs.nanolett.5c06306"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Two machine-learning designs, six or seven devices. Counted when checking how many designs a study covers.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "2 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "number started not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-hyatt-2025"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "hyatt-2026",
+   "name": "Hyatt et al. 2026",
+   "title": "Sail membranes for optomechanical accelerometry",
+   "authors": "Atkin D. Hyatt; Mitul Dey Chowdhury; Mahir Chowdhury; Mohamed J. Ahamed; Dalziel J. Wilson",
+   "year": 2026,
+   "venue": "arXiv:2607.14089v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2607.14089v2"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Three devices of two machine-learning designs. Counted when checking how many designs a study covers.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "2 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "number made not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-hyatt-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "cupertino-2024",
+   "name": "Cupertino et al. 2024",
+   "title": "Centimeter-scale nanomechanical resonators with low dissipation",
+   "authors": "Andrea Cupertino; Dongil Shin; Leo Guo; Peter G. Steeneken; Miguel A. Bessa; Richard A. Norte",
+   "year": 2024,
+   "venue": "arXiv:2308.00611v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2308.00611v2"
+    },
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1038/s41467-024-48183-7"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Reports a fabrication yield and repeated measurements, for one machine-learning design.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": "one design only"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": "not stated per run (3 devices)"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "yield is given, but only 3 of the working devices are shown"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "device and measurement spread for one design, no design or run part"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-cupertino-2024"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "dorn-2025",
+   "name": "Dorn et al. 2025",
+   "title": "Graded phononic metamaterials: Scalable design meets scalable microfabrication",
+   "authors": "Charles Dorn; Vignesh Kannan; Ute Drechsler; Dennis M. Kochmann",
+   "year": 2025,
+   "venue": "arXiv:2507.01874v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2507.01874v1"
+    },
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1038/s41467-026-69888-x"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "One optimised design on one wafer. Used to check design and run counts.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "1 wafer"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "1 sample measured"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-dorn-2025"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "dubcek-2021",
+   "name": "Dubček et al. 2021",
+   "title": "Binary classification of spoken words with passive elastic metastructures",
+   "authors": "Tena Dubček; Daniel Moreno-Garcia; Thomas Haag; Henrik R. Thomsen; Theodor S. Becker; Christoph Bärlocher; Fredrik Andersson; Sebastian D. Huber et al.",
+   "year": 2021,
+   "venue": "arXiv:2111.08503v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2111.08503v1"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "One silicon structure that sorts spoken words. Shows that the same kind of evidence is missing in a different sort of device.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "1 sample described"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-dubcek-2021"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "wormser-2017",
+   "name": "Wormser et al. 2017",
+   "title": "Design and Additive Manufacturing of 3D Phononic Band Gap Structures Based on Gradient Based Optimization",
+   "authors": "Wormser M, Wein F, Stingl M, Körner C",
+   "year": 2017,
+   "venue": "Materials 10(10), 1125 (2017)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.3390/ma10101125"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Four printed lattice designs, one sample each. Counted in the class on a generous reading, because the 3D shapes were completed by hand.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "4 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "one sample per design described"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-stated",
+      "note": "same build not stated"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "tuning effort of the straight-strut cell not stated"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "3 against 1"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": ""
+     }
+    ]
+   },
+   "evidence": [
+    "quote-wormser-2017"
+   ],
+   "findings": [
+    "what-counts-as-in-class"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "wang-2026",
+   "name": "Wang et al. 2026",
+   "title": "Theoretical Analysis, Neural Network-Based Inverse Design, and Experimental Verification of Multilayer Thin-Plate Acoustic Metamaterial Unit Cells",
+   "authors": "Wang A, Cai C et al.",
+   "year": 2026,
+   "venue": "Materials 19(1), 152 (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.3390/ma19010152"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "One plate cell designed with a neural network. Counted in the class only because its sheets are thinner than 1 mm.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "1 sample described"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-wang-2026"
+   ],
+   "findings": [
+    "what-counts-as-in-class"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "z-li-2025",
+   "name": "Z. Li et al. 2025",
+   "title": "Finite element-based nonlinear dynamic optimization of nanomechanical resonators",
+   "authors": "Li Z et al.",
+   "year": 2025,
+   "venue": "Microsystems & Nanoengineering 11, 16 (2025)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1038/s41378-024-00854-7"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Fifteen string designs were measured, but people set them by hand as a sweep, so they do not count as chosen by an algorithm.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "15 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": "one array and one chip are described"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "one device per design as described"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "per-design comparison in figures, no variance split"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-z-li-2025"
+   ],
+   "findings": [
+    "what-counts-as-in-class"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "ma-2026",
+   "name": "Ma et al. 2026",
+   "title": "Low-Data OOD Prediction of SAW Resonators with Simulation-Compensated Transfer Learning",
+   "authors": "Zhijie Ma; Xingyu Liu; Shuhan Chen; Fangsheng Qian; Junyan Zheng; Nan Jun Kim; Taek Joo Lee; Hyung Kook Yang et al.",
+   "year": 2026,
+   "venue": "arXiv:2611.15140v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2611.15140v1"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Shows that large measured collections exist close to industry. The layouts are conventional; the numbers of designs and runs are not stated.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": "wafer-scale fabrication"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "records were removed and not counted"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-ma-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "ivanov-2020",
+   "name": "Ivanov et al. 2020",
+   "title": "Edge mode engineering for optimal ultracoherent silicon nitride membranes",
+   "authors": "E. Ivanov; T. Capelle; M. Rosticher; J. Palomo; T. Briant; P. -F. Cohadon; A. Heidmann; T. Jacqmin et al.",
+   "year": 2020,
+   "venue": "arXiv:2010.00898v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2010.00898v2"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Device-to-device spread for two conventional membrane designs, nine samples each.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "2 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": "not stated per run (9 devices)"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "device spread only"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-ivanov-2020"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "hatipoglu-2023",
+   "name": "Hatipoglu et al. 2023",
+   "title": "In-situ tuning of optomechanical crystals with nano-oxidation",
+   "authors": "Utku Hatipoglu; Sameer Sonar; David P. Lake; Srujan Meesala; Oskar Painter",
+   "year": 2023,
+   "venue": "arXiv:2312.02123v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2312.02123v1"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Device-to-device spread for one conventional crystal design: 20 nominally identical devices on one chip.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "one chip"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "device spread only"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-hatipoglu-2023"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "wei-2010",
+   "name": "Wei et al. 2010",
+   "title": "Analysis of the manufacturing variation in a coupled micro resonators array based on its designed value and measured eigenfrequencies",
+   "authors": "Xueyong Wei; Nor Hayati Saad; Mike Ward",
+   "year": 2010,
+   "venue": "arXiv:1008.0944v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/1008.0944v1"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Compares designed and measured frequencies for one array of conventional micro-resonators.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-wei-2010"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "vij-2025",
+   "name": "Vij et al. 2025",
+   "title": "Inverse-Designed Photonic Crystal Cavities with Controllable Far-Field Numerical Aperture",
+   "authors": "Neelesh Kumar Vij; Purbita Purkayastha; Jasvith Raj Basani; Edo Waks",
+   "year": 2025,
+   "venue": "arXiv:2509.16827v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2509.16827v2"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Optical devices: five algorithm designs and two conventional ones on one sample. Used to test whether the same question is already answered in optics.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "7 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "1 sample"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "only one run (8-9 devices)"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "box plots per design, one run"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "met",
+      "note": ""
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "tuning effort of the conventional cavities not stated"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "5 against 2, one sample"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "box plots, no interval on the ratio, values not tabulated"
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-vij-2025"
+   ],
+   "findings": [],
+   "nearestFor": [
+    "advantage"
+   ]
+  },
+  {
+   "id": "perroni-scharf-2025",
+   "name": "Perroni-Scharf et al. 2025",
+   "title": "Data-Efficient Discovery of Hyperelastic TPMS Metamaterials with Extreme Energy Dissipation",
+   "authors": "Maxine Perroni-Scharf; Zachary Ferguson; Thomas Butruille; Carlos Portela; Mina Konaković Luković",
+   "year": 2025,
+   "venue": "arXiv:2405.19507v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2405.19507v2"
+    },
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1145/3721238.3730759"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Printed lattices for absorbing energy: 274 designs in ten printing sessions, none repeated across sessions. Meets the design count, but is not a resonator study.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "met",
+      "note": "274"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "10 sessions, no design repeated across them"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "repeats stay inside one session"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": "40 designs are chosen and about 25 made as time allows"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "primitives are untuned"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "smaller set 8 of 10; same runs not stated",
+      "cycle1State": "not-stated"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": ""
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-perroni-scharf-2025"
+   ],
+   "findings": [
+    "baseline-count"
+   ],
+   "nearestFor": [
+    "fidelity"
+   ]
+  },
+  {
+   "id": "yang-2026",
+   "name": "Yang et al. 2026",
+   "title": "Structure Design Optimization of a Differential Capacitive MEMS Accelerometer Based on a Multi-Objective Elitist Genetic Algorithm",
+   "authors": "Yang D, Chu Y, Liu R, Zhang X, Yuan S, Zhang F, Xuan S et al.",
+   "year": 2026,
+   "venue": "Micromachines 17(1), 129 (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.3390/mi17010129"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "An algorithm-designed accelerometer against an expert design, one device of each.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "2"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "representative devices"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-stated",
+      "note": "same process, same run not stated"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "effort not stated"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "1 against 1"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no interval"
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-yang-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "piggott-2019",
+   "name": "Piggott et al. 2019",
+   "title": "Inverse-designed photonics for semiconductor foundries",
+   "authors": "Alexander Y. Piggott; Eric Y. Ma; Logan Su; Geun Ho Ahn; Neil V. Sapra; Dries J. F. Vercruysse; Andrew M. Netherton; Akhilesh S. P. Khope et al.",
+   "year": 2019,
+   "venue": "arXiv:1911.03535v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/1911.03535v2"
+    },
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1021/acsphotonics.9b01540"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Optical devices on three dies of one foundry run. Shows a test layout of the kind the fidelity card asks about, in another field.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "4"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "1"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "only one run (3 devices)"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-piggott-2019"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "plock-2024",
+   "name": "Plock et al. 2024",
+   "title": "Fabrication uncertainty guided design optimization of a photonic crystal cavity by using Gaussian processes",
+   "authors": "Matthias Plock; Felix Binkowski; Lin Zschiedrich; Philipp-Immanuel Schneider; Sven Burger",
+   "year": 2024,
+   "venue": "arXiv:2402.09420v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2402.09420v2"
+    }
+   ],
+   "kind": "theory",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Simulation in optics: a predicted optimum loses nearly all of its benefit when fabrication spread is included. Suggests a risk; measures no devices.",
+   "evidence": [
+    "quote-plock-2024"
+   ],
+   "findings": [
+    "does-theory-answer-it"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "meo-2026",
+   "name": "Meo et al. 2026",
+   "title": "Inverse design across phononic and magnonic metamaterials-A Review",
+   "authors": "Meo A, Basit MA, Li CY, Garescì F, Finocchio G",
+   "year": 2026,
+   "venue": "Applied Physics Express 19, 120101 (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.35848/1882-0786/aecb14"
+    }
+   ],
+   "kind": "review",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Review. Ties the value of inverse design to reproducing the response in a made device. Does not name either gap.",
+   "evidence": [
+    "quote-meo-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "jin-2022",
+   "name": "Jin et al. 2022",
+   "title": "Intelligent on-demand design of phononic metamaterials",
+   "authors": "Jin Y et al.",
+   "year": 2022,
+   "venue": "Nanophotonics (2022)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1515/nanoph-2021-0639"
+    }
+   ],
+   "kind": "review",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-1",
+   "use": "Review. Lists five directions for the field; none is about fabrication statistics.",
+   "evidence": [
+    "quote-jin-2022"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "biswas-2026",
+   "name": "Biswas et al. 2026",
+   "title": "Machine learning-accelerated design of phononic crystals: From optimized experimental design through simulation to experimental validation",
+   "authors": "Samarjith Biswas; Kamaljeet Singh; Wataru Takeda; Pierre A. Deymier; Keith Runge; Hao (Helen) Zhang; Pierre Lucas; Krishna Muralidharan",
+   "year": 2026,
+   "venue": "J. Acoust. Soc. Am. 159(4_Supplement), A177 (2026), meeting abstract",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1121/10.0045464"
+    }
+   ],
+   "kind": "abstract-only",
+   "read": "Abstract only",
+   "firstCycle": "cycle-1",
+   "use": "Meeting abstract that mentions high-throughput fabrication of machine-learning designs. Gives no sizes or counts, so it stays an open question.",
+   "evidence": [
+    "quote-biswas-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "chan-2012",
+   "name": "Chan et al. 2012",
+   "title": "Optimized optomechanical crystal cavity with acoustic radiation shield",
+   "authors": "Jasper Chan; Amir H. Safavi-Naeini; Jeff T. Hill; Sean Meenehan; Oskar Painter",
+   "year": 2012,
+   "venue": "arXiv:1206.2099v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/1206.2099v1"
+    },
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1063/1.4747726"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "One crystal design chosen by an automated parameter search: 5.7 GHz predicted, 5.1 GHz measured. Missed in cycle 1, found by the Auditor, added in cycle 2.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 design"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "number made not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "one design"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-chan-2012"
+   ],
+   "findings": [
+    "missed-in-class-study",
+    "class-rule-unclear"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "frey-2026",
+   "name": "Frey 2026",
+   "title": "Release-free lithium niobate electromechanical crystals",
+   "authors": "Joey Frey",
+   "year": 2026,
+   "venue": "PhD thesis, Chalmers (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.63959/chalmers.dt/5974"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Doctoral thesis on crystals tuned by an automated parameter search. Counted in the class only if such searches count as design by algorithm.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-stated",
+      "note": "swept copies of an optimum, not separate algorithm choices"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "yield in words only"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-frey-2026"
+   ],
+   "findings": [
+    "class-rule-unclear"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "li-2017",
+   "name": "Li et al. 2017",
+   "title": "Tailoring the nonlinear response of MEMS resonators using shape optimization",
+   "authors": "Li LL; Polunin PM; Dou S; Shoshani O; Strachan BS; Jensen JS; Shaw SW; Turner KL",
+   "year": 2017,
+   "venue": "Appl. Phys. Lett. 110, 081902 (2017)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1063/1.4976749"
+    }
+   ],
+   "kind": "in-class",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Shape-optimised silicon beams beside a plain one. The only study read of this class that lets the surviving share of a predicted change be worked out.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "5 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "number made not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "no spread given"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-stated",
+      "note": "same process and measurement, same run not stated"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "the made baseline is untuned"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "4 against 1"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "one value per design"
+     }
+    ]
+   },
+   "evidence": [
+    "quote-li-2017"
+   ],
+   "findings": [
+    "surviving-share-corrected",
+    "class-rule-unclear",
+    "unread-papers-named"
+   ],
+   "nearestFor": [
+    "fidelity",
+    "advantage"
+   ]
+  },
+  {
+   "id": "x-liu-2026",
+   "name": "X. Liu et al. 2026",
+   "title": "Toward Intelligent Design and Measurement of MEMS Acoustic Wave Resonators",
+   "authors": "Xingyu Liu; Tianxi Meng; Shuhan Chen; Tae Hoon Yang; Jun Zhang; Songbin Gong; Yansong Yang",
+   "year": 2026,
+   "venue": "IEEE Trans. Microw. Theory Techn. (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1109/tmtt.2025.3649908"
+    }
+   ],
+   "kind": "abstract-only",
+   "read": "Abstract only",
+   "firstCycle": "cycle-2",
+   "use": "Industrial study with 283 fabricated samples. Only the abstract could be read, so what it means for either card is open.",
+   "evidence": [
+    "quote-x-liu-2026"
+   ],
+   "findings": [
+    "unread-could-matter",
+    "theory-and-industry"
+   ],
+   "nearestFor": [
+    "fidelity"
+   ]
+  },
+  {
+   "id": "jia-2026",
+   "name": "Jia et al. 2026",
+   "title": "Deep learning-driven performance prediction and design of high-DoF MEMS resonators",
+   "authors": "Zeyu Jia; Chaohui Wu; Maoyun Li; Wenhui Yan; et al.; Qianbo Lu",
+   "year": 2026,
+   "venue": "Microsystems & Nanoengineering (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1038/s41378-026-01198-0"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Six measured micro-resonators whose layouts came from a random generator, not from an optimiser, so they are outside the class.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "6 designs"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "one device per design as described"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "number made not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-jia-2026"
+   ],
+   "findings": [
+    "class-rule-unclear"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "c-chen-2024",
+   "name": "C. Chen et al. 2024",
+   "title": "Machine learning-driven discovery of high-performance MEMS disk resonator gyroscope structural topologies",
+   "authors": "Chen Chen; Jinqiu Zhou; Hongyi Wang; Youyou Fan; Xinyue Song; Jianbing Xie; Thomas H.W. Bäck; Hao Wang",
+   "year": 2024,
+   "venue": "Microsystems & Nanoengineering (2024)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1038/s41378-024-00792-4"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Machine-learning gyroscope layouts, simulation only. Names keeping performance from simulation to made device as future work.",
+   "evidence": [
+    "quote-c-chen-2024"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "giannini-2021",
+   "name": "Giannini et al. 2021",
+   "title": "Topology optimization of MEMS resonators with target eigenfrequencies and modes",
+   "authors": "Daniele Giannini; Niels Aage; Francesco Braghin",
+   "year": 2021,
+   "venue": null,
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1016/j.euromechsol.2021.104352"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Optimised resonator layouts, simulation only. Handles manufacturability with a design rule, not a measurement.",
+   "evidence": [
+    "quote-giannini-2021"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "ho-2009",
+   "name": "Ho and Ayazi 2009 (patent)",
+   "title": "Process compensated micromechanical resonators",
+   "authors": "Ho, Gavin Kar-Fai; Ayazi, Farrokh",
+   "year": 2009,
+   "venue": "US 7,564,162 B2 (21 July 2009), filed 2007",
+   "links": [
+    {
+     "label": "Patent",
+     "url": "https://patents.google.com/patent/US7564162B2/en"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Conventional resonators sized to resist process error, 41 devices. Shows how much of the spread a geometry model explains.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "3"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": "about 14 per design on average"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "low-Q devices were discarded"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "no run part"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-ho-2009"
+   ],
+   "findings": [
+    "missed-in-class-study"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "bontemps-2009",
+   "name": "Bontemps 2009",
+   "title": "Design of a MEMS-based 52 MHz oscillator",
+   "authors": "J. J. M. Bontemps",
+   "year": 2009,
+   "venue": "PhD thesis, TU Eindhoven (2009)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.6100/IR644305"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Doctoral thesis on conventional 52 MHz resonators. Main source on what process theory predicts and what it leaves out.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "about 8"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": "not stated per run"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "no yield"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "within-wafer pattern only"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-bontemps-2009"
+   ],
+   "findings": [
+    "decision-maker-unsourced",
+    "theory-and-industry"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "moutoulas-2020",
+   "name": "Moutoulas et al. 2020",
+   "title": "Surface Acoustic Wave Resonators for Wireless Sensor Network Applications in the 433.92 MHz ISM Band",
+   "authors": "Moutoulas E; Hamidullah M; Prodromakis T",
+   "year": 2020,
+   "venue": "Sensors 20(15), 4294 (2020)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.3390/s20154294"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "One conventional design: 24 made, 22 working. An example of reporting failures along with successes.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "1 wafer"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "only one run (22 devices)"
+     },
+     {
+      "item": "failures-counted",
+      "state": "met",
+      "note": "24 made, 2 failed"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "one design, one wafer"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-moutoulas-2020"
+   ],
+   "findings": [],
+   "nearestFor": [
+    "fidelity"
+   ]
+  },
+  {
+   "id": "sarafraz-2024",
+   "name": "Sarafraz et al. 2024",
+   "title": "Quantifying stress distribution in ultra-large graphene drums through mode shape imaging",
+   "authors": "Ali Sarafraz; Hanqing Liu; Katarina Cvetanović; Marko Spasenović; Sten Vollebregt; Tomas Manzaneque Garcia; Peter G. Steeneken; Farbod Alijani et al.",
+   "year": 2024,
+   "venue": "arXiv:2311.00443v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2311.00443v2"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Sixteen conventional graphene drums. The mismatch with theory was traced to stress, not to shape.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "16"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "one device per diameter"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-met",
+      "note": "defective drums are shown, number made not stated"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-sarafraz-2024"
+   ],
+   "findings": [
+    "missed-in-class-study"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "zheng-2024",
+   "name": "Zheng et al. 2024",
+   "title": "Research on Fabrication of Phononic Crystal Soft-Supported Graphene Resonator",
+   "authors": "Zheng X; Liu Y; Zhen J et al.",
+   "year": 2024,
+   "venue": "Nanomaterials 14(2), 130 (2024)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.3390/nano14020130"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Process study of a graphene resonator. Kept as background on process success rates.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": "not stated for finished resonators"
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "The measured designs were not chosen by AI or an algorithm.",
+   "evidence": [
+    "quote-zheng-2024"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "hiesener-2026",
+   "name": "Hiesener et al. 2026",
+   "title": "Toward Topology-Optimized Foundry PDKs: A Seeded Design Framework for Multimode Interferometers",
+   "authors": "Jacob M. Hiesener; Archana Kaushalram; Joshua J. Wong; Robert P. Pesch; Stephen E. Ralph",
+   "year": 2026,
+   "venue": "arXiv:2608.18308v2",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2608.18308v2"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Optical devices: four optimised designs beside the four they started from, in one foundry process. One shared run is inferred, not stated. The closest paired comparison in any field read, though not an acoustic one.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "8"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "1 run, two wafers; one shared run is inferred, not stated"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-met",
+      "note": "only one run (five chips); the five chips are for one pair of devices only"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "mean and range over chips only"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "met",
+      "note": "same run and same measurement; the Auditor later called the shared run an inference"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-stated",
+      "note": "baselines are tuned, but equal effort is not claimed"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "4 against 4, 1 run"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "chip range only"
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-hiesener-2026"
+   ],
+   "findings": [
+    "class-rule-unclear"
+   ],
+   "nearestFor": [
+    "advantage"
+   ]
+  },
+  {
+   "id": "hiesener-2025",
+   "name": "Hiesener et al. 2025",
+   "title": "Seeded Topology Optimization for Commercial Foundry Integrated Photonics",
+   "authors": "Jacob M. Hiesener; C. Alex Kaylor; Joshua J. Wong; Prankush Agarwal; Stephen E. Ralph",
+   "year": 2025,
+   "venue": "arXiv:2503.00199v5",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2503.00199v5"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Optical devices measured on six chips from two wafers. Used to test whether optics already has the multi-run evidence.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": ""
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-met",
+      "note": "two wafers, wafer results not given apart"
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": "not stated per run (5 or 6 chips)"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": "mean and range over chips"
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-hiesener-2025"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "sauerzopf-2025",
+   "name": "Sauerzopf et al. 2025",
+   "title": "Inverse-Designed Grating Couplers with Tunable Wavelength via Scaling and Biasing",
+   "authors": "Lorenz J. J. Sauerzopf; Fabian Becker; Kai Müller",
+   "year": 2025,
+   "venue": "arXiv:2510.27476v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2510.27476v1"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Optical coupler: efficiency fell from 52% in simulation to 4.4% as drawn, and recovered to 32% after scale and edge corrections.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "1 optimum"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-sauerzopf-2025"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "khan-2024",
+   "name": "Khan et al. 2024",
+   "title": "Fabrication-Aware Inverse Design For Shape Optimization",
+   "authors": "Shaheer Khan; Mustafa Hammood; Nicolas A. F. Jaeger; Lukas Chrostowski",
+   "year": 2024,
+   "venue": "arXiv:2410.07353v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2410.07353v1"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Optical devices that check a fabrication model on made parts. One of the papers outside the project that raises the general concern.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "8"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": "cascades, not repeated devices"
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-met",
+      "note": "no conventional set was made"
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "0 conventional designs"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": "no advantage measured"
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-khan-2024"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "christiansen-2015",
+   "name": "Christiansen et al. 2015",
+   "title": "Creating geometrically robust designs for highly sensitive problems using topology optimization: Acoustic cavity design",
+   "authors": "Christiansen RE; Lazarov BS; Jensen JS; Sigmund O",
+   "year": 2015,
+   "venue": "Struct. Multidisc. Optim. (2015), postprint",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1007/s00158-015-1265-5"
+    }
+   ],
+   "kind": "theory",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Simulation of a metre-size acoustic cavity: small shape changes can spoil an optimum, and a robust objective can restore it.",
+   "evidence": [
+    "quote-christiansen-2015"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "letty-2026",
+   "name": "Letty et al. 2026",
+   "title": "From Fabrication Disorder to Quantum-Protocol Yield in Inverse-Designed Silicon Photonic Beam Splitters",
+   "authors": "Nail Letty; Tahmeed Ul Islam; Wayesh Qarony",
+   "year": 2026,
+   "venue": "arXiv:2611.02209v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2611.02209v1"
+    }
+   ],
+   "kind": "theory",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Statistical simulation in optics. States that its fabrication inputs are assumed, which is why a measurement would add something.",
+   "evidence": [
+    "quote-letty-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "upadhye-2026",
+   "name": "Upadhye 2026",
+   "title": "Releasing Low-Carbon Concrete Mixes on Model Predictions: A Case Study of Miscalibration at the Selected Mix and of Release Protocols with a Guaranteed Failure Rate",
+   "authors": "Neelesh S. Upadhye",
+   "year": 2026,
+   "venue": "arXiv:2611.35497v1",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2611.35497v1"
+    }
+   ],
+   "kind": "theory",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Concrete mixes, not resonators. Example of a model being most over-confident at the option it selects.",
+   "evidence": [
+    "quote-upadhye-2026"
+   ],
+   "findings": [
+    "theory-and-industry"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "ranjbar-naeini-2026",
+   "name": "Ranjbar-Naeini et al. 2026",
+   "title": "Critical dimensions variability-aware design of optomechanical nano beams",
+   "authors": "Ranjbar-Naeini OR et al.",
+   "year": 2026,
+   "venue": "J. Phys. D: Appl. Phys. 59, 315303 (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1088/1361-6463/ae8913"
+    }
+   ],
+   "kind": "theory",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Measured shape errors of conventional nanobeams, fed into simulation. One of the inputs a prediction of spread would need.",
+   "evidence": [
+    "quote-ranjbar-naeini-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "g-z-liu-2026",
+   "name": "G.-Z. Liu et al. 2026",
+   "title": "A fabrication-aware vectorized generative representation for topology optimization of path-defined MEMS microstructures",
+   "authors": "Gong-Zeng Liu; Lin-Feng Zhao; Jie Zhang; Xiang Liu; Yi-Meng Lv; Tian-Yu Geng; Zai-Fa Zhou",
+   "year": 2026,
+   "venue": "Microsystems & Nanoengineering (2026)",
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1038/s41378-026-01470-3"
+    }
+   ],
+   "kind": "near-neighbour",
+   "read": "Text read or searched for methods, results and counts",
+   "firstCycle": "cycle-2",
+   "use": "Micro-heaters: one optimised and one conventional, made in the same process. A paired example outside the class.",
+   "checks": {
+    "fidelity": [
+     {
+      "item": "many-designs",
+      "state": "not-met",
+      "note": "2"
+     },
+     {
+      "item": "repeated-runs",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "repeat-devices",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "failures-counted",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "error-split",
+      "state": "not-met",
+      "note": ""
+     }
+    ],
+    "advantage": [
+     {
+      "item": "made-together",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "fair-rival",
+      "state": "not-stated",
+      "note": ""
+     },
+     {
+      "item": "enough-designs",
+      "state": "not-met",
+      "note": "1 against 1"
+     },
+     {
+      "item": "uncertainty-given",
+      "state": "not-met",
+      "note": ""
+     }
+    ]
+   },
+   "outsideBecause": "It is not an acoustic or elastic resonator study.",
+   "evidence": [
+    "quote-g-z-liu-2026"
+   ],
+   "findings": [],
+   "nearestFor": []
+  },
+  {
+   "id": "kamalian-2005",
+   "name": "Kamalian et al. 2005",
+   "title": "Microfabrication and characterization of evolutionary MEMS resonators",
+   "authors": "Kamalian; Zhang; Agogino",
+   "year": 2005,
+   "venue": null,
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1109/mhs.2005.1589972"
+    }
+   ],
+   "kind": "unread",
+   "read": "Not read; described from its abstract",
+   "firstCycle": "cycle-2",
+   "use": "Resonators laid out by a genetic algorithm, made, measured and compared with prediction. This is the fidelity question itself. The abstract gives no design count, so it could be nearer than any study read. Found by the Auditor in cycle 2.",
+   "evidence": [],
+   "findings": [
+    "missed-algorithm-designed-mems"
+   ],
+   "nearestFor": [
+    "fidelity"
+   ]
+  },
+  {
+   "id": "kamalian-agogino-2005",
+   "name": "Kamalian and Agogino 2005",
+   "title": "Improving Evolutionary Synthesis of MEMS through Fabrication and Testing Feedback",
+   "authors": "Kamalian; Agogino",
+   "year": 2005,
+   "venue": null,
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1109/icsmc.2005.1571425"
+    }
+   ],
+   "kind": "unread",
+   "read": "Not read; described from its abstract",
+   "firstCycle": "cycle-2",
+   "use": "Companion to the paper above. Its abstract says that some designs differed clearly from their predicted performance.",
+   "evidence": [],
+   "findings": [
+    "missed-algorithm-designed-mems"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "phononic-slabs-2024",
+   "name": "Phononic crystal slab study, 2024",
+   "title": "Topology-optimized 2D silicon-air phononic crystal slabs for enhancing quality factor of laterally vibrating resonators",
+   "authors": null,
+   "year": 2024,
+   "venue": null,
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1063/10.0028829"
+    }
+   ],
+   "kind": "unread",
+   "read": "Not read; described from its abstract",
+   "firstCycle": "cycle-2",
+   "use": "Resonators made with and without an algorithm-chosen crystal. By its abstract it could join the nearest studies for the advantage card.",
+   "evidence": [],
+   "findings": [
+    "missed-algorithm-designed-mems"
+   ],
+   "nearestFor": [
+    "advantage"
+   ]
+  },
+  {
+   "id": "thermoelastic-2017",
+   "name": "Thermo-elastic damping study, 2017",
+   "title": "Topology optimization for reduction of thermo-elastic dissipation in MEMS resonators",
+   "authors": null,
+   "year": 2017,
+   "venue": null,
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1109/transducers.2017.7994168"
+    }
+   ],
+   "kind": "unread",
+   "read": "Not read; described from its abstract",
+   "firstCycle": "cycle-2",
+   "use": "Optimised beams compared with a solid beam and with earlier optimised ones. No readable copy was found.",
+   "evidence": [],
+   "findings": [
+    "unread-papers-named"
+   ],
+   "nearestFor": []
+  },
+  {
+   "id": "guided-saw-2023",
+   "name": "Guided surface-wave study, 2023",
+   "title": "Optimized Apodization to Suppress Transverse Modes in Guided SAW Resonators",
+   "authors": null,
+   "year": 2023,
+   "venue": null,
+   "links": [
+    {
+     "label": "DOI",
+     "url": "https://doi.org/10.1109/ius51837.2023.10307959"
+    }
+   ],
+   "kind": "unread",
+   "read": "Not read; described from its abstract",
+   "firstCycle": "cycle-2",
+   "use": "By its abstract, compares an optimised design with a piston-mode design. No readable copy was found.",
+   "evidence": [],
+   "findings": [
+    "unread-papers-named"
+   ],
+   "nearestFor": []
+  }
+ ],
+ "openQuestions": [
+  {
+   "id": "industrial-samples",
+   "question": "How were the 283 samples in the industrial study chosen?",
+   "plain": "Over how many layouts, wafers and runs were they made, and is an error given for each design? Only the abstract could be read.",
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "x-liu-2026"
+   ],
+   "recorded": "Were the 283 fabricated samples chosen by the inverse-design step, over how many layouts, wafers and runs, and is an error given per design?"
+  },
+  {
+   "id": "nearest-study-runs",
+   "question": "How many runs, and how many failures, are behind the nearest study?",
+   "plain": "The answer may be in the data archive of Høj et al. 2021, which could not be downloaded in either cycle.",
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "hoj-2021"
+   ],
+   "recorded": "How many wafers and runs, how many devices were made and lost, and was any prediction fixed before fabrication?"
+  },
+  {
+   "id": "evolutionary-designs",
+   "question": "How many designs did the 2005 genetic-algorithm study measure?",
+   "plain": "Its abstract describes the fidelity comparison itself. If it covers many designs, it would become the nearest study.",
+   "cards": [
+    "fidelity"
+   ],
+   "papers": [
+    "kamalian-2005",
+    "kamalian-agogino-2005"
+   ],
+   "finding": "missed-algorithm-designed-mems"
+  },
+  {
+   "id": "unread-comparisons",
+   "question": "Were the conventional devices in the unread comparisons made in the same run?",
+   "plain": "How many of each were made, and is the measured advantage given with an uncertainty range? None of these papers had been read when this snapshot was taken.",
+   "cards": [
+    "advantage"
+   ],
+   "papers": [
+    "phononic-slabs-2024",
+    "thermoelastic-2017",
+    "guided-saw-2023"
+   ],
+   "recorded": "Were the conventional devices made in the same run, how many of each, and is the measured advantage given with an interval?"
+  },
+  {
+   "id": "meeting-abstract",
+   "question": "Does a 2026 meeting abstract hide a larger study?",
+   "plain": "It mentions high-throughput fabrication of machine-learning designs, but gives no feature size and no counts.",
+   "cards": [
+    "fidelity"
+   ],
+   "papers": [
+    "biswas-2026"
+   ],
+   "recorded": "Is it at microscale, and how many designs and runs were measured?"
+  },
+  {
+   "id": "theory-or-measurement",
+   "question": "What would a measurement add to a good simulation of the same process?",
+   "plain": "Theory gives the direction. The sources read do not give the size and pattern of real process errors for algorithm-designed acoustic devices.",
+   "cards": [
+    "fidelity",
+    "advantage"
+   ],
+   "papers": [
+    "bontemps-2009",
+    "letty-2026",
+    "plock-2024"
+   ],
+   "finding": "does-theory-answer-it"
+  }
+ ]
+}

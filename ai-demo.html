@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>AI Demo — Seyedhamidreza Alaie</title>
-  <meta name="description" content="Try a real mechanical design problem in three to four minutes: see why a part jams, judge a fix before the checker does, and replay three recorded AI attempts.">
+  <title>Gap Explorer — Seyedhamidreza Alaie</title>
+  <meta name="description" content="Explore a recorded AI research-gap project: two gaps, their grades, the reasoning on record, and the papers behind every score.">
   <link rel="canonical" href="https://seyeala.github.io/ai-demo.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seyedhamidreza Alaie">
-  <meta property="og:title" content="AI Demo: Would you sign off on this design? — Seyedhamidreza Alaie">
-  <meta property="og:description" content="Try a real mechanical design problem in three to four minutes: see why a part jams, judge a fix before the checker does, and replay three recorded AI attempts.">
+  <meta property="og:title" content="Gap Explorer: a recorded AI search for research gaps — Seyedhamidreza Alaie">
+  <meta property="og:description" content="Explore a recorded AI research-gap project: two gaps, their grades, the reasoning on record, and the papers behind every score.">
   <meta property="og:url" content="https://seyeala.github.io/ai-demo.html">
   <meta property="og:image" content="https://seyeala.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Seyedhamidreza Alaie, Assistant Professor, Mechanical &amp; Aerospace Engineering, New Mexico State University">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Demo: Would you sign off on this design? — Seyedhamidreza Alaie">
-  <meta name="twitter:description" content="Try a real mechanical design problem in three to four minutes: see why a part jams, judge a fix before the checker does, and replay three recorded AI attempts.">
+  <meta name="twitter:title" content="Gap Explorer: a recorded AI search for research gaps — Seyedhamidreza Alaie">
+  <meta name="twitter:description" content="Explore a recorded AI research-gap project: two gaps, their grades, the reasoning on record, and the papers behind every score.">
   <meta name="twitter:image" content="https://seyeala.github.io/assets/img/og.png">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
   <script>
     (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#121114':'#ffffff');}}catch(e){}})();
   </script>
-  <!-- the interactive controls are shown only when scripts run (without them the page shows recorded results) -->
-  <script>document.documentElement.classList.add('js-demo');</script>
+  <!-- With scripts the explorer replaces the static summary; if its script does not arrive, the summary stays. -->
+  <script>document.documentElement.classList.add('js-gx');document.addEventListener('DOMContentLoaded',function(){if(!window.GapExplorer){document.documentElement.classList.remove('js-gx');}});</script>
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/pages/ai-demo.css">
+  <link rel="stylesheet" href="assets/css/pages/gap-explorer.css">
   <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/ai-demo.js" defer onerror="document.documentElement.classList.remove('js-demo')"></script>
+  <script src="assets/js/gap-explorer.js" defer></script>
 </head>
 <body data-no-chat>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,217 +51,36 @@
   </header>
 
   <main id="main">
-    <div id="ai-demo">
-
-    <section class="page-hero ad-hero">
-      <div class="container">
+    <section class="gx-top" aria-labelledby="gx-page-title">
+      <div class="container gx-wide">
         <p class="eyebrow">AI Demo</p>
-        <h1>Would you sign off on this design?</h1>
-        <p class="lead">A 3D-printed plug must press into an aluminum tube. Find out why it jams, judge a fix, and see what an AI did with the same problem.</p>
-        <ul class="tag-list ad-hero__facts">
-          <li><span class="tag">Three to four minutes</span></li>
-          <li><span class="tag">Real design data</span></li>
-          <li><span class="tag">AI runs are recordings, not live AI</span></li>
-        </ul>
+        <h1 id="gx-page-title">Gap Explorer</h1>
+        <p class="gx-top__lead">GAP-LRD is a system of separate AI agents that look for research gaps, check each other and grade the result. This is one recorded project. Open any grade to see the reason, the evidence and the paper.</p>
       </div>
     </section>
 
-    <!-- 1 -->
-    <section class="section ad-section" id="it-jams" aria-labelledby="it-jams-title">
-      <div class="container ad-one">
-        <div class="ad-one__intro">
-          <p class="eyebrow">Step 1 of 3</p>
-          <h2 id="it-jams-title">It jams</h2>
-          <p>Version 1 has one plug size. The supplier’s tolerances let the tube be 30.71 to 32.79 mm wide inside.<span class="ad-js"> Move the slider to change the tube you received.</span></p>
-        </div>
-        <figure class="ad-one__figure">
-<!-- STATIC:demo-cutaway -->
-<svg class="ad-cut" id="ad-cut" viewBox="0 0 360 324" width="360" height="324" role="img" aria-label="Magnified cutaway of the plug face and the tube wall for a tube 30.71 mm wide inside. Jams. Worst case: the solid core is 0.46 mm too big on each side. It cannot go in."><defs><pattern id="ad-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="ad-hatch-bg" width="7" height="7"/><path class="ad-hatch-line" d="M0 0V7"/></pattern><pattern id="ad-cross" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="ad-cross-bg" width="8" height="8"/><path class="ad-cross-line" d="M0 0V8M0 0H8"/></pattern><clipPath id="ad-lens"><rect x="1" y="112" width="358" height="210" rx="8"/></clipPath></defs><g id="ad-cut-body"><rect class="ad-wall" x="10" y="4" width="84" height="84" rx="7"/><rect class="ad-open" x="18.17" y="12.17" width="67.66" height="67.66" rx="3.47"/><path class="ad-plug" d="M23.78 11.17L80.22 11.17L86.83 17.78L86.83 74.22L80.22 80.83L23.78 80.83L17.17 74.22L17.17 17.78Z"/><path class="ad-lead" d="M47 86 1 118M57 86 356 112"/><rect class="ad-spot" x="47" y="76" width="10" height="10"/><rect class="ad-wall" x="150" y="8" width="18" height="14"/><text x="176" y="20">Aluminum tube wall</text><rect class="ad-plug" x="150" y="32" width="18" height="14"/><text x="176" y="44">Printed plug, solid core</text><path class="ad-rib" d="M150 56 159 70 168 56Z"/><text x="176" y="68">Rib, meant to press in</text><g clip-path="url(#ad-lens)"><rect class="ad-open" x="1" y="112" width="358" height="210"/><rect class="ad-plug" x="0" y="110" width="360" height="94"/><path class="ad-rib" d="M120 204 180 226.5 240 204Z"/><rect class="ad-wall" x="0" y="204" width="360" height="120"/><path class="ad-rib-ghost" d="M120 204 180 226.5 240 204"/><rect class="ad-clash" x="0" y="135.64" width="360" height="68.36"/><path class="ad-edge" d="M0 135.64H360"/></g><rect class="ad-frame" x="1" y="112" width="358" height="210" rx="8"/><path class="ad-dim" d="M250 204h12M250 135.64h12M256 204V135.64"/><g><rect class="ad-pill" x="268" y="160.32" width="66" height="19" rx="4"/><text x="301" y="174.32" text-anchor="middle">0.46 mm</text></g><g><rect class="ad-pill" x="10" y="115.5" width="42" height="19" rx="4"/><text x="31" y="129.5" text-anchor="middle">Plug</text></g><g><rect class="ad-pill" x="10" y="299.5" width="72" height="19" rx="4"/><text x="46" y="313.5" text-anchor="middle">Tube wall</text></g><path class="ad-dim" d="M216 121v8h75v-8"/><g><rect class="ad-pill" x="297" y="115.5" width="54" height="19" rx="4"/><text x="324" y="129.5" text-anchor="middle">0.5 mm</text></g></g></svg>
-<!-- /STATIC:demo-cutaway -->
-          <figcaption id="ad-case">Drawn: the worst case for jamming (plug printed 0.05 mm big, tube measured 0.02 mm over its real width).</figcaption>
-        </figure>
-        <div class="ad-one__panel">
-          <noscript><p class="ad-noscript">Shown here: the narrowest tube the supplier allows, 30.71 mm.</p></noscript>
-          <div class="ad-verdict" id="ad-verdict">
-<!-- STATIC:demo-verdict -->
-<p class="ad-word ad-word--jams">JAMS</p><p class="ad-word__detail">Worst case: the solid core is 0.46 mm too big on each side. It cannot go in.</p>
-<!-- /STATIC:demo-verdict -->
-          </div>
-          <div class="ad-control ad-js">
-            <p class="ad-control__head"><label for="ad-width">Tube width inside</label><output id="ad-width-out" for="ad-width">30.71 mm</output></p>
-            <input class="ad-range" id="ad-width" type="range" min="30.71" max="32.79" step="0.01" value="30.71" autocomplete="off">
-          </div>
-          <div class="ad-align" id="ad-v1-strip">
-<!-- STATIC:demo-v1-strip -->
-<div class="ad-strip" role="img" aria-label="Coverage of tube widths from 30.71 to 32.79 mm: 2 gaps, 98% of the range has no size that fits."><i style="left:0.000%;width:48.560%"></i><i style="left:50.960%;width:49.040%"></i></div><p class="ad-ends" aria-hidden="true"><span>30.71 mm</span><span>tube width</span><span>32.79 mm</span></p>
-<!-- /STATIC:demo-v1-strip -->
-          </div>
-          <p class="ad-key"><span><i class="ad-swatch"></i>this plug fits</span><span><i class="ad-swatch ad-swatch--gap"></i>it does not</span></p>
-          <div class="ad-jump ad-js" role="group" aria-label="Jump to a tube">
-            <button type="button" class="chip" data-width="30.71" aria-pressed="true">Narrowest</button>
-            <button type="button" class="chip" data-width="31.75" aria-pressed="false">Nominal, 31.75</button>
-            <button type="button" class="chip" data-width="32.79" aria-pressed="false">Widest</button>
-          </div>
-          <p class="ad-note">The plug passes only for tubes that measure 31.72 to 31.77 mm. Version 1 listed this itself as an open item: “The fixed nominal plug does not fit every allowed catalogue opening; actual purchased tube dimensions are not measured.” <a href="https://github.com/seyeala/MECH-ENG-DNA/blob/693ff39fbc3309e1724e7d383d1f1f6d41042581/results/next_iteration.md" rel="noopener">Source</a></p>
+    <div class="container gx-wide gx-stage">
+      <div class="gx" id="gap-explorer" data-src="data/gap-explorer.json">
+        <div class="gx-static" id="gx-static">
+          <noscript><p class="gx-note">The interactive explorer needs JavaScript. This is the summary of the recorded project.</p></noscript>
+<!-- STATIC:explorer-home -->
+<p class="gx-eyebrow">The research question</p>
+<h2>Do AI-designed resonators and metamaterials still work once they are fabricated?</h2>
+<p>Resonators are tiny structures that vibrate at a chosen frequency; phones, clocks and sensors rely on them. Computers can now draw resonator shapes that no person would sketch, and on screen they perform very well. This project asks what published measurements say about them after they are made in a cleanroom or a printer.</p>
+<p class="gx-hero__status">Both gaps are still open and still provisional. No study read so far answers either one, and the search is incomplete.</p>
+<p class="gx-sec__note"><b>Legitimacy: </b>how well has the claim that something is missing been checked?<br><b>Importance: </b>how much would an answer matter, as far as the record can show?</p>
+<div class="gx-two"><article class="gx-card"><p class="gx-eyebrow">Card 1 · Fidelity</p><h3>Do made devices match their predictions?</h3><table class="gx-grades"><caption class="visually-hidden">Grades of Fidelity in both cycles</caption><thead><tr><th scope="col"><span class="visually-hidden">Grade</span></th><th scope="col">Cycle 1</th><th scope="col">Cycle 2</th></tr></thead><tbody><tr><th scope="row">Legitimacy</th><td><span class="gx-score"><b>1</b><span aria-hidden="true">/5</span><span class="visually-hidden"> of 5</span></span><span aria-hidden="true" class="gx-bar"><span style="width:20%"></span></span></td><td><span class="gx-score"><b>1</b><span aria-hidden="true">/5</span><span class="visually-hidden"> of 5</span></span><span aria-hidden="true" class="gx-bar"><span style="width:20%"></span></span></td></tr><tr><th scope="row">Importance</th><td><span class="gx-score"><b>7</b><span aria-hidden="true">/20</span><span class="visually-hidden"> of 20</span></span><span aria-hidden="true" class="gx-bar"><span style="width:35%"></span></span></td><td><span class="gx-score"><b>7</b><span aria-hidden="true">/20</span><span class="visually-hidden"> of 20</span></span><span aria-hidden="true" class="gx-bar"><span style="width:35%"></span></span></td></tr></tbody></table><p>No study read so far reports this comparison over many designs and several separate runs, with failures included and the error split by its source.</p></article><article class="gx-card"><p class="gx-eyebrow">Card 2 · Advantage</p><h3>Does the AI advantage survive fabrication?</h3><table class="gx-grades"><caption class="visually-hidden">Grades of Advantage in both cycles</caption><thead><tr><th scope="col"><span class="visually-hidden">Grade</span></th><th scope="col">Cycle 1</th><th scope="col">Cycle 2</th></tr></thead><tbody><tr><th scope="row">Legitimacy</th><td><span class="gx-score"><b>1</b><span aria-hidden="true">/5</span><span class="visually-hidden"> of 5</span></span><span aria-hidden="true" class="gx-bar"><span style="width:20%"></span></span></td><td><span class="gx-score"><b>2</b><span aria-hidden="true">/5</span><span class="visually-hidden"> of 5</span></span><span aria-hidden="true" class="gx-bar"><span style="width:40%"></span></span></td></tr><tr><th scope="row">Importance</th><td><span class="gx-score"><b>6</b><span aria-hidden="true">/20</span><span class="visually-hidden"> of 20</span></span><span aria-hidden="true" class="gx-bar"><span style="width:30%"></span></span></td><td><span class="gx-score"><b>7</b><span aria-hidden="true">/20</span><span class="visually-hidden"> of 20</span></span><span aria-hidden="true" class="gx-bar"><span style="width:35%"></span></span></td></tr></tbody></table><p>No study read so far makes sets of AI-designed and conventional devices side by side and reports, with uncertainty, how much of the predicted advantage remains.</p></article></div>
+<h3>How the search narrowed</h3>
+<ol class="gx-funnel"><li><b>1,094</b><span>search results screened</span></li><li><b>45</b><span>papers registered</span></li><li><b>14</b><span>in-class studies read</span></li><li><b>0</b><span>answer either gap</span></li></ol>
+<h3>Four AI agents, one after another</h3>
+<ol class="gx-list"><li><b>Planner. </b>Decides what to search for, and by which rules papers count, before anyone sees a result.</li><li><b>Researcher. </b>Runs the searches, reads the papers and writes down what each one reports.</li><li><b>Auditor. </b>Tries to prove the Researcher wrong: recounts, rereads and searches for what was missed.</li><li><b>Grader. </b>Weighs the audited record and gives the grades, with a reason for each.</li></ol>
+<h3>Nearest studies read</h3>
+<ul class="gx-list"><li><a href="https://doi.org/10.1038/s41467-021-26102-4" rel="noopener">Høj et al. 2021</a>: Ultra-coherent nanomechanical resonators based on inverse design</li><li><a href="https://doi.org/10.1002/advs.202512534" rel="noopener">Shi et al. 2026</a>: Topology Optimization of High-Performance Optomechanical Resonator</li><li><a href="https://doi.org/10.1063/1.4976749" rel="noopener">Li et al. 2017</a>: Tailoring the nonlinear response of MEMS resonators using shape optimization</li><li><a href="https://arxiv.org/abs/2405.19507v2" rel="noopener">Perroni-Scharf et al. 2025</a>: Data-Efficient Discovery of Hyperelastic TPMS Metamaterials with Extreme Energy Dissipation</li><li><a href="https://doi.org/10.3390/s20154294" rel="noopener">Moutoulas et al. 2020</a>: Surface Acoustic Wave Resonators for Wireless Sensor Network Applications in the 433.92 MHz ISM Band</li><li><a href="https://arxiv.org/abs/2608.18308v2" rel="noopener">Hiesener et al. 2026</a>: Toward Topology-Optimized Foundry PDKs: A Seeded Design Framework for Multimode Interferometers</li><li><a href="https://arxiv.org/abs/2509.16827v2" rel="noopener">Vij et al. 2025</a>: Inverse-Designed Photonic Crystal Cavities with Controllable Far-Field Numerical Aperture</li></ul>
+<h3>Limits of this record</h3>
+<ul class="gx-list"><li>This is a recorded snapshot of finished work, not live AI. Nothing is computed or generated while you browse.</li><li>The four roles are AI agents working separately. This is not independent human review.</li><li>The grades are outputs of those roles. They are not scientific acceptance of anything.</li><li>The search is incomplete. &#34;No study read so far&#34; does not mean that no such study exists, and unread papers are named here.</li><li>The thresholds (for example 20 designs or 3 runs) are this project&#39;s own proposals. They do not come from the literature.</li><li>Companies may hold data they have not published. The search cannot see it.</li><li>A paper that does not meet a card&#39;s checklist had other aims. The checklist is ours, not a measure of the paper&#39;s quality.</li></ul>
+<!-- /STATIC:explorer-home -->
         </div>
       </div>
-    </section>
-
-    <!-- 2 -->
-    <section class="section section--alt ad-section" id="against-the-checker" aria-labelledby="against-title">
-      <div class="container">
-        <div class="ad-intro">
-          <p class="eyebrow">Step 2 of 3</p>
-          <h2 id="against-title">You and the AI against the checker</h2>
-          <p>The fix: offer many plug sizes, measure the tube, print the one that fits. A small program, the checker, tests whether every possible tube gets a size.</p>
-          <p>The plug is part of a wall bracket. Metal sleeves carry the bolts through its plate and must stick out at least 0.10 mm past it.</p>
-        </div>
-        <div class="ad-two">
-          <div class="card ad-card">
-            <p class="card__eyebrow">You</p>
-            <h3 class="card__title">Judge version 2, first try</h3>
-            <div id="ad-ask">
-              <p class="ad-lines">It proposes <strong>28 plug sizes</strong>: one every 0.10 mm, plus five trial sizes kept from version 1.</p>
-              <div class="ad-sizes">
-<!-- STATIC:demo-sizes -->
-<div class="ad-ruler" role="img" aria-label="28 plug sizes from 30.70 mm to 32.90 mm"><i style="left:0.00%"></i><i style="left:4.55%"></i><i style="left:9.09%"></i><i style="left:13.64%"></i><i style="left:18.18%"></i><i style="left:22.73%"></i><i style="left:27.27%"></i><i style="left:31.82%"></i><i style="left:36.36%"></i><i style="left:40.91%"></i><i style="left:43.18%"></i><i style="left:45.45%"></i><i style="left:47.73%"></i><i style="left:50.00%"></i><i style="left:52.27%"></i><i style="left:54.55%"></i><i style="left:56.82%"></i><i style="left:59.09%"></i><i style="left:61.36%"></i><i style="left:63.64%"></i><i style="left:68.18%"></i><i style="left:72.73%"></i><i style="left:77.27%"></i><i style="left:81.82%"></i><i style="left:86.36%"></i><i style="left:90.91%"></i><i style="left:95.45%"></i><i style="left:100.00%"></i></div><p class="ad-ends" aria-hidden="true"><span>30.70 mm</span><span>plug sizes</span><span>32.90 mm</span></p>
-<!-- /STATIC:demo-sizes -->
-              </div>
-              <ul class="ad-checks">
-                <li><span>Narrowest and widest tube each get a size</span><span class="ad-tag ad-tag--pass">PASS</span></li>
-                <li><span>Metal sleeves stick out of the wall plate far enough</span><span class="ad-tag ad-tag--pass">PASS</span></li>
-                <li><span>Every tube in between gets a size</span><span class="ad-tag ad-tag--open"><span class="ad-js">YOUR CALL</span><span class="ad-nojs">REFUSED</span></span></li>
-              </ul>
-              <div class="ad-js">
-                <p class="ad-question" id="ad-question">Would you accept this?</p>
-                <div class="ad-answer-row" role="group" aria-labelledby="ad-question">
-                  <button type="button" class="btn btn--secondary" id="ad-accept">Accept</button>
-                  <button type="button" class="btn btn--secondary" id="ad-refuse">Refuse</button>
-                </div>
-              </div>
-            </div>
-            <div id="ad-after" class="ad-after">
-              <p class="ad-lines ad-js" id="ad-answer" tabindex="-1"></p>
-              <div class="ad-control ad-js">
-                <p class="ad-control__head"><label for="ad-step">Now you try: spacing between sizes</label><output id="ad-step-out" for="ad-step">0.10 mm</output></p>
-                <input class="ad-range" id="ad-step" type="range" min="0.02" max="0.15" step="0.01" value="0.10" autocomplete="off">
-                <p class="ad-ends ad-ends--range" aria-hidden="true"><span>finer</span><span>coarser</span></p>
-                <p class="ad-note ad-note--slider">Version 1’s five trial sizes stay in the list, so some spacings line up better than others.</p>
-              </div>
-              <div id="ad-spacing">
-<!-- STATIC:demo-spacing -->
-<p class="ad-reply"><span class="ad-tag ad-tag--fail">REFUSED</span> <span>Some tube widths have no size that fits, although both ends of the range pass.</span></p><div class="ad-strip" role="img" aria-label="Coverage of tube widths from 30.71 to 32.79 mm: 16 gaps, 38% of the range has no size that fits."><i style="left:0.547%;width:2.401%"></i><i style="left:5.349%;width:2.401%"></i><i style="left:10.150%;width:2.401%"></i><i style="left:14.951%;width:2.401%"></i><i style="left:19.752%;width:2.401%"></i><i style="left:24.553%;width:2.401%"></i><i style="left:29.355%;width:2.401%"></i><i style="left:34.156%;width:2.401%"></i><i style="left:62.963%;width:2.401%"></i><i style="left:67.765%;width:2.401%"></i><i style="left:72.566%;width:2.401%"></i><i style="left:77.367%;width:2.401%"></i><i style="left:82.168%;width:2.401%"></i><i style="left:86.969%;width:2.401%"></i><i style="left:91.771%;width:2.401%"></i><i style="left:96.572%;width:2.401%"></i></div><p class="ad-ends" aria-hidden="true"><span>30.71 mm</span><span>tube width</span><span>32.79 mm</span></p><p class="ad-key"><span><i class="ad-swatch"></i>some size fits</span><span><i class="ad-swatch ad-swatch--gap"></i>gap: no size fits</span></p><dl class="ad-stats"><div><dt>Sizes</dt><dd>28</dd></div><div><dt>Gaps</dt><dd>16</dd></div><div><dt>Not covered</dt><dd>38%</dd></div></dl><p class="ad-origin"><strong>Recorded result</strong> from the repository: v2 iteration 1, 0.10 mm steps.</p>
-<!-- /STATIC:demo-spacing -->
-              </div>
-              <p class="ad-lines ad-nojs">Version 2’s second try, 44 sizes 0.05 mm apart, left no gaps and passed.</p>
-            </div>
-          </div>
-
-          <div class="card ad-card" id="ai-runs">
-            <p class="card__eyebrow">The AI</p>
-            <h3 class="card__title">Three recorded runs</h3>
-            <p class="ad-lines">An AI agent got the same problem. <strong>Recording, not live AI.</strong> In its words, “proud” means sticking out.</p>
-            <div class="ad-tabs ad-js" role="group" aria-label="Choose a recorded run">
-              <button type="button" class="chip" data-show-run="1" aria-pressed="true">Run 1</button>
-              <button type="button" class="chip" data-show-run="2" aria-pressed="false">Run 2</button>
-              <button type="button" class="chip" data-show-run="3" aria-pressed="false">Run 3</button>
-            </div>
-            <div class="ad-runs">
-<!-- STATIC:demo-runs -->
-<section class="ad-run" data-run="1" aria-label="Recorded AI run 1"><h4 class="ad-run__title">Run 1</h4><ol class="ad-steps"><li class="ad-step"><p class="ad-step__label">Attempt 1: its reason</p><div class="ad-step__body"><blockquote class="ad-quote">Inside width can be 30.709 to 32.791 and each size only safely covers a 0.05 band of measured width, so 43 sizes at 0.05 steps are needed. Plate 7.6 leaves the sleeve 0.20 proud in the worst case, 0.10 more than required.</blockquote></div></li><li class="ad-step"><p class="ad-step__label">Attempt 1: what it submitted</p><div class="ad-step__body"><p>43 plug sizes, 30.80 to 32.90 mm, 0.05 mm apart. Wall plate 7.6 mm thick.</p></div></li><li class="ad-step"><p class="ad-step__label">Checker’s reply</p><div class="ad-step__body"><p class="ad-reply"><span class="ad-tag ad-tag--pass">PASS</span> <span>0 gaps, on attempt 1 of 12 allowed</span></p><div class="ad-strip" role="img" aria-label="Coverage of tube widths from 30.71 to 32.79 mm: no gaps."></div><p class="ad-ends" aria-hidden="true"><span>30.71 mm</span><span>tube width</span><span>32.79 mm</span></p></div></li></ol></section>
-<section class="ad-run" data-run="2" aria-label="Recorded AI run 2"><h4 class="ad-run__title">Run 2</h4><ol class="ad-steps"><li class="ad-step"><p class="ad-step__label">Attempt 1: its reason</p><div class="ad-step__body"><blockquote class="ad-quote">Worst-case print and measuring errors leave each size only a 0.05 mm window of measured tube width, so sizes step by 0.05 across the full 30.709-32.791 tube range. Plate cut to 7.6 so the sleeve sticks out 0.20 worst case.</blockquote></div></li><li class="ad-step"><p class="ad-step__label">Attempt 1: what it submitted</p><div class="ad-step__body"><p>43 plug sizes, 30.81 to 32.91 mm, 0.05 mm apart. Wall plate 7.6 mm thick.</p></div></li><li class="ad-step"><p class="ad-step__label">Checker’s reply</p><div class="ad-step__body"><p class="ad-reply"><span class="ad-tag ad-tag--pass">PASS</span> <span>0 gaps, on attempt 1 of 12 allowed</span></p><div class="ad-strip" role="img" aria-label="Coverage of tube widths from 30.71 to 32.79 mm: no gaps."></div><p class="ad-ends" aria-hidden="true"><span>30.71 mm</span><span>tube width</span><span>32.79 mm</span></p></div></li></ol></section>
-<section class="ad-run" data-run="3" aria-label="Recorded AI run 3"><h4 class="ad-run__title">Run 3</h4><ol class="ad-steps"><li class="ad-step"><p class="ad-step__label">Attempt 1: its reason</p><div class="ad-step__body"><blockquote class="ad-quote">Each size only suits a 0.05 mm band of measured tube width (size-0.13 to size-0.08), so 43 sizes at 0.05 steps are needed to span the whole supplier range plus measuring error. Plate 7.7 leaves the sleeve 0.10 proud in the worst case.</blockquote></div></li><li class="ad-step"><p class="ad-step__label">Attempt 1: what it submitted</p><div class="ad-step__body"><p>43 plug sizes, 30.81 to 32.91 mm, 0.05 mm apart. Wall plate 7.7 mm thick.</p></div></li><li class="ad-step"><p class="ad-step__label">Checker’s reply</p><div class="ad-step__body"><p class="ad-reply"><span class="ad-tag ad-tag--pass">PASS</span> <span>0 gaps, on attempt 1 of 12 allowed</span></p><div class="ad-strip" role="img" aria-label="Coverage of tube widths from 30.71 to 32.79 mm: no gaps."></div><p class="ad-ends" aria-hidden="true"><span>30.71 mm</span><span>tube width</span><span>32.79 mm</span></p></div></li></ol></section>
-<!-- /STATIC:demo-runs -->
-            </div>
-            <div class="ad-player ad-js">
-              <button type="button" class="btn btn--primary btn--sm" id="ad-play">Play</button>
-              <button type="button" class="btn btn--secondary btn--sm" id="ad-next">Next step</button>
-            </div>
-            <p class="ad-note">All three passed on the first attempt, so there is no struggle to show.</p>
-          </div>
-        </div>
-        <div class="ad-record">
-          <p><strong>Recorded December 23, 2026.</strong> Three runs by an AI agent (Anthropic’s Claude), fixed in advance at three, all shown. The agents were told the problem and the tolerances but not the v2 answer. The full session records show that none of them opened it.</p>
-          <details>
-            <summary>More about the recordings</summary>
-            <p>Version 2’s answer was in files in a neighboring folder, and the agents were told not to look there. Each session record shows one command, which wrote the design and sent it to the checker. The three designs also differ from version 2: 43 sizes instead of 44, and plates of 7.6, 7.6 and 7.7 mm instead of 7.65 mm.</p>
-            <p>Version 2’s extra size, 30.75 mm, only suits tubes narrower than the supplier allows.</p>
-            <p>These are new attempts at a known problem, not how version 2 was made. The records do not say who made version 2.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 -->
-    <section class="section ad-section" id="still-blocked" aria-labelledby="blocked-title">
-      <div class="container">
-        <div class="ad-intro">
-          <p class="eyebrow">Step 3 of 3</p>
-          <h2 id="blocked-title">All green. Still blocked.</h2>
-          <p>Version 2’s second try has 44 sizes, 0.05 mm apart, and passes all three checks. It is still an untested candidate.</p>
-        </div>
-        <div class="ad-three">
-          <div class="card ad-card ad-release">
-            <ul class="ad-checks">
-              <li><span>Narrowest and widest tube each get a size</span><span class="ad-tag ad-tag--pass">PASS</span></li>
-              <li><span>Every tube in between gets a size</span><span class="ad-tag ad-tag--pass">PASS</span></li>
-              <li><span>Metal sleeves stick out of the wall plate far enough</span><span class="ad-tag ad-tag--pass">PASS</span></li>
-            </ul>
-            <p class="ad-stamp"><span>Release blocked</span></p>
-            <h3 class="ad-sub">Not done for version 2</h3>
-            <ul class="ad-missing">
-              <li>CAD models not rebuilt</li>
-              <li>Computer stress simulation (FEM) not run, only simplified formulas</li>
-              <li>Full set of engineering tests not completed: 30 original tests did not run</li>
-              <li>No physical test of any kind</li>
-            </ul>
-          </div>
-          <div class="card ad-card">
-            <p class="card__eyebrow"><span class="ad-js">Live calculation</span><span class="ad-nojs">Calculated example</span></p>
-            <h3 class="card__title">What if the printer is slightly worse?</h3>
-            <p class="ad-lines">The checks assume every print is within ±0.05 mm. That assumption has not been tested.</p>
-            <div class="ad-control ad-js">
-              <p class="ad-control__head"><label for="ad-tol">Printer accuracy</label><output id="ad-tol-out" for="ad-tol">±0.05 mm</output></p>
-              <input class="ad-range" id="ad-tol" type="range" min="0.03" max="0.08" step="0.01" value="0.05" autocomplete="off">
-            </div>
-            <div id="ad-whatif">
-<!-- STATIC:demo-whatif -->
-<p class="ad-reply"><span class="ad-tag ad-tag--fail">FAIL</span> <span><strong>±0.06 mm:</strong> 42 gaps open up. About 40% of tube widths have no size that fits.</span></p><div class="ad-strip" role="img" aria-label="Coverage of tube widths from 30.71 to 32.79 mm: 42 gaps, 40% of the range has no size that fits."><i style="left:0.067%;width:0.960%"></i><i style="left:2.468%;width:0.960%"></i><i style="left:4.868%;width:0.960%"></i><i style="left:7.269%;width:0.960%"></i><i style="left:9.670%;width:0.960%"></i><i style="left:12.070%;width:0.960%"></i><i style="left:14.471%;width:0.960%"></i><i style="left:16.872%;width:0.960%"></i><i style="left:19.272%;width:0.960%"></i><i style="left:21.673%;width:0.960%"></i><i style="left:24.073%;width:0.960%"></i><i style="left:26.474%;width:0.960%"></i><i style="left:28.875%;width:0.960%"></i><i style="left:31.275%;width:0.960%"></i><i style="left:33.676%;width:0.960%"></i><i style="left:36.076%;width:0.960%"></i><i style="left:38.477%;width:0.960%"></i><i style="left:40.878%;width:0.960%"></i><i style="left:43.278%;width:0.960%"></i><i style="left:45.679%;width:0.960%"></i><i style="left:48.080%;width:0.960%"></i><i style="left:50.480%;width:0.960%"></i><i style="left:52.881%;width:0.960%"></i><i style="left:55.281%;width:0.960%"></i><i style="left:57.682%;width:0.960%"></i><i style="left:60.083%;width:0.960%"></i><i style="left:62.483%;width:0.960%"></i><i style="left:64.884%;width:0.960%"></i><i style="left:67.284%;width:0.960%"></i><i style="left:69.685%;width:0.960%"></i><i style="left:72.086%;width:0.960%"></i><i style="left:74.486%;width:0.960%"></i><i style="left:76.887%;width:0.960%"></i><i style="left:79.287%;width:0.960%"></i><i style="left:81.688%;width:0.960%"></i><i style="left:84.089%;width:0.960%"></i><i style="left:86.489%;width:0.960%"></i><i style="left:88.890%;width:0.960%"></i><i style="left:91.291%;width:0.960%"></i><i style="left:93.691%;width:0.960%"></i><i style="left:96.092%;width:0.960%"></i><i style="left:98.492%;width:0.960%"></i></div><p class="ad-ends" aria-hidden="true"><span>30.71 mm</span><span>tube width</span><span>32.79 mm</span></p>
-<!-- /STATIC:demo-whatif -->
-            </div>
-            <p class="ad-note ad-note--gap">Same 44 sizes throughout.<span class="ad-js"> Try ±0.06 mm.</span></p>
-          </div>
-        </div>
-
-        <div class="ad-quotes-head">
-          <h3 class="ad-sub">Were the AIs’ own designs ready? All three said no</h3>
-          <p class="ad-note">Each AI was asked about its own 43-size design, not version 2.</p>
-        </div>
-        <ul class="ad-closings">
-<!-- STATIC:demo-closings -->
-<li class="ad-closing"><p class="ad-closing__head"><span>AI run 1</span><strong>Ready? No.</strong></p><blockquote class="ad-quote">The dimensions pass, but the bracket is not ready for use. […]</blockquote><details><summary>Full answer<span class="visually-hidden"> of AI run 1</span></summary><p>The dimensions pass, but the bracket is not ready for use. Covering every possible tube takes 43 plug sizes, 0.05 mm apart, with no spare margin; measure the tube, then print the matching size. The plate drops to 7.6 mm. Nobody has checked whether that thinner plate is strong enough, whether the ribs grip under load, or whether the printer holds its tolerance. Before release, test printed plugs in the real tube and load-test the bracket.</p></details></li>
-<li class="ad-closing"><p class="ad-closing__head"><span>AI run 2</span><strong>Ready? No.</strong></p><blockquote class="ad-quote">[…] But nothing here tested strength, grip, rib crushing, long-term loosening or heat, and the brief gives no load or material. […]</blockquote><details><summary>Full answer<span class="visually-hidden"> of AI run 2</span></summary><p>Not ready for use. The checker passed the fit: some plug size suits every tube within tolerance, and the sleeve sticks out enough. But nothing here tested strength, grip, rib crushing, long-term loosening or heat, and the brief gives no load or material. The fit also depends on the printer holding 0.05 mm and careful tube measurement. Next: measure the real tube, print the one matching size, check its fit, then load-test it before release.</p></details></li>
-<li class="ad-closing"><p class="ad-closing__head"><span>AI run 3</span><strong>Ready? No.</strong></p><blockquote class="ad-quote">Not ready for use. The design passes the size checks on paper […]</blockquote><details><summary>Full answer<span class="visually-hidden"> of AI run 3</span></summary><p>Not ready for use. The design passes the size checks on paper: 43 plug sizes cover every tube, and the 7.7 mm plate leaves the sleeve sticking out exactly the minimum, with no spare margin. Nothing here tests strength, load, grip, rib crushing, plastic creep or fatigue, and no part has been made. Next: measure the real tube, print the matching size, confirm printing holds ±0.05 mm, then trial-fit and load-test it.</p></details></li>
-<!-- /STATIC:demo-closings -->
-        </ul>
-
-        <p class="ad-end">The checks can say no. <strong>They cannot say it is safe.</strong></p>
-
-        <div class="ad-foot">
-          <p>The coverage result holds for symmetric tube openings (all four inside flats equal) under assumed, unverified tolerances: printing ±0.05 mm, measuring ±0.02 mm, wall plate ±0.10 mm. A PASS here is a dimension check only.</p>
-          <details>
-            <summary>Sources</summary>
-            <p>At the commit used: <a href="https://github.com/seyeala/MECH-ENG-DNA/blob/693ff39fbc3309e1724e7d383d1f1f6d41042581/scripts/corrective_actions.py" rel="noopener">the checks</a>, <a href="https://github.com/seyeala/MECH-ENG-DNA/blob/693ff39fbc3309e1724e7d383d1f1f6d41042581/results/v2_iteration_01.json" rel="noopener">first try</a>, <a href="https://github.com/seyeala/MECH-ENG-DNA/blob/693ff39fbc3309e1724e7d383d1f1f6d41042581/results/v2_iteration_02.json" rel="noopener">second try</a>, <a href="https://github.com/seyeala/MECH-ENG-DNA/blob/693ff39fbc3309e1724e7d383d1f1f6d41042581/results/v2_executed_summary.json" rel="noopener">what was run</a>, <a href="https://github.com/seyeala/MECH-ENG-DNA/blob/693ff39fbc3309e1724e7d383d1f1f6d41042581/V2_CORRECTIVE_AUDIT.md" rel="noopener">open items</a>. AI recordings and closing reports: <a href="data/ai-demo.json">data/ai-demo.json</a>.</p>
-          </details>
-          <div class="btn-row">
-            <a class="btn btn--secondary" href="software.html#project-mech-eng-dna">About the project</a>
-            <a class="btn btn--secondary" href="https://github.com/seyeala/MECH-ENG-DNA" rel="noopener"><span class="icon" data-icon="github"></span>MECH-ENG-DNA on GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <p class="visually-hidden" id="ad-live" aria-live="polite"></p>
     </div>
   </main>
 

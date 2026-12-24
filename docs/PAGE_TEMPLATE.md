@@ -108,7 +108,7 @@ Notes on the skeleton:
 - The inline theme script must stay in `<head>` before the stylesheet (prevents a flash of the wrong theme). The theme is stored in `localStorage` under the key `theme` (`"light"` / `"dark"`) and applied as `<html data-theme="…">`.
 - `site.js` is loaded with `defer` in `<head>`. It fills `#site-header` and `#site-footer` (replacing the `<noscript>` content), so both elements must exist with those ids and classes.
 - The current navigation entry is detected from the file name. To force it, set `<body data-page="research.html">`.
-- The floating chat launcher (`assets/js/chat-widget.js`) is appended automatically on every page. To opt out (as on `chatbot.html`, and on `ai-demo.html`, where the button would cover the sliders on a phone), use `<body data-no-chat>`.
+- The floating chat launcher (`assets/js/chat-widget.js`) is appended automatically on every page. To opt out (as on `chatbot.html`, and on `ai-demo.html`, where the button would cover the application pane), use `<body data-no-chat>`.
 - The homepage (`index.html`) uses canonical `https://seyeala.github.io/` and additionally carries the JSON-LD `Person` block; other pages do not need JSON-LD.
 - Page-specific scripts that need the header/footer or icons can rely on `DOMContentLoaded`; `site.js` (deferred, listed first) has run by then.
 

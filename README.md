@@ -18,7 +18,7 @@ The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `
 | Research | `research.html` | Overview figure, five research areas with representative papers, sponsored research, open resources |
 | Publications | `publications.html` | Full list with search, topic / type filters, abstracts, citations and BibTeX |
 | Software & ML | `software.html` | Featured projects with schematics, machine-learning publications and the curated GitHub repositories |
-| AI Demo (unlisted) | `ai-demo.html` | Not linked from any page while it is being improved. "Would you sign off on this design?": a real tube-fit problem to judge, three recorded AI runs, and what still blocks release |
+| AI Demo (unlisted) | `ai-demo.html` | The Gap Explorer: a clickable, recorded snapshot of two finished cycles of a GAP-LRD project (two research gaps, their grades, the reasoning on record, quotes and papers). Not linked from any page |
 | Lab & Team | `lab.html` | Principal investigator, members, alumni, facilities and equipment |
 | News | `updates.html` | News by year |
 | Join & Contact | `join.html` | Opening, contact details, service, outreach |
@@ -35,7 +35,7 @@ assets/css/pages/*.css       page-specific styles
 assets/js/site.js            header, navigation, footer, theme toggle, icons; loads the chat launcher
 assets/js/publications.js    publications page (also the shared publication-row format)
 assets/js/software.js        software page
-assets/js/ai-demo.js         AI Demo: the checks, drawings and controls
+assets/js/gap-explorer.js    AI Demo: views, links and error states of the Gap Explorer
 assets/js/chat-core.js       site assistant: tools, router, formatters
 assets/js/chat-widget.js     floating "Ask" launcher
 assets/vendor/deep-chat/     vendored chat web component (MIT)
@@ -44,7 +44,7 @@ assets/img/projects/*.svg    schematics of the featured projects
 data/                        the site's content as JSON (see below)
 docs/                        PAGE_TEMPLATE.md (components), CHATBOT.md (assistant and backend)
 tools/prerender.js           optional helper that refreshes the static HTML from data/
-tools/test-ai-demo.js        optional check of the AI Demo against its recorded results
+tools/test-gap-explorer.js   optional check of the Gap Explorer and its data
 ```
 
 ## Preview locally
@@ -57,7 +57,7 @@ then open <http://localhost:8000/>. A web server is needed (opening the files di
 
 ## Data files and how to update the site
 
-Most content lives in four JSON files (a fifth, `data/ai-demo.json`, belongs to the AI Demo). The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
+Most content lives in four JSON files (a fifth, `data/gap-explorer.json`, belongs to the AI Demo). The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
 
 ```
 node tools/prerender.js
@@ -125,16 +125,20 @@ Run `node tools/prerender.js`; the home page shows the first three items and `up
 1. Add the person to `team.members` in `data/site.json` (`name`, `role`, `status`: `current` or `alumni`, `bio`, `joined`, `links`). The assistant answers from this.
 2. Copy an `<article class="card person">` block in `lab.html` into the Members or Alumni grid and edit it. For a photo, put a square image in `assets/img/` and use the `<picture>` markup shown in `docs/PAGE_TEMPLATE.md`; without a photo use the initials avatar (`<span class="avatar avatar--lg">AB</span>`). Do not hotlink LinkedIn images; those links expire.
 
-### The AI Demo — `data/ai-demo.json`
+### The AI Demo — `data/gap-explorer.json`
 
-`ai-demo.html` replays recorded results; no AI runs on the page. `data/ai-demo.json` holds them unchanged: the two recorded v2 iterations from the public MECH-ENG-DNA repository (the commit is named in the file), and every attempt of three AI runs recorded on December 23, 2026, with each agent's closing report. Do not edit recorded values. `assets/js/ai-demo.js` is a JavaScript port of that repository's checks and calculates everything else live. After a change run
+`ai-demo.html` holds the Gap Explorer. It shows a recorded snapshot of two finished cycles; no AI runs on the page and nothing is computed. The data file is produced and checked outside this repository, so **do not edit it by hand**: recorded passages and quotes must stay word for word. Replace the whole file with a new checked export, then run
 
 ```
 node tools/prerender.js
-node tools/test-ai-demo.js
+node tools/test-gap-explorer.js
 ```
 
-The test recalculates the recorded iterations and every AI attempt and stops on any difference. With `--repo <clone of MECH-ENG-DNA>` and `--logs <folder with run1.jsonl …>` it also compares the data file with the originals. The page is unlisted for now: no menu entry, homepage banner, project link, sitemap entry or assistant answer. Commit `8d15d16` shows how it was linked.
+The first command refreshes the summary shown without JavaScript and behind the error screen. The second checks that the file has only the expected fields, that all references resolve, that every view renders, and that links use https.
+
+Every view has its own address, for example `ai-demo.html#/card/fidelity/rubric`, `#/score/advantage-cycle-2-legitimacy` or `#/paper/hoj-2021`. A `?from=` part only keeps the trail; "Copy link" leaves it out. Text from the data file is always inserted as text, never as HTML. The steps of the guided tour are in `TOUR` in `assets/js/gap-explorer.js`.
+
+The page is unlisted: `noindex`, no menu entry, and no link from any page, the sitemap or the assistant.
 
 ### Other content
 
