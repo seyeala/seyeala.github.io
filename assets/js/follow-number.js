@@ -265,7 +265,7 @@
     home: function (d, s) {
       var w = E.run(d, s.s, s.changes), top = !s.path.length, side = top && !w.problem ? null : scenarios(d, s), old = money(E.target(d));
       var intro = [h('p.gx-eyebrow', 'Example company: ' + d.subject.name), top || w.problem ? title('Where does this number come from?') : h('h2', 'Where does this number come from?'),
-        h('p', 'An earlier version said ' + old + ', but nobody could check it. This one can be checked. ', h('b', 'Open any part to see what is under it.'))];
+        h('p', 'AI agents wrote this valuation. Their earlier version said ' + old + ', but nobody could check it. This one can be checked. ', h('b', 'Open any part to see what is under it.'))];
       if (w.problem) return { title: 'Breakdown', nodes: [h('header.fn-head', h('div', intro), side), changed(d, s), stuck(d, s, w)] };
       var tree = treeOf(d, s.s, s.changes), nodes = [tree.root], n = tree.root;
       s.path.forEach(function (id) { n = n.children.filter(function (c) { return c.id === id; })[0]; nodes.push(n); });
@@ -379,7 +379,7 @@
     },
 
     artifacts: function (d, s) {
-      return { title: 'Artifacts', nodes: [head('Station 6 · Artifacts', 'Three versions. Nothing overwritten.', 'Each version is one sheet and one note, saved on ' + longDate(d.versions[0].date) + '. The files are private, so this page only describes them.'),
+      return { title: 'Artifacts', nodes: [head('Station 6 · Artifacts', 'Three versions. Nothing overwritten.', 'Each version is one sheet and one note, saved on ' + longDate(d.versions[0].date) + '. ' + d.authors + ' The files are private, so this page only describes them.'),
         h('ol.fn-files', d.versions.map(function (v, i) {
           return h('li' + (v === last(d) ? '.is-now' : ''), h('article.fn-card', h('header', h('div.fn-files__pair', { 'aria-hidden': 'true' }, icon('inputs'), icon('report')), h('div', h('span', v.id), h('h3', v.name))), h('p.fn-status', icon(['blocked', 'warn', 'yes'][i]), h('span', statusOf(v))), v.status_plain ? h('p.gx-fine', v.status_plain) : null,
             v.values ? h('dl.fn-three', d.scenarios.map(function (x) { return h('div', h('dt', x.name), h('dd', money(v.values[x.id]))); })) : h('p.fn-three.is-none', 'No valuation. This step only checked.'),
@@ -450,7 +450,7 @@
     }
     function dots(changes) { return knobs.map(function (k, i) { return 'M' + pos(own(changes, k.id) ? changes[k.id] : k.saved, k.min, k.max) + ' ' + (i * 10 + 5.5) + 'h.01'; }).join(''); }
     var end = g.perShare === null ? 50 : Math.max(0, Math.min(100, 50 + 50 * (g.perShare - m.target) / SPAN)), moved = Object.keys(s.game).length > 0;
-    return h('section.fn-stories', { 'aria-labelledby': 'fn-stories' }, h('div.fn-stories__head', h('h3', { id: 'fn-stories' }, 'Same answer, different stories'), h('p', 'Five different futures for the company. Each slider stays between the analyst’s own Low and High. For growth, that means the ten-year average. ', h('b', 'All five end at ' + goal + '.')), h('p.fn-illus', icon('warn'), m.label)),
+    return h('section.fn-stories', { 'aria-labelledby': 'fn-stories' }, h('div.fn-stories__head', h('h3', { id: 'fn-stories' }, 'Same answer, different stories'), h('p', 'Five different futures for the company. Each slider stays between the saved Low and High. For growth, that means the ten-year average. ', h('b', 'All five end at ' + goal + '.')), h('p.fn-illus', icon('warn'), m.label)),
       h('div.fn-stories__body', h('div.fn-picks', { role: 'group', 'aria-label': 'Stories' }, m.stories.map(function (x) {
         var on = x.id === s.story;
         return h('a', { href: hrefOf(d, but(s, { story: x.id })), 'data-act': 'stay', 'data-key': 'story-' + x.id, 'aria-current': on ? 'true' : null }, h('span', h('b', x.name), h('small', x.plain)), h('strong', x.text));

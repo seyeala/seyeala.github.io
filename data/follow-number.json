@@ -10,7 +10,7 @@
  "tags": {
   "filing": {"label": "From the filing", "plain": "A number the company reported to the SEC."},
   "guidance": {"label": "Company forecast", "plain": "What the company expects. It has not happened yet."},
-  "judgment": {"label": "Analyst's judgment", "plain": "A choice made for this model. Someone else could choose differently."},
+  "judgment": {"label": "AI's judgment", "plain": "A choice AI agents made for this model. Someone else could choose differently."},
   "computed": {"label": "Computed", "plain": "Worked out live in your browser from the numbers below it."},
   "whatif": {"label": "Your what-if", "plain": "You changed this. The saved valuation is not touched."}
  },
@@ -18,7 +18,7 @@
   "filing": {"title": "Quarterly report (10-Q) for the quarter ended June 30, 2026", "by": "Cognizant, filed with the SEC", "date": "2026-07-29", "accession": "0001058290-26-000031", "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000031/", "public": true},
   "release": {"title": "Second-quarter 2026 earnings release", "by": "Cognizant", "date": "2026-07-29", "url": "https://cognizant.q4cdn.com/123993165/files/doc_earnings/2026/q2/earnings-result/Q2-26-Earnings-Press-Release.pdf", "public": true},
   "secdata": {"title": "SEC public data for the same company", "by": "SEC", "date": "2026-12-25", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json", "public": true, "note": "Used on December 25, 2026 to check the filing figures again."},
-  "analyst": {"title": "Assumptions saved with version 0.4.1", "by": "The analyst's saved sheet", "date": "2026-09-27", "url": null, "public": false}
+  "analyst": {"title": "Assumptions saved with version 0.4.1", "by": "The saved sheet, written by AI agents", "date": "2026-09-27", "url": null, "public": false}
  },
  "rechecked": "2026-12-25",
  "facts": [
@@ -117,9 +117,10 @@
    "next": "This is the version you can run on this page. The old one was not overwritten."
   }
  ],
+ "authors": "AI agents wrote all three versions, including the assumptions and the audit, under Dr. Alaie’s direction.",
  "left_out": "All three versions also held values for a date twelve months later. They are left out on purpose, because they could read as a price prediction.",
  "limits": [
-  "The inputs marked as judgment could reasonably be different.",
+  "AI agents wrote this valuation under Dr. Alaie’s direction. The inputs they judged could reasonably be different.",
   "Much of the value comes from the years after year ten, which nobody can check today.",
   "The figures from the filing are from the middle of 2026.",
   "The old version could not be reproduced, so the change between versions has no known split by cause."

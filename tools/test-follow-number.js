@@ -48,7 +48,7 @@ function plainValue(i) {
 
 /* ---- 1. Data ---------------------------------------------------------------- */
 test('the file holds only the parts, links and tags that are allowed', function () {
-  assert.deepStrictEqual(Object.keys(data), ['schema', 'subject', 'disclaimer', 'tags', 'sources', 'rechecked', 'facts', 'dates', 'inputs', 'scenarios', 'saved_base', 'knobs', 'min_gap', 'match', 'versions', 'left_out', 'limits', 'tools']);
+  assert.deepStrictEqual(Object.keys(data), ['schema', 'subject', 'disclaimer', 'tags', 'sources', 'rechecked', 'facts', 'dates', 'inputs', 'scenarios', 'saved_base', 'knobs', 'min_gap', 'match', 'versions', 'authors', 'left_out', 'limits', 'tools']);
   assert.strictEqual(data.schema, 'follow-number/1');
   assert.deepStrictEqual(text.match(/https?:\/\/[^"\s]+/g).sort(), ['https://cognizant.q4cdn.com/123993165/files/doc_earnings/2026/q2/earnings-result/Q2-26-Earnings-Press-Release.pdf', 'https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json', 'https://www.sec.gov/Archives/edgar/data/1058290/000105829026000031/']);
   assert.deepStrictEqual(Object.keys(data.tags), ['filing', 'guidance', 'judgment', 'computed', 'whatif']);
@@ -378,6 +378,12 @@ test('the page holds the demo and its current summary', function () {
 });
 test('a what-if difference matches the two amounts beside it', function () {
   assert.ok(/\$95\.78/.test(words(view('#number/model?wacc=0.08'))) && /\+\$8\.43/.test(words(view('#number/model?wacc=0.08'))));
+});
+test('the page says that AI agents wrote the valuation, and names no human analyst', function () {
+  assert.ok(/AI agents wrote this valuation/.test(words(view('#number/'))));
+  assert.ok(words(view('#number/artifacts')).indexOf(data.authors) !== -1);
+  assert.ok(/AI agents wrote this valuation under Dr\. Alaie/.test(words(view('#number/report'))));
+  ['', 'sources', 'tools', 'inputs', 'model', 'review', 'artifacts', 'report', 'part/wacc'].forEach(function (v) { assert.ok(!/analyst/i.test(words(view('#number/' + v))), v); });
 });
 test('nothing above changed the saved data', function () { assert.strictEqual(JSON.stringify(data), before); });
 
