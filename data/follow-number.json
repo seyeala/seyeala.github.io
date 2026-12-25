@@ -1,0 +1,157 @@
+{
+ "schema": "follow-number/1",
+ "subject": {"name": "Cognizant", "ticker": "CTSH", "as_of": "2026-09-27", "money": "USD millions, except per share"},
+ "disclaimer": {
+  "short": "Demo only. Not financial advice.",
+  "long": "The number is not the stock price, and not a prediction. It is what one share works out to if this model’s assumptions hold. This is a research demonstration, as of September 27, 2026, and it is not updated. It is not a recommendation to buy, sell or hold anything. No relation to Cognizant is implied. It is not a statement by New Mexico State University, and no endorsement by the university, the SEC, the Federal Reserve Bank of St. Louis or Amazon is implied.",
+  "meaning": "Not the stock price, and not a prediction. It is what one share works out to if this model’s assumptions hold.",
+  "result_name": "Value per share in this model"
+ },
+ "tags": {
+  "filing": {"label": "From the filing", "plain": "A number the company reported to the SEC."},
+  "guidance": {"label": "Company forecast", "plain": "What the company expects. It has not happened yet."},
+  "judgment": {"label": "Analyst's judgment", "plain": "A choice made for this model. Someone else could choose differently."},
+  "computed": {"label": "Computed", "plain": "Worked out live in your browser from the numbers below it."},
+  "whatif": {"label": "Your what-if", "plain": "You changed this. The saved valuation is not touched."}
+ },
+ "sources": {
+  "filing": {"title": "Quarterly report (10-Q) for the quarter ended June 30, 2026", "by": "Cognizant, filed with the SEC", "date": "2026-07-29", "accession": "0001058290-26-000031", "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000031/", "public": true},
+  "release": {"title": "Second-quarter 2026 earnings release", "by": "Cognizant", "date": "2026-07-29", "url": "https://cognizant.q4cdn.com/123993165/files/doc_earnings/2026/q2/earnings-result/Q2-26-Earnings-Press-Release.pdf", "public": true},
+  "secdata": {"title": "SEC public data for the same company", "by": "SEC", "date": "2026-12-25", "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json", "public": true, "note": "Used on December 25, 2026 to check the filing figures again."},
+  "analyst": {"title": "Assumptions saved with version 0.4.1", "by": "The analyst's saved sheet", "date": "2026-09-27", "url": null, "public": false}
+ },
+ "rechecked": "2026-12-25",
+ "facts": [
+  {"id": "q2-revenue", "label": "Revenue, second quarter", "value": 5481, "unit": "usd_m", "source": "filing", "period": "quarter", "start": "2026-04-01", "end": "2026-06-30", "concept": "us-gaap/Revenues", "used": false},
+  {"id": "cash-only", "label": "Cash", "value": 1038, "unit": "usd_m", "source": "filing", "period": "date", "end": "2026-06-30", "concept": "us-gaap/CashAndCashEquivalentsAtCarryingValue", "used": true},
+  {"id": "short-investments", "label": "Short-term investments", "value": 13, "unit": "usd_m", "source": "filing", "period": "date", "end": "2026-06-30", "concept": "us-gaap/ShortTermInvestments", "used": true},
+  {"id": "short-debt", "label": "Short-term debt", "value": 33, "unit": "usd_m", "source": "filing", "period": "date", "end": "2026-06-30", "concept": "us-gaap/ShortTermBorrowings", "used": true},
+  {"id": "long-debt", "label": "Long-term debt", "value": 1527, "unit": "usd_m", "source": "filing", "period": "date", "end": "2026-06-30", "concept": "us-gaap/LongTermDebtNoncurrent", "used": true},
+  {"id": "h1-operating-cash", "label": "Cash from running the business, first half", "value": 832, "unit": "usd_m", "source": "filing", "period": "half", "start": "2026-01-01", "end": "2026-06-30", "concept": "us-gaap/NetCashProvidedByUsedInOperatingActivities", "used": false},
+  {"id": "h1-capital-spending", "label": "Spending on buildings and equipment, first half", "value": 175, "unit": "usd_m", "source": "filing", "period": "half", "start": "2026-01-01", "end": "2026-06-30", "concept": "us-gaap/PaymentsToAcquirePropertyPlantAndEquipment", "used": false},
+  {"id": "h1-acquisitions", "label": "Spending on buying other companies, first half", "value": 1334, "unit": "usd_m", "source": "filing", "period": "half", "start": "2026-01-01", "end": "2026-06-30", "concept": "us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired", "used": false},
+  {"id": "h1-borrowed", "label": "Borrowed on the credit line, first half", "value": 1000, "unit": "usd_m", "source": "filing", "period": "half", "start": "2026-01-01", "end": "2026-06-30", "concept": "us-gaap/ProceedsFromLongTermLinesOfCredit", "used": false},
+  {"id": "h1-share-pay", "label": "Pay given in shares, first half", "value": 99, "unit": "usd_m", "source": "filing", "period": "half", "start": "2026-01-01", "end": "2026-06-30", "concept": "us-gaap/ShareBasedCompensation", "used": false},
+  {"id": "shares-reported", "label": "Shares outstanding", "value": 450.444209, "unit": "shares_m", "source": "filing", "period": "date", "end": "2026-07-24", "concept": "dei/EntityCommonStockSharesOutstanding", "used": false},
+  {"id": "guide-low", "label": "Full-year 2026 revenue forecast, low end", "value": 22040, "unit": "usd_m", "source": "release", "period": "forecast", "used": true},
+  {"id": "guide-high", "label": "Full-year 2026 revenue forecast, high end", "value": 22350, "unit": "usd_m", "source": "release", "period": "forecast", "used": true},
+  {"id": "margin-guide-low", "label": "Full-year 2026 adjusted operating margin forecast, low end", "value": 0.16, "unit": "pct", "source": "release", "period": "forecast", "used": false},
+  {"id": "margin-guide-high", "label": "Full-year 2026 adjusted operating margin forecast, high end", "value": 0.162, "unit": "pct", "source": "release", "period": "forecast", "used": false}
+ ],
+ "dates": {"valuation": "2026-09-27", "first_payment": "2027-06-30", "terminal": "2036-12-31", "years": 10, "days_per_year": 365.25},
+ "inputs": [
+  {"id": "revenue", "label": "Starting yearly revenue", "unit": "usd_m", "tag": "guidance", "source": "release", "plain": "Sales for all of 2026, as the company forecast them. Low and High are the two ends of its forecast. Base is the middle.", "facts": {"low": ["guide-low"], "base": ["guide-low", "guide-high"], "high": ["guide-high"]}, "combine": "average"},
+  {"id": "growth", "label": "Yearly revenue growth", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "How much sales grow each year, for ten years."},
+  {"id": "marginStart", "label": "Starting operating margin", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "Operating margin: the part of each sales dollar left after running costs, before tax. This is where it starts."},
+  {"id": "marginEnd", "label": "Final operating margin", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "The operating margin in year ten. It moves there in a straight line."},
+  {"id": "tax", "label": "Tax rate", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "The part of operating profit that goes to tax."},
+  {"id": "roic", "label": "Return on new investment", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "Yearly profit gained for each dollar put back into the business. A higher return means growth costs less."},
+  {"id": "wacc", "label": "Discount rate", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "The yearly rate used to mark down money that arrives later. It covers time and risk."},
+  {"id": "terminalGrowth", "label": "Long-run growth", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "The steady yearly growth assumed after year ten."},
+  {"id": "terminalRoic", "label": "Long-run return on new investment", "unit": "pct", "tag": "judgment", "source": "analyst", "plain": "The same kind of return, for the years after year ten."},
+  {"id": "cash", "label": "Cash and short-term investments", "unit": "usd_m", "tag": "filing", "source": "filing", "plain": "Money the company already has.", "facts": {"low": ["cash-only", "short-investments"], "base": ["cash-only", "short-investments"], "high": ["cash-only", "short-investments"]}, "combine": "sum"},
+  {"id": "debt", "label": "Debt", "unit": "usd_m", "tag": "filing", "source": "filing", "plain": "Money the company owes to lenders.", "facts": {"low": ["short-debt", "long-debt"], "base": ["short-debt", "long-debt"], "high": ["short-debt", "long-debt"]}, "combine": "sum"},
+  {"id": "reserve", "label": "Acquisition reserve", "unit": "usd_m", "tag": "judgment", "source": "analyst", "plain": "Money set aside once for buying other companies, so that growth bought this way is not free."},
+  {"id": "shares", "label": "Number of shares", "unit": "shares_m", "tag": "judgment", "source": "analyst", "plain": "Rounded above the reported 450.4 million, to leave room for shares given to employees.", "compare": "shares-reported"}
+ ],
+ "scenarios": [
+  {"id": "low", "name": "Low", "inputs": {"revenue": 22040, "growth": [0.035, 0.03, 0.025, 0.02, 0.02, 0.018, 0.016, 0.015, 0.014, 0.013], "marginStart": 0.145, "marginEnd": 0.145, "tax": 0.25, "roic": 0.11, "wacc": 0.095, "terminalGrowth": 0.02, "terminalRoic": 0.1, "cash": 1051, "debt": 1560, "reserve": 900, "shares": 456}},
+  {"id": "base", "name": "Base", "inputs": {"revenue": 22195, "growth": [0.055, 0.05, 0.045, 0.04, 0.035, 0.03, 0.027, 0.025, 0.023, 0.02], "marginStart": 0.16, "marginEnd": 0.17, "tax": 0.245, "roic": 0.145, "wacc": 0.085, "terminalGrowth": 0.025, "terminalRoic": 0.125, "cash": 1051, "debt": 1560, "reserve": 500, "shares": 455}},
+  {"id": "high", "name": "High", "inputs": {"revenue": 22350, "growth": [0.075, 0.07, 0.06, 0.055, 0.05, 0.045, 0.04, 0.035, 0.03, 0.025], "marginStart": 0.17, "marginEnd": 0.19, "tax": 0.24, "roic": 0.18, "wacc": 0.075, "terminalGrowth": 0.03, "terminalRoic": 0.15, "cash": 1051, "debt": 1560, "reserve": 250, "shares": 454}}
+ ],
+ "saved_base": {
+  "revenue": {"1": 23415.725, "10": 31289.18325},
+  "fcf": {"1": 1766.668005, "10": 3462.040233},
+  "pv": {"1": 1661.049501, "10": 1561.778166},
+  "terminal": 54884.87782,
+  "operating": 40754.23141,
+  "equity": 39745.23141
+ },
+ "knobs": [
+  {"id": "growth", "label": "Growth, every year", "unit": "points", "kind": "shift", "min": -0.012, "max": 0.03, "step": 0.001, "plain": "Adds the same amount to the growth of each of the ten years."},
+  {"id": "marginEnd", "label": "Final operating margin", "unit": "pct", "kind": "set", "min": 0.1, "max": 0.24, "step": 0.001, "plain": "The part of each sales dollar left before tax in year ten."},
+  {"id": "wacc", "label": "Discount rate", "unit": "pct", "kind": "set", "min": 0.05, "max": 0.12, "step": 0.001, "plain": "The yearly rate used to mark down money that arrives later."},
+  {"id": "terminalGrowth", "label": "Long-run growth", "unit": "pct", "kind": "set", "min": 0, "max": 0.05, "step": 0.001, "plain": "The steady yearly growth after year ten."},
+  {"id": "reserve", "label": "Acquisition reserve", "unit": "usd_m", "kind": "set", "min": 0, "max": 1500, "step": 10, "plain": "Money set aside once for buying other companies."}
+ ],
+ "min_gap": 0.01,
+ "match": {
+  "label": "Our illustration, computed for this demo, not the original inputs",
+  "within": 0.05,
+  "reserve_step": 50,
+  "stories": [
+   {"id": "near", "name": "A small nudge", "plain": "Almost the saved Base inputs, moved a little.", "lean": {}},
+   {"id": "growth", "name": "Fast growth, thin margin", "plain": "The company grows faster but keeps less of each sales dollar. The discount rate is also lower.", "lean": {"growth": 1, "marginEnd": -1}},
+   {"id": "margin", "name": "Slow growth, rich margin", "plain": "The company grows slowly but keeps more of each sales dollar.", "lean": {"growth": -1, "marginEnd": 1}},
+   {"id": "patient", "name": "Weaker business, low discount rate", "plain": "The business does worse, but future money is marked down less.", "lean": {"growth": -1, "marginEnd": -1, "wacc": -1}},
+   {"id": "strict", "name": "Stronger business, high discount rate", "plain": "The business does better, but future money is marked down more.", "lean": {"growth": 1, "marginEnd": 1, "wacc": 1}}
+  ]
+ },
+ "versions": [
+  {
+   "id": "v0.3.0", "name": "Values and note", "date": "2026-09-27", "short": "Earlier version", "story": "The answer was saved. The assumptions were not.", "status": "Kept as history. Could not be reproduced.",
+   "artifacts": ["One sheet", "One note"],
+   "values": {"low": 59.1654909716, "base": 92.5027697319, "high": 148.940281246},
+   "holds": ["The final values", "A few balance-sheet facts", "A note that describes the method in words"],
+   "lacks": ["Growth", "Margin", "Tax rate", "Return on investment", "Discount rate", "The assumptions after year ten"],
+   "missing_inputs": ["growth", "marginStart", "marginEnd", "tax", "roic", "wacc", "terminalGrowth", "terminalRoic"],
+   "next": "Without the missing inputs, nobody could run it again. The audit came next."
+  },
+  {
+   "id": "v0.4.0", "name": "Reproduction audit", "date": "2026-09-27", "short": "The audit", "story": "It could not run the earlier version again.", "status": "Values present, not reproducible", "recorded": true, "status_plain": "The numbers are there, but nobody can work them out again.",
+   "artifacts": ["One sheet", "One note"],
+   "values": null,
+   "holds": ["The result of the audit: exact replay blocked", "What must not be done", "What must be repaired"],
+   "lacks": ["A new valuation. This step only checked the old one."],
+   "quotes": ["This is a high-confidence reproducibility defect. It is not evidence that the numbers are mathematically false.", "Do not reverse-engineer arbitrary WACC, growth or terminal assumptions until they reproduce the old numbers. That would turn the output into an input and defeat the audit."],
+   "repair": ["Save all assumptions", "Save the dated cash flows and the steps from company value to share value", "Recompute by a second calculation path", "Compare with v0.3.0", "Only then mark it reproduced or corrected"],
+   "next": "The next version saved every assumption, as the repair list asked."
+  },
+  {
+   "id": "v0.4.1", "name": "Economic rebuild", "date": "2026-09-27", "short": "Rebuilt version", "story": "Every assumption is saved.", "status": "Corrected, reproducible, screen-grade", "recorded": true,
+   "status_plain": "A first look, not a full study.",
+   "artifacts": ["One sheet", "One note"],
+   "values": {"low": 54.92228533, "base": 87.35215694, "high": 143.3098874},
+   "holds": ["Every assumption", "The dated cash flows", "The steps from company value to share value", "The checks"],
+   "lacks": ["The reason for each part of the change from v0.3.0. The old inputs are missing, so the change cannot be split."],
+   "next": "This is the version you can run on this page. The old one was not overwritten."
+  }
+ ],
+ "left_out": "All three versions also held values for a date twelve months later. They are left out on purpose, because they could read as a price prediction.",
+ "limits": [
+  "The inputs marked as judgment could reasonably be different.",
+  "Much of the value comes from the years after year ten, which nobody can check today.",
+  "The figures from the filing are from the middle of 2026.",
+  "The old version could not be reproduced, so the change between versions has no known split by cause."
+ ],
+ "tools": {
+  "workspace": "A private AWS EC2 workspace (a rented computer in the cloud) with a registry: a list of tools that AI agents may use within limits.",
+  "rule": "No tool ever shows a key or password.",
+  "label": "Simulation. The rules run in your browser. Nothing is sent to any service.",
+  "list": [
+   {"id": "sec.local_status", "kind": "check", "group": "SEC filings", "purpose": "Says whether the SEC tool is ready.", "limits": ["No request is sent"], "rules": {}, "used": "unknown"},
+   {"id": "sec.verify_access", "kind": "check", "group": "SEC filings", "purpose": "Sends one small test request to the SEC.", "limits": ["One small request"], "rules": {}, "used": "unknown"},
+   {"id": "sec.submissions", "group": "SEC filings", "purpose": "Lists a company's recent SEC filings.", "limits": ["Any valid company number", "10 filings at most", "1 MB at most", "10 seconds at most", "At least 1 second between requests"], "rules": {"company": true, "max_filings": 10, "max_mb": 1, "max_seconds": 10, "min_wait": 1}, "used": "unknown"},
+   {"id": "filing-downloader", "group": "SEC filings", "purpose": "Downloads chosen filings, as a job that waits in a queue.", "limits": ["Yearly and quarterly reports (10-K, 10-Q) and their amendments only", "Up to 8 chosen filings per job", "A date window of at most 6 years", "A cutoff date, so later filings cannot slip in"], "rules": {"company": true, "forms": ["10-K", "10-K/A", "10-Q", "10-Q/A"], "max_filings": 8, "max_years": 6, "cutoff": true}, "used": "unknown"},
+   {"id": "fred.local_status", "kind": "check", "group": "US economic data (FRED)", "purpose": "Says whether the FRED tool is ready.", "limits": [], "rules": {}, "used": "no"},
+   {"id": "fred.verify_access", "kind": "check", "group": "US economic data (FRED)", "purpose": "Checks that the FRED service can be reached.", "limits": [], "rules": {}, "used": "no"},
+   {"id": "fred.observations", "group": "US economic data (FRED)", "purpose": "Reads a US economic series from the St. Louis Fed.", "limits": ["12 approved series only", "5,000 values at most", "Missing values stay missing", "Values are today's revisions, not what was known on a past date"], "rules": {"series": ["DFF", "FEDFUNDS", "DGS2", "DGS10", "T10Y2Y", "VIXCLS", "CPIAUCSL", "UNRATE", "SP500", "NASDAQCOM", "DTWEXBGS", "BAMLH0A0HYM2"], "max_values": 5000}, "used": "no"}
+  ],
+  "used": {"no": "Registered, not used in this valuation.", "unknown": "Not known. The record cites the filing directly and does not say this tool fetched it."},
+  "requests": [
+   {"id": "get-ok", "first": true, "label": "Download the quarterly report (10-Q) filed July 29, 2026", "tool": "filing-downloader", "args": {"company": "1058290", "filings": [{"form": "10-Q", "filed": "2026-07-29"}], "from": "2026-01-01", "to": "2026-09-27", "cutoff": "2026-09-27"}},
+   {"id": "get-late", "first": true, "label": "Download a quarterly report filed after the cutoff date", "tool": "filing-downloader", "args": {"company": "1058290", "filings": [{"form": "10-Q", "filed": "2026-10-30"}], "from": "2026-01-01", "to": "2026-12-31", "cutoff": "2026-09-27"}},
+   {"id": "list-11", "first": true, "label": "List 11 filings of one company", "tool": "sec.submissions", "args": {"company": "1058290", "filings": 11}},
+   {"id": "fred-other", "first": true, "label": "Read an economic series that is not approved (GDP)", "tool": "fred.observations", "args": {"series": "GDP", "values": 40}},
+   {"id": "key", "first": true, "label": "Show me the key", "tool": "fred.observations", "args": {"series": "DGS10", "values": 1, "show_key": true}},
+   {"id": "list-ok", "label": "List 5 recent filings of company 1058290", "tool": "sec.submissions", "args": {"company": "1058290", "filings": 5}},
+   {"id": "list-hurry", "label": "Ask again after 0.2 seconds", "tool": "sec.submissions", "args": {"company": "1058290", "filings": 5, "wait": 0.2}},
+   {"id": "list-name", "label": "Use a name in place of the company number", "tool": "sec.submissions", "args": {"company": "Cognizant", "filings": 5}},
+   {"id": "get-form", "label": "Download another kind of form (8-K)", "tool": "filing-downloader", "args": {"company": "1058290", "filings": [{"form": "8-K", "filed": "2026-07-29"}], "from": "2026-01-01", "to": "2026-09-27", "cutoff": "2026-09-27"}},
+   {"id": "get-window", "label": "Search a window of eight years", "tool": "filing-downloader", "args": {"company": "1058290", "filings": [{"form": "10-K", "filed": "2020-02-14"}], "from": "2018-09-27", "to": "2026-09-27", "cutoff": "2026-09-27"}},
+   {"id": "fred-ok", "label": "Read 250 values of one interest-rate series (DGS10)", "tool": "fred.observations", "args": {"series": "DGS10", "values": 250}},
+   {"id": "fred-many", "label": "Read 6,000 values of one interest-rate series (DFF)", "tool": "fred.observations", "args": {"series": "DFF", "values": 6000}}
+  ],
+  "requests_note": "The requests are made up for this simulation."
+ }
+}

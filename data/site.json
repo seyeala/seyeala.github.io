@@ -318,6 +318,12 @@
       "url": "ai-demo.html#race/",
       "text": "Three ways for AI agents to answer the same question: one agent alone, a team with a reviewer, and a team with a check made of code. See where each one may have stopped reading, then make the agents slip yourself.",
       "note": "A replay, not live AI. The answers and scores come from recorded runs of one model on made-up data. The steps are reconstructed."
+    },
+    {
+      "title": "Follow the Number: from a filing to a checked report",
+      "url": "ai-demo.html#number/",
+      "text": "Take one valuation result apart, step by step, back to public filings, a company forecast and an analyst’s judgment. Change the assumptions and see why an answer whose assumptions were not saved cannot be checked.",
+      "note": "Demo only. Not financial advice. The example company is Cognizant; no relation is implied. Not a recommendation to buy, sell or hold. A research demonstration as of September 27, 2026. It is not updated."
     }
   ],
   "news": [

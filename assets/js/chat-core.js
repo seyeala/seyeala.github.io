@@ -85,7 +85,7 @@
   function safeUrl(url) {
     var u = String(url == null ? '' : url).trim();
     if (/^(https?:\/\/|mailto:|tel:)/i.test(u)) return u;
-    if (/^[a-z0-9][a-z0-9._\-\/]*(\?[^\s<>"']*)?(#[\w\-]*)?$/i.test(u) && u.indexOf('//') === -1) return u;
+    if (/^[a-z0-9][a-z0-9._\-\/]*(\?[^\s<>"']*)?(#[\w\-\/]*)?$/i.test(u) && u.indexOf('//') === -1) return u;
     return '#';
   }
 
@@ -658,10 +658,12 @@
 
     {
       name: 'demos',
-      description: 'Interactive demonstrations on this site, on the AI Demo page: GAP-LRD (research gap finder) and Agent Race (three ways for AI agents to work).',
-      parameters: { type: 'object', properties: {}, additionalProperties: false },
+      description: 'Interactive demonstrations on this site, on the AI Demo page: GAP-LRD (research gap finder), Agent Race (three ways for AI agents to work) and Follow the Number (one valuation result traced to its sources; demo only, not financial advice).',
+      parameters: { type: 'object', properties: { topic: { type: 'string', description: 'A word from the question; demos that mention it come first.' } }, additionalProperties: false },
       run: function (args, data) {
-        var items = data.site.demos || [];
+        var topic = String(args.topic || '').toLowerCase(), all = data.site.demos || [];
+        function about(x) { return !!topic && (x.title + ' ' + x.text + ' ' + x.note).toLowerCase().indexOf(topic) !== -1; }
+        var items = all.filter(about).concat(all.filter(function (x) { return !about(x); }));
         return { total: items.length, demos: items };
       }
     }
@@ -764,7 +766,7 @@
     greeting: /^(hi|hello|hey|howdy|good (morning|afternoon|evening)|greetings)( there)?$/,
     thanks: /^((ok|okay|great|many|perfect|awesome|cool|nice|got it) )*(thanks|thank you|thx|cheers)( (so much|very much|a lot|a bunch|a ton|again))?$/,
     help: /^(help|what can you do|what can i ask|what do you do|what are you|who are you|how does this work|what can you help( me)? with|examples?)$/,
-    demo: /\b(demos?|demonstrations?|gap lrd|gap explorer|gap finder|research gaps?|agents? race|(single|pro) (or|and|vs|versus) (pro|ultra)|ultra mode)\b/,
+    demo: /\b(demos?|demonstrations?|gap lrd|gap explorer|gap finder|research gaps?|agents? race|(single|pro) (or|and|vs|versus) (pro|ultra)|ultra mode|follow the number|valuations?|cognizant)\b/,
     pubs: /\b(publications?|papers?|articles?|journals?|published|publish(es)?|wrote|written|authored|preprints?|thesis|theses|dissertations?|proceedings|book chapters?|doi)\b/,
     repos: /\b(github|repos?|repositor(y|ies)|codes?|software|open source|source code|notebooks?)\b/,
     reposStrong: /\b(github|repos?|repositor(y|ies)|codes?|open source|source code|notebooks?)\b/,
@@ -850,7 +852,8 @@
     if (RE.help.test(plain)) return { kind: 'help', calls: [], corrected: null };
     /* before spelling correction: "demo" is a page of this site */
     if (RE.demo.test(plain) && !RE.pubs.test(plain) && !RE.reposStrong.test(plain) && (data.site.demos || []).length) {
-      return { kind: 'tools', calls: [{ name: 'demos', args: {} }], corrected: null };
+      var topic = /\b(cognizant|valuation|follow the number)/.exec(plain);
+      return { kind: 'tools', calls: [{ name: 'demos', args: topic ? { topic: topic[1] } : {} }], corrected: null };
     }
 
     var fixed = correctTokens(raw, data.vocabulary);
