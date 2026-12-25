@@ -2,19 +2,19 @@
    Follow the Number (ai-demo.html). The frame, buttons and text parts are
    those of gap-explorer.css (gx-). This file adds the stations, the
    breakdown, the model, the woven lines and the report with its print style.
-   Company numbers are blue (filled: reported, dashed: forecast), judgment is
-   ochre, a visitor's change is crimson. Icon and words always say it too.
+   Company numbers are purple (filled: reported, dashed: forecast), judgment is
+   ochre, a visitor's change is deep blue. Icon and words always say it too.
    ========================================================================== */
 .fn {
-  --fn-co: #1f5fae; --fn-co-soft: #eaf1fa;
+  --fn-co: #6d3a9c; --fn-co-soft: #f5eefb;
   --fn-ju: #8f5600; --fn-ju-soft: #fbf1e0;
   --fn-good: #1a7043; --fn-good-soft: #e8f4ed;
   --fn-bad: #a8480a; --fn-bad-soft: #fcefe3;
-  --fn-pale: #e3bccb;
+  --fn-pale: #b9cbe6;
   --fn-line: #a49c92;
 }
-:root[data-theme="dark"] .fn { --fn-co: #8fbcf5; --fn-co-soft: #18263a; --fn-ju: #efb765; --fn-ju-soft: #322611; --fn-good: #74d3a0; --fn-good-soft: #14291f; --fn-bad: #ffa766; --fn-bad-soft: #35230f; --fn-pale: #5d3345; --fn-line: #77727e; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .fn { --fn-co: #8fbcf5; --fn-co-soft: #18263a; --fn-ju: #efb765; --fn-ju-soft: #322611; --fn-good: #74d3a0; --fn-good-soft: #14291f; --fn-bad: #ffa766; --fn-bad-soft: #35230f; --fn-pale: #5d3345; --fn-line: #77727e; } }
+:root[data-theme="dark"] .fn { --fn-co: #cfaef3; --fn-co-soft: #281d36; --fn-ju: #efb765; --fn-ju-soft: #322611; --fn-good: #74d3a0; --fn-good-soft: #14291f; --fn-bad: #ffa766; --fn-bad-soft: #35230f; --fn-pale: #33496c; --fn-line: #77727e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .fn { --fn-co: #cfaef3; --fn-co-soft: #281d36; --fn-ju: #efb765; --fn-ju-soft: #322611; --fn-good: #74d3a0; --fn-good-soft: #14291f; --fn-bad: #ffa766; --fn-bad-soft: #35230f; --fn-pale: #33496c; --fn-line: #77727e; } }
 
 /* the pane grows with the page: no inner scroll area */
 .gx.fn.is-ready { display: block; height: auto; max-height: none; overflow: visible; }
@@ -631,7 +631,7 @@ a.fn-level__sum:hover b { color: var(--accent); }
 @page fn-report { margin: 1cm; }
 /* ---- Print: the report alone, on one page --------------------------------------------------------- */
 @media print {
-  :root .gx.fn, :root[data-theme="dark"] .gx.fn { --surface-raised: #fff; --surface: #fff; --fn-co: #1f5fae; --fn-co-soft: #fff; --fn-ju: #7a4a00; --fn-ju-soft: #fff; --fn-good: #1a7043; --fn-good-soft: #fff; --fn-bad: #a8480a; --fn-pale: #ddd; --fn-line: #888; --accent-solid: #444; --accent-soft: #fff; }
+  :root .gx.fn, :root[data-theme="dark"] .gx.fn { --surface-raised: #fff; --surface: #fff; --fn-co: #6d3a9c; --fn-co-soft: #fff; --fn-ju: #7a4a00; --fn-ju-soft: #fff; --fn-good: #1a7043; --fn-good-soft: #fff; --fn-bad: #a8480a; --fn-pale: #ddd; --fn-line: #888; --accent-solid: #444; --accent-soft: #fff; }
   .fn .fn-view, .fn .fn-view * { animation: none !important; }
   .fn-next, .fn-tour, .fn-reportbar, .fn-game .gx-actions, .fn-toolbar > :not(.fn-warn) { display: none !important; }
   .fn .fn-toolbar { position: static; display: flex !important; }

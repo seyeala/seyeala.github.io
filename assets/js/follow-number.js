@@ -327,7 +327,7 @@
     inputs: function (d, s) {
       var count = {}, w = E.run(d, s.s, s.changes);
       d.inputs.forEach(function (i) { count[i.tag] = (count[i.tag] || 0) + 1; });
-      return { title: 'Inputs', nodes: [head('Station 3 · Inputs', count.judgment + ' of ' + d.inputs.length + ' inputs are somebody’s judgment', 'That is normal. It is also why every one of them must be saved. Select a value to see where it goes.'),
+      return { title: 'Inputs', nodes: [head('Station 3 · Inputs', count.judgment + ' of ' + d.inputs.length + ' inputs are the AI’s judgment', 'That is normal. It is also why every one of them must be saved. Select a value to see where it goes.'),
         h('div.fn-share', { 'aria-hidden': 'true', 'data-tour': '' }, ['filing', 'guidance', 'judgment'].map(function (t) { return h('div.is-' + t, { style: 'flex-grow:' + count[t] }, h('span', d.inputs.filter(function (i) { return i.tag === t; }).map(function () { return h('i', icon(t)); }))); })),
         changed(d, s),
         h('div.fn-inputs', ['filing', 'guidance', 'judgment'].map(function (t) {

@@ -134,7 +134,7 @@ If you render HTML with JavaScript (publication lists, repo cards), call `Site.h
 | `--surface`, `--surface-raised` | card / input background |
 | `--text`, `--text-muted` | body text, secondary text |
 | `--border`, `--border-strong` | hairlines, input/chip borders |
-| `--accent`, `--accent-hover` | NMSU crimson for links, eyebrows, active states (text-safe in both themes) |
+| `--accent`, `--accent-hover` | Deep blue for links, eyebrows, active states (text-safe in both themes) |
 | `--accent-solid`, `--accent-solid-hover`, `--on-accent` | filled buttons / active chips and their text colour |
 | `--accent-soft`, `--accent-border` | tinted accent background and its border |
 | `--shadow-sm`, `--shadow-md` | card shadow, hover shadow |
@@ -266,7 +266,7 @@ Utilities: `.lead` (intro paragraph), `.eyebrow` (small uppercase accent label),
 Variants:
 
 - `card card--link` — the whole card is clickable. Put `class="card__link"` on the `<a>` inside `.card__title`. Other links in `.card__footer` / `.card__text` stay independently clickable.
-- `card card--accent` — crimson-tinted card for one highlighted item per group.
+- `card card--accent` — blue-tinted card for one highlighted item per group.
 - `card card--flat` — no background or shadow.
 - Image on top:
 
