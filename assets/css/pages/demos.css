@@ -20,6 +20,9 @@ html:not(.js-gx) .demo-top__lead, html:not(.js-gx) .demo-icons, html:not(.js-gx)
 .demo-empty p { display: grid; place-items: center; min-height: 14rem; margin: 0; border: 2px dashed var(--border-strong); border-radius: 14px; color: var(--text-muted); }
 .demo-is-open .demo-empty { display: none; }
 .js-gx .demo-panel:not(.is-open) { display: none; }
+/* a demo whose script did not arrive shows its saved summary; the others are not affected */
+.js-gx .demo-panel.is-static .gx-static { display: block; }
+.demo-panel:not(.is-static) .demo-panel__broken { display: none; }
 .demo-panel__lead { margin: 0 0 0.9rem; color: var(--text-muted); }
 .demo-panel__lead b { color: var(--text); }
 @media (max-width: 67.99rem) { .demo-panel__lead { padding-inline: calc(var(--gutter) - 0.5rem); } }

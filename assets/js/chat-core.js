@@ -658,7 +658,7 @@
 
     {
       name: 'demos',
-      description: 'Interactive demonstrations on this site, such as the AI Demo page.',
+      description: 'Interactive demonstrations on this site, on the AI Demo page: GAP-LRD (research gap finder) and Agent Race (three ways for AI agents to work).',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
       run: function (args, data) {
         var items = data.site.demos || [];
@@ -764,7 +764,7 @@
     greeting: /^(hi|hello|hey|howdy|good (morning|afternoon|evening)|greetings)( there)?$/,
     thanks: /^((ok|okay|great|many|perfect|awesome|cool|nice|got it) )*(thanks|thank you|thx|cheers)( (so much|very much|a lot|a bunch|a ton|again))?$/,
     help: /^(help|what can you do|what can i ask|what do you do|what are you|who are you|how does this work|what can you help( me)? with|examples?)$/,
-    demo: /\b(demos?|demonstrations?|gap lrd|gap explorer|gap finder|research gaps?)\b/,
+    demo: /\b(demos?|demonstrations?|gap lrd|gap explorer|gap finder|research gaps?|agents? race|(single|pro) (or|and|vs|versus) (pro|ultra)|ultra mode)\b/,
     pubs: /\b(publications?|papers?|articles?|journals?|published|publish(es)?|wrote|written|authored|preprints?|thesis|theses|dissertations?|proceedings|book chapters?|doi)\b/,
     repos: /\b(github|repos?|repositor(y|ies)|codes?|software|open source|source code|notebooks?)\b/,
     reposStrong: /\b(github|repos?|repositor(y|ies)|codes?|open source|source code|notebooks?)\b/,
@@ -1061,7 +1061,7 @@
   var FORMATTERS = {
     demos: function (r) {
       if (!r.demos.length) return '<p>There is no demo on the site yet.</p>';
-      return '<p>There is an interactive AI demo on this site:</p><ul class="sc-list">' + r.demos.map(function (x) {
+      return '<p>' + (r.demos.length === 1 ? 'There is an interactive AI demo' : 'There are ' + r.demos.length + ' interactive AI demos') + ' on this site:</p><ul class="sc-list">' + r.demos.map(function (x) {
         return '<li class="sc-item">' + link(x.url, x.title, 'sc-item__title') + '<span class="sc-item__text">' + esc(x.text) + '</span>' +
           '<span class="sc-item__meta">' + esc(x.note) + '</span></li>';
       }).join('') + '</ul><p>' + link(PAGES.demo, 'Open the AI Demo', 'sc-more') + '</p>';

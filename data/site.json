@@ -312,6 +312,12 @@
       "url": "ai-demo.html",
       "text": "Four AI agents search the literature, check each other and grade research gaps. Explore one recorded project, on whether AI-designed resonators still work once they are fabricated, from its grades down to the quotes and papers.",
       "note": "A recorded snapshot, not live AI. The grades come from AI agents, not from independent human review."
+    },
+    {
+      "title": "Agent Race: Single, Pro or Ultra?",
+      "url": "ai-demo.html#race/",
+      "text": "Three ways for AI agents to answer the same question: one agent alone, a team with a reviewer, and a team with a check made of code. See where each one may have stopped reading, then make the agents slip yourself.",
+      "note": "A replay, not live AI. The answers and scores come from recorded runs of one model on made-up data. The steps are reconstructed."
     }
   ],
   "news": [

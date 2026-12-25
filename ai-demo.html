@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Demo — Seyedhamidreza Alaie</title>
-  <meta name="description" content="AI demos from Dr. Alaie’s research. First demo: GAP-LRD, a system of AI agents that look for research gaps, check each other and grade the result.">
+  <meta name="description" content="Two AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions.">
   <link rel="canonical" href="https://seyeala.github.io/ai-demo.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seyedhamidreza Alaie">
   <meta property="og:title" content="AI Demo — Seyedhamidreza Alaie">
-  <meta property="og:description" content="AI demos from Dr. Alaie’s research. First demo: GAP-LRD, a system of AI agents that look for research gaps, check each other and grade the result.">
+  <meta property="og:description" content="Two AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions.">
   <meta property="og:url" content="https://seyeala.github.io/ai-demo.html">
   <meta property="og:image" content="https://seyeala.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Seyedhamidreza Alaie, Assistant Professor, Mechanical &amp; Aerospace Engineering, New Mexico State University">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Demo — Seyedhamidreza Alaie">
-  <meta name="twitter:description" content="AI demos from Dr. Alaie’s research. First demo: GAP-LRD, a system of AI agents that look for research gaps, check each other and grade the result.">
+  <meta name="twitter:description" content="Two AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions.">
   <meta name="twitter:image" content="https://seyeala.github.io/assets/img/og.png">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
@@ -25,13 +25,16 @@
     (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#121114':'#ffffff');}}catch(e){}})();
   </script>
   <!-- With scripts a demo opens from its icon; if a script does not arrive, the static summary is shown instead. -->
-  <script>document.documentElement.classList.add('js-gx');document.addEventListener('DOMContentLoaded',function(){if(!window.GapExplorer||!window.Demos){document.documentElement.classList.remove('js-gx');}});</script>
+  <script>document.documentElement.classList.add('js-gx');document.addEventListener('DOMContentLoaded',function(){if(!window.Demos){document.documentElement.classList.remove('js-gx');}document.querySelectorAll('.demo-panel').forEach(function(p){if(!window[p.getAttribute('data-app')]){p.classList.add('is-static');}});});</script>
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/pages/demos.css">
   <link rel="stylesheet" href="assets/css/pages/gap-explorer.css">
+  <link rel="stylesheet" href="assets/css/pages/agent-race.css">
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/demos.js" defer></script>
   <script src="assets/js/gap-explorer.js" defer></script>
+  <script src="assets/js/agent-race-engine.js" defer></script>
+  <script src="assets/js/agent-race.js" defer></script>
 </head>
 <body data-no-chat>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,16 +69,24 @@
               <span class="demo-icon__sub">Research gap finder</span>
             </button>
           </li>
+          <li>
+            <button class="demo-icon" type="button" data-demo="demo-agent-race" aria-expanded="false" aria-controls="demo-agent-race">
+              <span class="demo-icon__tile" aria-hidden="true"><svg viewBox="5 4 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14h13M9 24h9M9 34h22"/><circle cx="25" cy="14" r="2.600"/><circle cx="21" cy="24" r="2.600"/><circle cx="34" cy="34" r="2.600"/><path d="M41 8v32" stroke-dasharray="3 5"/></svg></span>
+              <span class="demo-icon__name">Agent Race</span>
+              <span class="demo-icon__sub">Single, Pro or Ultra?</span>
+            </button>
+          </li>
         </ul>
       </div>
     </section>
 
     <div class="container gx-wide demo-empty" aria-hidden="true"><p>The demo opens here.</p></div>
 
-    <section class="container gx-wide gx-stage demo-panel" id="demo-gap-lrd" aria-label="GAP-LRD demo" data-hash="#/">
+    <section class="container gx-wide gx-stage demo-panel" id="demo-gap-lrd" aria-label="GAP-LRD demo" data-hash="#/" data-app="GapExplorer">
       <p class="demo-panel__lead"><b>GAP-LRD</b> is a system of separate AI agents that look for research gaps, check each other and grade the result. This is one recorded project. Open any grade to see the reason, the evidence and the paper.</p>
       <div class="gx" id="gap-explorer" data-src="data/gap-explorer.json">
         <div class="gx-static" id="gx-static">
+          <p class="gx-note demo-panel__broken">The interactive part did not load. Reload the page to try again. This is the saved summary.</p>
           <noscript><p class="gx-note">The interactive explorer needs JavaScript. This is the summary of the recorded project.</p></noscript>
 <!-- STATIC:explorer-home -->
 <p class="gx-eyebrow">The research question</p>
@@ -93,6 +104,27 @@
 <h3>Limits of this record</h3>
 <ul class="gx-list"><li>This is a recorded snapshot of finished work, not live AI. Nothing is computed or generated while you browse.</li><li>The four roles are AI agents working separately. This is not independent human review.</li><li>The grades are outputs of those roles. They are not scientific acceptance of anything.</li><li>The search is incomplete. &#34;No study read so far&#34; does not mean that no such study exists, and unread papers are named here.</li><li>The thresholds (for example 20 designs or 3 runs) are this project&#39;s own proposals. They do not come from the literature.</li><li>Companies may hold data they have not published. The search cannot see it.</li><li>A paper that does not meet a card&#39;s checklist had other aims. The checklist is ours, not a measure of the paper&#39;s quality.</li></ul>
 <!-- /STATIC:explorer-home -->
+        </div>
+      </div>
+    </section>
+
+    <section class="container gx-wide gx-stage demo-panel" id="demo-agent-race" aria-label="Agent Race demo" data-hash="#race/" data-app="AgentRace">
+      <p class="demo-panel__lead">Three ways for AI agents to work: <b>Single</b>, <b>Pro</b> and <b>Ultra</b>. Press Play to see a reconstructed path to each recorded answer.</p>
+      <div class="gx ar" id="agent-race" data-src="data/agent-race.json">
+        <div class="gx-static" id="ar-static">
+          <p class="gx-note demo-panel__broken">The interactive part did not load. Reload the page to try again. This is the saved summary.</p>
+          <noscript><p class="gx-note">The race needs JavaScript. This is a summary of the recorded results.</p></noscript>
+<!-- STATIC:race-home -->
+<h2>Three ways for AI agents to answer one question</h2>
+<p>The agents must add up numbers from a database whose lists come in pages. Agents often stop reading too early, and then the total can be wrong. Here is how three modes deal with that.</p>
+<ul class="gx-list"><li><b>Single. </b>One agent does everything and returns its answer.</li><li><b>Pro. </b>A planner writes a plan, the agent works, and a reviewer may send the work back once.</li><li><b>Ultra. </b>A planner lists the lookups, the agent works, and code checks for unfinished ones. A reviewer runs only if something was flagged.</li></ul>
+<h3>Right answers</h3>
+<div class="table-wrap"><table class="table"><thead><tr><th scope="col">Question</th><th scope="col">Single</th><th scope="col">Pro</th><th scope="col">Ultra</th></tr></thead><tbody><tr><th scope="row">Mill Lane, North: total weight of parts</th><td>2 of 5</td><td>2 of 5</td><td>5 of 5</td></tr><tr><th scope="row">Harbour House, North: total weight of parts</th><td>2 of 5</td><td>5 of 5</td><td>5 of 5</td></tr><tr><th scope="row">Harbour House, South: total weight of parts</th><td>3 of 5</td><td>1 of 5</td><td>3 of 5</td></tr><tr><th scope="row">All 20 questions</th><td>68 of 100</td><td>73 of 100</td><td>95 of 100</td></tr><tr><th scope="row">Tokens per run, average</th><td>96,672</td><td>82,904</td><td>50,814</td></tr><tr><th scope="row">Time per run, average (approximate)</th><td>85 s</td><td>198 s</td><td>165 s</td></tr></tbody></table></div>
+<p>25 of the 32 wrong answers of Single, and 19 of the 27 of Pro, equal the total of a list that was not read to the end. That is a strong hint, not proof.</p>
+<h3>Limits</h3>
+<ul class="gx-list"><li>One model (NVIDIA Nemotron 3.5 Super VL 120B A12B), one kind of task, made-up data.</li><li>Pro was not shown to be better than Single.</li><li>Which part of Ultra brings the gain was not tested.</li></ul>
+<p><a href="https://github.com/seyeala/Registered_OS_NVDA_Tools/blob/main/bench/results/README.md" rel="noopener">Benchmark report</a> · <a href="https://github.com/seyeala/Registered_OS_NVDA_Tools/blob/main/docs/adr/0012-ultra-mode.md" rel="noopener">Design note on Ultra</a></p>
+<!-- /STATIC:race-home -->
         </div>
       </div>
     </section>

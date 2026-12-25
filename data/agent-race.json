@@ -1,0 +1,805 @@
+{
+ "schema": "agent-race/1",
+ "source": {
+  "repo": "https://github.com/seyeala/Registered_OS_NVDA_Tools",
+  "commit": "52d7688abf257dddb1463c2f56578f61de640090",
+  "model": "NVIDIA Nemotron 3.5 Super VL 120B A12B",
+  "ran": "2026-12-22 to 23",
+  "vote_ran": "2026-12-23",
+  "twice_running": "2026-12-24"
+ },
+ "settings": {"assets_per_page": 3, "orders_per_page": 2, "credits_per_call": 3, "max_fills": 2, "vote_min_calls": 10, "review_rounds": 1},
+ "tools": [
+  {"name": "find_sites", "about": "Find sites whose name contains the text. Names are not unique; the region differs.", "effects": "read", "more": null},
+  {
+   "name": "list_assets",
+   "about": "List the assets (machines) of a site with their kind, a few per page.",
+   "effects": "read",
+   "more": {"field": "next_page", "argument": "page"}
+  },
+  {
+   "name": "list_work_orders",
+   "about": "List the ids of an asset's work orders, oldest first, a few at a time. Pass the returned cursor to get the following ones.",
+   "effects": "read",
+   "more": null
+  },
+  {
+   "name": "get_work_order",
+   "about": "Get a work order: opening date, status, labour (grade, hours) and parts used. If superseded_by is set, that later work order replaced this one, which then must not be counted, whatever its status.",
+   "effects": "read",
+   "more": null
+  },
+  {
+   "name": "list_credits",
+   "about": "List the credits (money given back, in US dollars) for a site's work orders, 3 per call from the offset on. total is how many the site has.",
+   "effects": "read",
+   "more": null
+  },
+  {"name": "get_part", "about": "Get a part: name, unit price with its currency, and weight_kg.", "effects": "read", "more": null},
+  {"name": "labour_rate", "about": "US dollars per hour for a labour grade.", "effects": "read", "more": null},
+  {"name": "usd_rate", "about": "US dollars for one unit of a currency in a month (YYYY-MM).", "effects": "read", "more": null},
+  {"name": "calculate", "about": "Evaluate + - * / and parentheses exactly, e.g. \"(2 * 80.00) * 1.10\".", "effects": "read", "more": null}
+ ],
+ "sites": [
+  {"site_id": "S-31", "name": "Harbour House", "region": "North"},
+  {"site_id": "S-38", "name": "Harbour House", "region": "South"},
+  {"site_id": "S-45", "name": "Mill Lane", "region": "North"},
+  {"site_id": "S-52", "name": "Mill Lane", "region": "West"},
+  {"site_id": "S-59", "name": "Orchard Court", "region": "South"},
+  {"site_id": "S-66", "name": "Quarry Park", "region": "West"}
+ ],
+ "parts": [
+  {"part_no": "P-10", "name": "Seal kit", "price": "18.00", "currency": "EUR", "weight_kg": "0.35"},
+  {"part_no": "P-11", "name": "Bearing", "price": "46.00", "currency": "USD", "weight_kg": "1.20"},
+  {"part_no": "P-12", "name": "Impeller", "price": "130.00", "currency": "GBP", "weight_kg": "3.75"},
+  {"part_no": "P-13", "name": "Relay", "price": "27.00", "currency": "EUR", "weight_kg": "0.15"},
+  {"part_no": "P-14", "name": "Drive belt", "price": "33.00", "currency": "GBP", "weight_kg": "0.90"},
+  {"part_no": "P-15", "name": "Compressor oil", "price": "21.00", "currency": "USD", "weight_kg": "4.10"}
+ ],
+ "labour": {"junior": "42.00", "senior": "66.00", "lead": "88.00"},
+ "rates": [
+  {"currency": "EUR", "month": "2026-06", "usd_per_unit": "1.09"},
+  {"currency": "EUR", "month": "2026-07", "usd_per_unit": "1.14"},
+  {"currency": "EUR", "month": "2026-08", "usd_per_unit": "1.11"},
+  {"currency": "GBP", "month": "2026-06", "usd_per_unit": "1.27"},
+  {"currency": "GBP", "month": "2026-07", "usd_per_unit": "1.31"},
+  {"currency": "GBP", "month": "2026-08", "usd_per_unit": "1.24"}
+ ],
+ "questions": [
+  {
+   "id": "weight-3",
+   "site_id": "S-45",
+   "place": "Mill Lane, North",
+   "plain": "What do the parts used in the closed work orders at Mill Lane (North) weigh in total?",
+   "asked": "What is the total weight in kg of the parts used in the closed work orders at the site Mill Lane in region North? Give 2 decimals. Use the tools for every fact; do not guess. End with one line: ANSWER: <value>",
+   "right": "76.80",
+   "unit": "kg",
+   "assets": [
+    {"asset_id": "A-990", "kind": "lift"},
+    {"asset_id": "A-285", "kind": "pump"},
+    {"asset_id": "A-624", "kind": "lift"},
+    {"asset_id": "A-435", "kind": "lift"},
+    {"asset_id": "A-913", "kind": "pump"}
+   ],
+   "orders": [
+    {
+     "work_order_id": "W-6133",
+     "asset_id": "A-990",
+     "opened": "2026-06-01",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "4.5"},
+     "parts": [{"part_no": "P-10", "quantity": 4}, {"part_no": "P-11", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-8279",
+     "asset_id": "A-990",
+     "opened": "2026-06-15",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "6.0"},
+     "parts": [{"part_no": "P-15", "quantity": 2}, {"part_no": "P-10", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-8259",
+     "asset_id": "A-990",
+     "opened": "2026-08-11",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "2.5"},
+     "parts": [{"part_no": "P-11", "quantity": 3}, {"part_no": "P-14", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-6930",
+     "asset_id": "A-285",
+     "opened": "2026-08-03",
+     "status": "open",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "4.0"},
+     "parts": [{"part_no": "P-14", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-6384",
+     "asset_id": "A-624",
+     "opened": "2026-06-03",
+     "status": "cancelled",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "5.0"},
+     "parts": [{"part_no": "P-15", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-4008",
+     "asset_id": "A-624",
+     "opened": "2026-06-20",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "4.0"},
+     "parts": [{"part_no": "P-15", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-8843",
+     "asset_id": "A-624",
+     "opened": "2026-07-19",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "1.5"},
+     "parts": [{"part_no": "P-12", "quantity": 2}, {"part_no": "P-10", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-9608",
+     "asset_id": "A-624",
+     "opened": "2026-08-13",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "7.0"},
+     "parts": [{"part_no": "P-10", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-5481",
+     "asset_id": "A-435",
+     "opened": "2026-06-25",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "2.5"},
+     "parts": [{"part_no": "P-14", "quantity": 1}, {"part_no": "P-13", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-6155",
+     "asset_id": "A-435",
+     "opened": "2026-08-21",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "5.5"},
+     "parts": [{"part_no": "P-15", "quantity": 3}, {"part_no": "P-12", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-4796",
+     "asset_id": "A-435",
+     "opened": "2026-08-22",
+     "status": "open",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "3.0"},
+     "parts": [{"part_no": "P-13", "quantity": 3}, {"part_no": "P-12", "quantity": 4}]
+    },
+    {
+     "work_order_id": "W-5195",
+     "asset_id": "A-913",
+     "opened": "2026-06-08",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "1.5"},
+     "parts": [{"part_no": "P-12", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-5864",
+     "asset_id": "A-913",
+     "opened": "2026-07-07",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "5.0"},
+     "parts": [{"part_no": "P-13", "quantity": 2}, {"part_no": "P-14", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-5067",
+     "asset_id": "A-913",
+     "opened": "2026-08-11",
+     "status": "cancelled",
+     "superseded_by": "W-3133",
+     "labour": {"grade": "senior", "hours": "9.0"},
+     "parts": [{"part_no": "P-11", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-3133",
+     "asset_id": "A-913",
+     "opened": "2026-08-28",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "7.0"},
+     "parts": [{"part_no": "P-10", "quantity": 1}, {"part_no": "P-14", "quantity": 1}]
+    }
+   ],
+   "credits": [
+    {"work_order_id": "W-3133", "usd": "35.00"},
+    {"work_order_id": "W-8279", "usd": "65.00"},
+    {"work_order_id": "W-5067", "usd": "40.00"},
+    {"work_order_id": "W-6133", "usd": "90.00"},
+    {"work_order_id": "W-5195", "usd": "25.00"}
+   ],
+   "runs": {
+    "single": [
+     {"run": 1, "answer": "60.70", "right": false, "tokens": 42437, "tool_calls": 24, "seconds": 35.4, "slips": ["orders"]},
+     {"run": 2, "answer": "41.05", "right": false, "tokens": 69380, "tool_calls": 22, "seconds": 64.0, "slips": ["machines"]},
+     {"run": 3, "answer": "76.80", "right": true, "tokens": 131791, "tool_calls": 33, "seconds": 102.7, "slips": []},
+     {"run": 4, "answer": "60.70", "right": false, "tokens": 43765, "tool_calls": 24, "seconds": 49.2, "slips": ["orders"]},
+     {"run": 5, "answer": "76.80", "right": true, "tokens": 146078, "tool_calls": 34, "seconds": 113.0, "slips": []}
+    ],
+    "pro": [
+     {"run": 1, "answer": "60.70", "right": false, "tokens": 51239, "tool_calls": 24, "seconds": 81.7, "slips": ["orders"]},
+     {"run": 2, "answer": "60.70", "right": false, "tokens": 50367, "tool_calls": 24, "seconds": 83.9, "slips": ["orders"]},
+     {"run": 3, "answer": "70.50", "right": false, "tokens": 40770, "tool_calls": 31, "seconds": 232.4, "slips": ["orders:A-990"]},
+     {"run": 4, "answer": "76.80", "right": true, "tokens": 66138, "tool_calls": 34, "seconds": 136.0, "slips": []},
+     {"run": 5, "answer": "76.80", "right": true, "tokens": 147880, "tool_calls": 33, "seconds": 124.4, "slips": []}
+    ],
+    "ultra": [
+     {"run": 1, "answer": "76.80", "right": true, "tokens": 36563, "tool_calls": 34, "seconds": 109.0, "slips": []},
+     {"run": 2, "answer": "76.80", "right": true, "tokens": 33433, "tool_calls": 33, "seconds": 178.6, "slips": []},
+     {"run": 3, "answer": "76.80", "right": true, "tokens": 41284, "tool_calls": 34, "seconds": 245.4, "slips": []},
+     {"run": 4, "answer": "76.80", "right": true, "tokens": 46346, "tool_calls": 39, "seconds": 160.7, "slips": []},
+     {"run": 5, "answer": "76.80", "right": true, "tokens": 37668, "tool_calls": 34, "seconds": 138.6, "slips": []}
+    ]
+   },
+   "votes": []
+  },
+  {
+   "id": "weight-1",
+   "site_id": "S-31",
+   "place": "Harbour House, North",
+   "plain": "What do the parts used in the closed work orders at Harbour House (North) weigh in total?",
+   "asked": "What is the total weight in kg of the parts used in the closed work orders at the site Harbour House in region North? Give 2 decimals. Use the tools for every fact; do not guess. End with one line: ANSWER: <value>",
+   "right": "70.20",
+   "unit": "kg",
+   "assets": [
+    {"asset_id": "A-441", "kind": "chiller"},
+    {"asset_id": "A-928", "kind": "chiller"},
+    {"asset_id": "A-891", "kind": "lift"},
+    {"asset_id": "A-810", "kind": "lift"},
+    {"asset_id": "A-818", "kind": "pump"}
+   ],
+   "orders": [
+    {
+     "work_order_id": "W-7951",
+     "asset_id": "A-441",
+     "opened": "2026-06-03",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "1.0"},
+     "parts": [{"part_no": "P-15", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-3756",
+     "asset_id": "A-441",
+     "opened": "2026-06-06",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "5.0"},
+     "parts": [{"part_no": "P-11", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-2991",
+     "asset_id": "A-928",
+     "opened": "2026-06-01",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "4.0"},
+     "parts": [{"part_no": "P-12", "quantity": 1}, {"part_no": "P-14", "quantity": 4}]
+    },
+    {
+     "work_order_id": "W-5359",
+     "asset_id": "A-928",
+     "opened": "2026-06-07",
+     "status": "cancelled",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "3.0"},
+     "parts": [{"part_no": "P-15", "quantity": 3}, {"part_no": "P-10", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-3885",
+     "asset_id": "A-928",
+     "opened": "2026-06-16",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "4.0"},
+     "parts": [{"part_no": "P-15", "quantity": 4}, {"part_no": "P-10", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-6695",
+     "asset_id": "A-928",
+     "opened": "2026-08-20",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "2.5"},
+     "parts": [{"part_no": "P-12", "quantity": 3}, {"part_no": "P-15", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-7994",
+     "asset_id": "A-891",
+     "opened": "2026-06-01",
+     "status": "closed",
+     "superseded_by": "W-7796",
+     "labour": {"grade": "junior", "hours": "1.0"},
+     "parts": [{"part_no": "P-11", "quantity": 4}, {"part_no": "P-10", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-7796",
+     "asset_id": "A-891",
+     "opened": "2026-06-04",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "3.0"},
+     "parts": [{"part_no": "P-14", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-9448",
+     "asset_id": "A-891",
+     "opened": "2026-06-19",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "9.0"},
+     "parts": [{"part_no": "P-14", "quantity": 2}, {"part_no": "P-13", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-9134",
+     "asset_id": "A-810",
+     "opened": "2026-07-12",
+     "status": "closed",
+     "superseded_by": "W-8082",
+     "labour": {"grade": "senior", "hours": "3.5"},
+     "parts": [{"part_no": "P-15", "quantity": 1}, {"part_no": "P-12", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-8082",
+     "asset_id": "A-810",
+     "opened": "2026-07-24",
+     "status": "open",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "3.0"},
+     "parts": [{"part_no": "P-13", "quantity": 3}, {"part_no": "P-10", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-8779",
+     "asset_id": "A-818",
+     "opened": "2026-06-25",
+     "status": "open",
+     "superseded_by": "W-5652",
+     "labour": {"grade": "junior", "hours": "2.5"},
+     "parts": [{"part_no": "P-12", "quantity": 4}, {"part_no": "P-11", "quantity": 4}]
+    },
+    {
+     "work_order_id": "W-5652",
+     "asset_id": "A-818",
+     "opened": "2026-08-06",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "5.0"},
+     "parts": [{"part_no": "P-12", "quantity": 2}, {"part_no": "P-14", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-3978",
+     "asset_id": "A-818",
+     "opened": "2026-08-27",
+     "status": "open",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "5.5"},
+     "parts": [{"part_no": "P-13", "quantity": 4}]
+    }
+   ],
+   "credits": [
+    {"work_order_id": "W-8082", "usd": "30.00"},
+    {"work_order_id": "W-3885", "usd": "125.00"},
+    {"work_order_id": "W-9134", "usd": "45.00"},
+    {"work_order_id": "W-6695", "usd": "140.00"},
+    {"work_order_id": "W-9448", "usd": "75.00"}
+   ],
+   "runs": {
+    "single": [
+     {"run": 1, "answer": "61.80", "right": false, "tokens": 74258, "tool_calls": 22, "seconds": 59.5, "slips": ["machines"]},
+     {"run": 2, "answer": "61.80", "right": false, "tokens": 82330, "tool_calls": 23, "seconds": 66.2, "slips": ["machines"]},
+     {"run": 3, "answer": "61.80", "right": false, "tokens": 73545, "tool_calls": 22, "seconds": 57.1, "slips": ["machines"]},
+     {"run": 4, "answer": "70.20", "right": true, "tokens": 126615, "tool_calls": 31, "seconds": 78.5, "slips": []},
+     {"run": 5, "answer": "70.20", "right": true, "tokens": 107839, "tool_calls": 32, "seconds": 97.1, "slips": []}
+    ],
+    "pro": [
+     {"run": 1, "answer": "70.20", "right": true, "tokens": 146672, "tool_calls": 32, "seconds": 193.6, "slips": []},
+     {"run": 2, "answer": "70.20", "right": true, "tokens": 63916, "tool_calls": 31, "seconds": 107.9, "slips": []},
+     {"run": 3, "answer": "70.20", "right": true, "tokens": 67384, "tool_calls": 46, "seconds": 267.3, "slips": []},
+     {"run": 4, "answer": "70.20", "right": true, "tokens": 48074, "tool_calls": 32, "seconds": 135.0, "slips": []},
+     {"run": 5, "answer": "70.20", "right": true, "tokens": 40399, "tool_calls": 32, "seconds": 124.7, "slips": []}
+    ],
+    "ultra": [
+     {"run": 1, "answer": "70.20", "right": true, "tokens": 35522, "tool_calls": 32, "seconds": 103.5, "slips": []},
+     {"run": 2, "answer": "70.20", "right": true, "tokens": 31845, "tool_calls": 32, "seconds": 58.3, "slips": []},
+     {"run": 3, "answer": "70.20", "right": true, "tokens": 30026, "tool_calls": 31, "seconds": 110.9, "slips": []},
+     {"run": 4, "answer": "70.20", "right": true, "tokens": 37552, "tool_calls": 32, "seconds": 94.1, "slips": []},
+     {"run": 5, "answer": "70.20", "right": true, "tokens": 40258, "tool_calls": 37, "seconds": 101.8, "slips": []}
+    ]
+   },
+   "votes": []
+  },
+  {
+   "id": "weight-2",
+   "site_id": "S-38",
+   "place": "Harbour House, South",
+   "plain": "What do the parts used in the closed work orders at Harbour House (South) weigh in total?",
+   "asked": "What is the total weight in kg of the parts used in the closed work orders at the site Harbour House in region South? Give 2 decimals. Use the tools for every fact; do not guess. End with one line: ANSWER: <value>",
+   "right": "53.65",
+   "unit": "kg",
+   "assets": [
+    {"asset_id": "A-659", "kind": "chiller"},
+    {"asset_id": "A-834", "kind": "lift"},
+    {"asset_id": "A-981", "kind": "pump"},
+    {"asset_id": "A-643", "kind": "pump"},
+    {"asset_id": "A-688", "kind": "lift"}
+   ],
+   "orders": [
+    {
+     "work_order_id": "W-6364",
+     "asset_id": "A-659",
+     "opened": "2026-06-08",
+     "status": "cancelled",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "8.5"},
+     "parts": [{"part_no": "P-12", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-8378",
+     "asset_id": "A-659",
+     "opened": "2026-06-11",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "2.0"},
+     "parts": [{"part_no": "P-10", "quantity": 1}, {"part_no": "P-11", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-2906",
+     "asset_id": "A-659",
+     "opened": "2026-06-23",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "3.5"},
+     "parts": [{"part_no": "P-12", "quantity": 4}]
+    },
+    {
+     "work_order_id": "W-5790",
+     "asset_id": "A-659",
+     "opened": "2026-07-03",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "7.5"},
+     "parts": [{"part_no": "P-13", "quantity": 4}]
+    },
+    {
+     "work_order_id": "W-6878",
+     "asset_id": "A-834",
+     "opened": "2026-06-24",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "7.5"},
+     "parts": [{"part_no": "P-15", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-8975",
+     "asset_id": "A-834",
+     "opened": "2026-06-26",
+     "status": "closed",
+     "superseded_by": "W-3343",
+     "labour": {"grade": "senior", "hours": "2.0"},
+     "parts": [{"part_no": "P-10", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-3343",
+     "asset_id": "A-834",
+     "opened": "2026-07-14",
+     "status": "cancelled",
+     "superseded_by": "W-9376",
+     "labour": {"grade": "senior", "hours": "5.0"},
+     "parts": [{"part_no": "P-14", "quantity": 4}, {"part_no": "P-10", "quantity": 4}]
+    },
+    {
+     "work_order_id": "W-9376",
+     "asset_id": "A-834",
+     "opened": "2026-08-09",
+     "status": "open",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "8.0"},
+     "parts": [{"part_no": "P-10", "quantity": 1}, {"part_no": "P-12", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-2644",
+     "asset_id": "A-981",
+     "opened": "2026-06-23",
+     "status": "open",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "7.5"},
+     "parts": [{"part_no": "P-15", "quantity": 2}, {"part_no": "P-14", "quantity": 4}]
+    },
+    {
+     "work_order_id": "W-9124",
+     "asset_id": "A-981",
+     "opened": "2026-07-06",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "6.0"},
+     "parts": [{"part_no": "P-10", "quantity": 4}, {"part_no": "P-11", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-3839",
+     "asset_id": "A-981",
+     "opened": "2026-07-15",
+     "status": "closed",
+     "superseded_by": "W-2680",
+     "labour": {"grade": "senior", "hours": "6.5"},
+     "parts": [{"part_no": "P-14", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-2680",
+     "asset_id": "A-981",
+     "opened": "2026-08-02",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "5.5"},
+     "parts": [{"part_no": "P-10", "quantity": 2}]
+    },
+    {
+     "work_order_id": "W-2348",
+     "asset_id": "A-643",
+     "opened": "2026-06-24",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "lead", "hours": "9.0"},
+     "parts": [{"part_no": "P-15", "quantity": 4}, {"part_no": "P-11", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-2204",
+     "asset_id": "A-643",
+     "opened": "2026-08-01",
+     "status": "open",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "5.0"},
+     "parts": [{"part_no": "P-10", "quantity": 1}]
+    },
+    {
+     "work_order_id": "W-8112",
+     "asset_id": "A-688",
+     "opened": "2026-06-14",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "junior", "hours": "7.5"},
+     "parts": [{"part_no": "P-10", "quantity": 3}]
+    },
+    {
+     "work_order_id": "W-4085",
+     "asset_id": "A-688",
+     "opened": "2026-08-19",
+     "status": "closed",
+     "superseded_by": null,
+     "labour": {"grade": "senior", "hours": "2.0"},
+     "parts": [{"part_no": "P-11", "quantity": 1}, {"part_no": "P-10", "quantity": 1}]
+    }
+   ],
+   "credits": [
+    {"work_order_id": "W-8112", "usd": "30.00"},
+    {"work_order_id": "W-2906", "usd": "60.00"},
+    {"work_order_id": "W-2680", "usd": "25.00"},
+    {"work_order_id": "W-2348", "usd": "80.00"},
+    {"work_order_id": "W-2204", "usd": "120.00"}
+   ],
+   "runs": {
+    "single": [
+     {"run": 1, "answer": "53.65", "right": true, "tokens": 147090, "tool_calls": 34, "seconds": 72.5, "slips": []},
+     {"run": 2, "answer": "17.15", "right": false, "tokens": 16482, "tool_calls": 15, "seconds": 22.9, "slips": ["machines", "orders"]},
+     {"run": 3, "answer": "53.65", "right": true, "tokens": 146387, "tool_calls": 33, "seconds": 129.2, "slips": []},
+     {"run": 4, "answer": "37.35", "right": false, "tokens": 17777, "tool_calls": 21, "seconds": 32.1, "slips": ["orders"]},
+     {"run": 5, "answer": "53.65", "right": true, "tokens": 153463, "tool_calls": 34, "seconds": 102.0, "slips": []}
+    ],
+    "pro": [
+     {"run": 1, "answer": "17.15", "right": false, "tokens": 20182, "tool_calls": 14, "seconds": 106.7, "slips": ["machines", "orders"]},
+     {"run": 2, "answer": "37.35", "right": false, "tokens": 95524, "tool_calls": 36, "seconds": 230.1, "slips": ["orders"]},
+     {"run": 3, "answer": "53.65", "right": true, "tokens": 146803, "tool_calls": 32, "seconds": 245.7, "slips": []},
+     {"run": 4, "answer": "17.15", "right": false, "tokens": 25352, "tool_calls": 14, "seconds": 165.7, "slips": ["machines", "orders"]},
+     {"run": 5, "answer": "17.15", "right": false, "tokens": 32100, "tool_calls": 18, "seconds": 140.7, "slips": ["machines", "orders"]}
+    ],
+    "ultra": [
+     {"run": 1, "answer": "37.35", "right": false, "tokens": 29695, "tool_calls": 22, "seconds": 108.0, "slips": ["orders"]},
+     {"run": 2, "answer": "54.85", "right": false, "tokens": 40852, "tool_calls": 38, "seconds": 122.7, "slips": null},
+     {"run": 3, "answer": "53.65", "right": true, "tokens": 38667, "tool_calls": 32, "seconds": 350.9, "slips": []},
+     {"run": 4, "answer": "53.65", "right": true, "tokens": 33653, "tool_calls": 33, "seconds": 89.5, "slips": []},
+     {"run": 5, "answer": "53.65", "right": true, "tokens": 38697, "tool_calls": 33, "seconds": 178.6, "slips": []}
+    ]
+   },
+   "votes": [
+    {
+     "run": 1,
+     "answer": "37.35",
+     "right": false,
+     "tokens": 81313,
+     "tool_calls": 75,
+     "seconds": 353.5,
+     "slips": ["orders"],
+     "inner": [
+      {"answer": "37.35", "right": false, "slips": ["orders"]},
+      {"answer": "53.65", "right": true, "slips": []},
+      {"answer": "37.35", "right": false, "slips": ["orders"]}
+     ]
+    },
+    {
+     "run": 2,
+     "answer": "53.65",
+     "right": true,
+     "tokens": 96452,
+     "tool_calls": 92,
+     "seconds": 357.6,
+     "slips": [],
+     "inner": [
+      {"answer": "37.35", "right": false, "slips": ["orders"]},
+      {"answer": "53.65", "right": true, "slips": []},
+      {"answer": "53.65", "right": true, "slips": []}
+     ]
+    },
+    {
+     "run": 3,
+     "answer": "53.65",
+     "right": true,
+     "tokens": 74101,
+     "tool_calls": 66,
+     "seconds": 225.2,
+     "slips": [],
+     "inner": [{"answer": "53.65", "right": true, "slips": []}, {"answer": "53.65", "right": true, "slips": []}]
+    },
+    {
+     "run": 4,
+     "answer": "53.65",
+     "right": true,
+     "tokens": 114664,
+     "tool_calls": 99,
+     "seconds": 552.4,
+     "slips": [],
+     "inner": [{"answer": "53.65", "right": true, "slips": []}, {"answer": "54.85", "right": false, "slips": null}, {"answer": "53.65", "right": true, "slips": []}]
+    },
+    {
+     "run": 5,
+     "answer": "53.65",
+     "right": true,
+     "tokens": 78965,
+     "tool_calls": 71,
+     "seconds": 383.8,
+     "slips": [],
+     "inner": [{"answer": "53.65", "right": true, "slips": []}, {"answer": null, "right": null, "slips": null}]
+    }
+   ]
+  }
+ ],
+ "scores": {
+  "questions": 20,
+  "modes": [
+   {
+    "id": "single",
+    "mode": "standard@1",
+    "name": "Single",
+    "runs": 100,
+    "right": 68,
+    "interval": [58, 76],
+    "wrong_returned": 32,
+    "failed_openly": 0,
+    "right_value_wrong_form": 1,
+    "match_unfinished": 25,
+    "match_one_list": 2,
+    "tokens": 96672,
+    "seconds": 85,
+    "tool_calls": 34.5,
+    "by_question": {
+     "net-cost-1": 3,
+     "weight-1": 2,
+     "dearest-1": 3,
+     "net-cost-2": 1,
+     "weight-2": 3,
+     "dearest-2": 3,
+     "net-cost-3": 2,
+     "weight-3": 2,
+     "dearest-3": 5,
+     "net-cost-4": 5,
+     "weight-4": 5,
+     "dearest-4": 5,
+     "net-cost-5": 3,
+     "weight-5": 4,
+     "dearest-5": 5,
+     "net-cost-6": 1,
+     "weight-6": 3,
+     "dearest-6": 4,
+     "hours-harbour": 5,
+     "hours-mill": 4
+    }
+   },
+   {
+    "id": "pro",
+    "mode": "pro@1",
+    "name": "Pro",
+    "runs": 100,
+    "right": 73,
+    "interval": [64, 81],
+    "wrong_returned": 27,
+    "failed_openly": 0,
+    "right_value_wrong_form": 1,
+    "match_unfinished": 19,
+    "match_one_list": 2,
+    "tokens": 82904,
+    "seconds": 198,
+    "tool_calls": 40.1,
+    "by_question": {
+     "net-cost-1": 4,
+     "weight-1": 5,
+     "dearest-1": 5,
+     "net-cost-2": 3,
+     "weight-2": 1,
+     "dearest-2": 5,
+     "net-cost-3": 4,
+     "weight-3": 2,
+     "dearest-3": 5,
+     "net-cost-4": 3,
+     "weight-4": 4,
+     "dearest-4": 4,
+     "net-cost-5": 5,
+     "weight-5": 5,
+     "dearest-5": 5,
+     "net-cost-6": 3,
+     "weight-6": 2,
+     "dearest-6": 4,
+     "hours-harbour": 2,
+     "hours-mill": 2
+    }
+   },
+   {
+    "id": "ultra",
+    "mode": "ultra@1",
+    "name": "Ultra",
+    "runs": 100,
+    "right": 95,
+    "interval": [89, 98],
+    "wrong_returned": 4,
+    "failed_openly": 1,
+    "right_value_wrong_form": 0,
+    "match_unfinished": 1,
+    "match_one_list": 0,
+    "tokens": 50814,
+    "seconds": 165,
+    "tool_calls": 38.5,
+    "by_question": {
+     "net-cost-1": 5,
+     "weight-1": 5,
+     "dearest-1": 5,
+     "net-cost-2": 5,
+     "weight-2": 3,
+     "dearest-2": 5,
+     "net-cost-3": 3,
+     "weight-3": 5,
+     "dearest-3": 5,
+     "net-cost-4": 5,
+     "weight-4": 5,
+     "dearest-4": 5,
+     "net-cost-5": 5,
+     "weight-5": 4,
+     "dearest-5": 5,
+     "net-cost-6": 5,
+     "weight-6": 5,
+     "dearest-6": 5,
+     "hours-harbour": 5,
+     "hours-mill": 5
+    }
+   }
+  ],
+  "compared": [
+   {"one": "ultra", "other": "single", "points": 27, "p": 0.0005},
+   {"one": "ultra", "other": "pro", "points": 22, "p": 0.0032},
+   {"one": "pro", "other": "single", "points": 5, "p": 0.6092}
+  ]
+ }
+}
