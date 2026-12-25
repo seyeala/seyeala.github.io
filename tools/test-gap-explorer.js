@@ -186,7 +186,7 @@ test('the page is linked, its icons have panels and its static summary is curren
   /* the home page shows one card per demo, and the CV is not on the site */
   var home = read('index.html'), cards = home.match(/<li class="card card--link card--accent demo-card">[\s\S]*?<\/li>/g) || [];
   assert.strictEqual(cards.length, icons.length);
-  ['#/', '#race/', '#number/'].forEach(function (h, n) { assert.ok(cards[n].indexOf('href="ai-demo.html' + h + '"') !== -1, h); });
+  ['#/', '#race/', '#number/', '#dna/'].forEach(function (h, n) { assert.ok(cards[n].indexOf('href="ai-demo.html' + h + '"') !== -1, h); });
   assert.ok(/Demo only\. Not financial advice\./.test(cards[2]));
   ['index.html', 'lab.html', 'join.html', 'assets/js/site.js', 'assets/js/chat-core.js', 'data/site.json'].forEach(function (f) { assert.ok(!/CV\.pdf/.test(read(f)), f); });
   assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|\beval\(/.test(read('assets/js/gap-explorer.js')), 'data must be inserted as text');

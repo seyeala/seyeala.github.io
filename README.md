@@ -18,7 +18,7 @@ The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `
 | Research | `research.html` | Overview figure, five research areas with representative papers, sponsored research, open resources |
 | Publications | `publications.html` | Full list with search, topic / type filters, abstracts, citations and BibTeX |
 | Software & ML | `software.html` | Featured projects with schematics, machine-learning publications and the curated GitHub repositories |
-| AI Demo | `ai-demo.html` | A row of demo icons; each opens its demo below. GAP-LRD: the Gap Explorer, a clickable, recorded snapshot of two finished cycles of a GAP-LRD project (two research gaps, their grades, the reasoning on record, quotes and papers). Agent Race: a scripted replay of three ways for AI agents to work (Single, Pro, Ultra), with recorded answers and scores. Follow the Number: one value per share taken apart back to its sources, with a live model, checks and a one-page report. Demo only, not financial advice. |
+| AI Demo | `ai-demo.html` | A row of demo icons; each opens its demo below. GAP-LRD: the Gap Explorer, a clickable, recorded snapshot of two finished cycles of a GAP-LRD project (two research gaps, their grades, the reasoning on record, quotes and papers). Agent Race: a scripted replay of three ways for AI agents to work (Single, Pro, Ultra), with recorded answers and scores. Follow the Number: one value per share taken apart back to its sources, with a live model, checks and a one-page report. Demo only, not financial advice. Strong, but Blocked: a wall bracket in 3D with its saved stress results. A visitor can push on it and ask for approval; the answer is always Blocked, with the 14 reasons on record. Teaching demo, not an approved design. |
 | Lab & Team | `lab.html` | Principal investigator, members, alumni, facilities and equipment |
 | News | `updates.html` | News by year |
 | Join & Contact | `join.html` | Opening, contact details, service, outreach |
@@ -41,6 +41,9 @@ assets/js/agent-race-engine.js AI Demo: the Agent Race without the page: tools, 
 assets/js/agent-race.js      AI Demo: views, links, player and error states of the Agent Race
 assets/js/follow-number-engine.js AI Demo: Follow the Number without the page: valuation, breakdown, checks, tool rules
 assets/js/follow-number.js   AI Demo: views, links, sliders, report and error states of Follow the Number
+assets/js/strong-blocked-engine.js AI Demo: Strong, but Blocked without the page: mesh, adding up saved stress, rules, addresses
+assets/js/strong-blocked-scene.js AI Demo: its 3D picture (WebGL 2, no library), arrow, mouse, touch and keys
+assets/js/strong-blocked.js  AI Demo: its views, links, sliders and error states
 assets/js/chat-core.js       site assistant: tools, router, formatters
 assets/js/chat-widget.js     floating "Ask" launcher
 assets/vendor/deep-chat/     vendored chat web component (MIT)
@@ -53,6 +56,8 @@ tools/test-gap-explorer.js   optional check of the Gap Explorer and its data
 tools/export-agent-race.py   makes data/agent-race.json from a copy of the agents' repository
 tools/test-agent-race.js     optional check of the Agent Race and its data
 tools/test-follow-number.js  optional check of Follow the Number and its data
+tools/export-strong-blocked.py makes data/strong-blocked.json and data/strong-blocked-mesh.bin from a copy of MECH-ENG-DNA
+tools/test-strong-blocked.js optional check of Strong, but Blocked and its data
 ```
 
 ## Preview locally
@@ -65,7 +70,7 @@ then open <http://localhost:8000/>. A web server is needed (opening the files di
 
 ## Data files and how to update the site
 
-Most content lives in four JSON files (three more, `data/gap-explorer.json`, `data/agent-race.json` and `data/follow-number.json`, belong to the AI Demo). The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
+Most content lives in four JSON files (four more, `data/gap-explorer.json`, `data/agent-race.json`, `data/follow-number.json` and `data/strong-blocked.json`, belong to the AI Demo, and so does `data/strong-blocked-mesh.bin`). The pages read them in the browser, and each page also carries a static copy of the same content so it works without JavaScript and for search engines. After changing a data file, refresh those static copies with
 
 ```
 node tools/prerender.js
@@ -133,9 +138,9 @@ Run `node tools/prerender.js`; the home page shows the first three items and `up
 1. Add the person to `team.members` in `data/site.json` (`name`, `role`, `status`: `current` or `alumni`, `bio`, `joined`, `links`). The assistant answers from this.
 2. Copy an `<article class="card person">` block in `lab.html` into the Members or Alumni grid and edit it. For a photo, put a square image in `assets/img/` and use the `<picture>` markup shown in `docs/PAGE_TEMPLATE.md`; without a photo use the initials avatar (`<span class="avatar avatar--lg">AB</span>`). Do not hotlink LinkedIn images; those links expire.
 
-### The AI Demo — `data/gap-explorer.json`, `data/agent-race.json` and `data/follow-number.json`
+### The AI Demo — `data/gap-explorer.json`, `data/agent-race.json`, `data/follow-number.json` and `data/strong-blocked.json`
 
-`ai-demo.html` holds three demos. The first is the Gap Explorer. It shows a recorded snapshot of two finished cycles; no AI runs on the page and nothing is computed. The data file is produced and checked outside this repository, so **do not edit it by hand**: recorded passages and quotes must stay word for word. Replace the whole file with a new checked export, then run
+`ai-demo.html` holds four demos. The first is the Gap Explorer. It shows a recorded snapshot of two finished cycles; no AI runs on the page and nothing is computed. The data file is produced and checked outside this repository, so **do not edit it by hand**: recorded passages and quotes must stay word for word. Replace the whole file with a new checked export, then run
 
 ```
 node tools/prerender.js
@@ -164,6 +169,16 @@ node tools/test-follow-number.js
 ```
 
 Every input in the data file has a tag (`filing`, `guidance` or `judgment`) and a source; the test holds the allowed tags, links and words, and refuses any per-share value beyond the saved Low, Base and High. If the environment variable `FOLLOW_NUMBER_PRIVATE` names a file outside this repository with one pattern per line, the test also makes sure that none of them occurs. Views: `#number/` (the breakdown), `#number/part/cash-only` (one part of it), `#number/sources`, `tools`, `inputs`, `model`, `review`, `artifacts` and `report`. Settings follow a `?`, for example `#number/model?s=high&wacc=0.08` (a visitor's what-if; it never changes the saved valuation), `#number/tools?ask=list-11` or `#number/?tour=1` (the one-minute story).
+
+The fourth demo is Strong, but Blocked (addresses start with `#dna/`). Its facts, checks, quotations and stress fields come from [MECH-ENG-DNA](https://github.com/seyeala/MECH-ENG-DNA) at one fixed commit. The page adds up six saved stress results for the load a visitor chooses; it does not run a new analysis. "Teaching demo. Not an approved design." must stay visible, blocked must never look like passed or failed, and there is no way to an approval. To make the data again (Python 3.12 or later, no packages), then the static summary, then check:
+
+```
+python3 -I tools/export-strong-blocked.py PATH_TO_MECH-ENG-DNA
+node tools/prerender.js
+node tools/test-strong-blocked.js
+```
+
+**Do not edit `data/strong-blocked.json` or `data/strong-blocked-mesh.bin` by hand.** With the path of the checkout as an argument, the test also compares every quotation with its file. Views: `#dna/` (the 3D part), `#dna/approve/raise-limit`, `#dna/reasons/beam-length-mm`, `#dna/checks/fit`, `#dna/requirements/R05`, `#dna/mesh/h6`, `#dna/history/v0` and `#dna/limits`. Settings follow a `?`, for example `#dna/?load=0,20,0,0,0,0&stress=principal&scale=auto&bend=1`: the load is push or pull, sideways, up or down (N), twist and two bends (N mm). Without `load` the page shows 20 N straight down. `assets/img/strong-blocked-still.webp` is a picture of the worst checked load, taken from the 3D view, for browsers without WebGL 2 or scripts; take it again if the look changes.
 
 To add a demo, copy one `<li>` in `.demo-icons` and one `<section class="demo-panel">` in `ai-demo.html`. Give the panel its own `id` and its own `data-hash` (for example `#second/`): the demo is open while the address starts with it. Put the name of the global that its script defines in `data-app`: if that script does not arrive, the panel shows its saved summary. The script should wait for the `demo-open` event on the panel. The home page banner is in `index.html`; the assistant reads `demos` in `data/site.json`.
 

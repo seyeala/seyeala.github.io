@@ -12,9 +12,13 @@ html:not(.js-gx) .demo-top__lead, html:not(.js-gx) .demo-icons, html:not(.js-gx)
 .demo-icon__tile { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin-bottom: 0.5rem; border-radius: 18px; background: var(--accent-solid); color: var(--on-accent); box-shadow: var(--shadow-md); }
 .demo-icon__tile svg { width: 2.6rem; height: 2.6rem; }
 .demo-icon__name { font-weight: 650; }
-[data-demo="demo-follow-number"] { width: 11rem; }
+[data-demo="demo-follow-number"], [data-demo="demo-strong-blocked"] { width: 11rem; }
+@media (max-width: 46rem) {
+  .demo-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .demo-icon { width: 100%; height: 100%; align-content: start; }
+}
 @media (max-width: 30rem) {
-  .demo-icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.2rem; margin-inline: -0.6rem; }
+  .demo-icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem; margin-inline: -0.6rem; }
   .demo-icon { width: 100%; padding-inline: 0.2rem; }
   .demo-icon__name { font-size: 0.9375rem; }
 }

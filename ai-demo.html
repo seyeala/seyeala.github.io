@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Demo — Seyedhamidreza Alaie</title>
-  <meta name="description" content="Three AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions. Follow the Number: trace one number from public filings to a checked report. Demo only, not financial advice.">
+  <meta name="description" content="Four AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions. Follow the Number: trace one number from public filings to a checked report. Strong, but Blocked: push on a part in 3D and see why the system still refuses to approve it. Demos only: no financial advice, no approved design.">
   <link rel="canonical" href="https://seyeala.github.io/ai-demo.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seyedhamidreza Alaie">
   <meta property="og:title" content="AI Demo — Seyedhamidreza Alaie">
-  <meta property="og:description" content="Three AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions. Follow the Number: trace one number from public filings to a checked report. Demo only, not financial advice.">
+  <meta property="og:description" content="Four AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions. Follow the Number: trace one number from public filings to a checked report. Strong, but Blocked: push on a part in 3D and see why the system still refuses to approve it. Demos only: no financial advice, no approved design.">
   <meta property="og:url" content="https://seyeala.github.io/ai-demo.html">
   <meta property="og:image" content="https://seyeala.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Seyedhamidreza Alaie, Assistant Professor. Affiliation: Mechanical &amp; Aerospace Engineering, New Mexico State University">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Demo — Seyedhamidreza Alaie">
-  <meta name="twitter:description" content="Three AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions. Follow the Number: trace one number from public filings to a checked report. Demo only, not financial advice.">
+  <meta name="twitter:description" content="Four AI demos from Dr. Alaie’s research. GAP-LRD: AI agents look for research gaps and grade them. Agent Race: see how three ways for AI agents to work compare on the same questions. Follow the Number: trace one number from public filings to a checked report. Strong, but Blocked: push on a part in 3D and see why the system still refuses to approve it. Demos only: no financial advice, no approved design.">
   <meta name="twitter:image" content="https://seyeala.github.io/assets/img/og.png">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="assets/css/pages/gap-explorer.css">
   <link rel="stylesheet" href="assets/css/pages/agent-race.css">
   <link rel="stylesheet" href="assets/css/pages/follow-number.css">
+  <link rel="stylesheet" href="assets/css/pages/strong-blocked.css">
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/demos.js" defer></script>
   <script src="assets/js/gap-explorer.js" defer></script>
@@ -38,6 +39,9 @@
   <script src="assets/js/agent-race.js" defer></script>
   <script src="assets/js/follow-number-engine.js" defer></script>
   <script src="assets/js/follow-number.js" defer></script>
+  <script src="assets/js/strong-blocked-engine.js" defer></script>
+  <script src="assets/js/strong-blocked-scene.js" defer></script>
+  <script src="assets/js/strong-blocked.js" defer></script>
 </head>
 <body data-no-chat>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,6 +88,13 @@
               <span class="demo-icon__tile" aria-hidden="true"><svg viewBox="5 4 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="13" r="4.500"/><path d="M22 17 15 27M28 17l7 10M15 33v3M35 33v3"/><path d="M11 28h8v5h-8zM31 28h8v5h-8z"/><path d="M9 40h12M29 40h12"/></svg></span>
               <span class="demo-icon__name">Follow the Number</span>
               <span class="demo-icon__sub">Filing to report</span>
+            </button>
+          </li>
+          <li>
+            <button class="demo-icon" type="button" data-demo="demo-strong-blocked" aria-expanded="false" aria-controls="demo-strong-blocked">
+              <span class="demo-icon__tile" aria-hidden="true"><svg viewBox="5 4 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h7v32h-7z"/><path d="M17 17h17v7M17 30h8"/><circle cx="34" cy="34" r="7"/><path d="M31 34h6"/></svg></span>
+              <span class="demo-icon__name">Strong, but Blocked</span>
+              <span class="demo-icon__sub">3D stress and approval</span>
             </button>
           </li>
         </ul>
@@ -160,6 +171,32 @@
 <h3>Sources</h3>
 <ul class="gx-list"><li><a href="https://www.sec.gov/Archives/edgar/data/1058290/000105829026000031/" rel="noopener">Quarterly report (10-Q) for the quarter ended June 30, 2026</a>, July 29, 2026</li><li><a href="https://cognizant.q4cdn.com/123993165/files/doc_earnings/2026/q2/earnings-result/Q2-26-Earnings-Press-Release.pdf" rel="noopener">Second-quarter 2026 earnings release</a>, July 29, 2026</li><li><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json" rel="noopener">SEC public data for the same company</a>, December 25, 2026</li></ul>
 <!-- /STATIC:number-home -->
+        </div>
+      </div>
+    </section>
+
+    <section class="container gx-wide gx-stage demo-panel" id="demo-strong-blocked" aria-label="Strong, but Blocked demo" data-hash="#dna/" data-app="StrongBlocked">
+      <p class="demo-panel__lead">AI can help design a part, and a computer can test it on screen. <b>Strong, but Blocked</b> shows why that is not enough to approve it. <b>Teaching demo. Not an approved design.</b></p>
+      <div class="gx sb" id="strong-blocked" data-src="data/strong-blocked.json" data-mesh="data/strong-blocked-mesh.bin">
+        <div class="gx-static" id="sb-static">
+          <p class="gx-note demo-panel__broken">The interactive part did not load. Reload the page to try again. This is the saved summary.</p>
+          <noscript><p class="gx-note">The 3D part needs JavaScript. This is a summary.</p></noscript>
+<!-- STATIC:blocked-home -->
+<h2>Strong enough on the computer. Still not approved.</h2>
+<p>AI helped design this wall bracket for a 400 mm aluminum tube. The computer says it is strong enough. The system still refuses to approve it, because nobody has built or tested one.</p>
+<p><b>Teaching demo. Not an approved design. Do not build or install from it.</b></p>
+<img src="assets/img/strong-blocked-still.webp" width="1200" height="750" loading="lazy" data-key="still" alt="The bracket on the wall, colored by stress for the worst checked load. The largest principal stress, 3.09 MPa, is where the plug meets the plate. That is 66% of the limit. The movement is drawn 100 times larger." class="sb-still">
+<h3>What the computer says</h3>
+<p>The part was calculated with a finite element model (FEM), which cuts it into small pieces. The project’s worst case stays below the limits.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th scope="col">Saved result</th><th scope="col">Worst case</th><th scope="col">Limit</th></tr></thead><tbody><tr><th scope="row">Von Mises stress</th><td>2.70 MPa</td><td>4.67 MPa</td></tr><tr><th scope="row">Largest principal stress</th><td>3.14 MPa</td><td>4.67 MPa</td></tr><tr><th scope="row">Largest movement</th><td>0.188 mm</td><td>1 mm</td></tr></tbody></table></div>
+<h3>What the audit says: Blocked</h3>
+<p>208 checks passed and none failed. 14 more have no result yet. Blocked means not known yet. It is not a pass and not a fail.</p>
+<h3>The 14 reasons</h3>
+<ol class="gx-list"><li><b>No load test has been done. </b>Missing: A recorded load test of a real bracket and tube.</li><li><b>The press fit exists only on screen. </b>Missing: A real bracket pressed into a real tube.</li><li><b>Nobody knows how well it grips. </b>Missing: The measured force to push the bracket in and to pull it out.</li><li><b>The printed plastic is unproven. </b>Missing: Strength records from the actual printer, settings and plastic.</li><li><b>Nobody knows how it ages. </b>Missing: Tests over time, with real temperature and moisture.</li><li><b>No fit test piece has been chosen. </b>Missing: The small printed test piece that fits the real tube.</li><li><b>The plug may not fit the tube. </b>Missing: The size of the tube that is actually bought.</li><li><b>The tube ends are not measured. </b>Missing: The inside size of the tube at both ends.</li><li><b>The cut tube is not measured. </b>Missing: The finished length of the real tube.</li><li><b>The steel sleeves are not measured. </b>Missing: How far each of the four steel sleeves stands out of the plastic.</li><li><b>The real wall is unknown. </b>Missing: Which wall it is, and how the anchors were installed.</li><li><b>No certificate for the actual metal. </b>Missing: The maker’s certificate for the batch of aluminum that is bought.</li><li><b>Nobody has signed for a test. </b>Missing: A name, a date and saved files for the real-world tests.</li><li><b>The prices are out of date. </b>Missing: Current prices for the parts.</li></ol>
+<h3>What this does not show</h3>
+<ul class="gx-list"><li>The supports are treated as perfectly tight. Real gaps, slip and friction are left out.</li><li>The thin fit ribs and the pressure of the press fit are left out of the stress model.</li><li>The load is put straight on the flat end of the plug. In a real assembly the tube presses on the sides of the plug. So stress values right on that end are less certain.</li><li>The plastic is treated as equally strong and stiff in all directions. Printed layers are not.</li><li>Slow creep, repeated loads, impact and temperature are not covered.</li><li>The 4.667 MPa limit is 14 MPa divided by 3. 14 MPa is the low end of a typical test of how well printed PETG layers stick together (18 ± 4 MPa). It is not a certified strength.</li><li>This page adds up saved results. It does not run a new stress analysis. The sum is valid because the model is linear: twice the load gives twice the stress.</li><li>Only the bracket is shown with stress colors. The tube, the washers and the wall are drawn for orientation.</li></ul>
+<p><a href="https://github.com/seyeala/MECH-ENG-DNA/blob/693ff39fbc3309e1724e7d383d1f1f6d41042581/README.md" rel="noopener">The public project, at the version used here</a></p>
+<!-- /STATIC:blocked-home -->
         </div>
       </div>
     </section>

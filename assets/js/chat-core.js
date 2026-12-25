@@ -658,7 +658,7 @@
 
     {
       name: 'demos',
-      description: 'Interactive demonstrations on this site, on the AI Demo page: GAP-LRD (research gap finder), Agent Race (three ways for AI agents to work) and Follow the Number (one valuation result traced to its sources; demo only, not financial advice).',
+      description: 'Interactive demonstrations on this site, on the AI Demo page: GAP-LRD (research gap finder), Agent Race (three ways for AI agents to work), Follow the Number (one valuation result traced to its sources; demo only, not financial advice) and Strong, but Blocked (a 3D bracket that is strong enough on the computer but not approved; teaching demo, not an approved design).',
       parameters: { type: 'object', properties: { topic: { type: 'string', description: 'A word from the question; demos that mention it come first.' } }, additionalProperties: false },
       run: function (args, data) {
         var topic = String(args.topic || '').toLowerCase(), all = data.site.demos || [];
@@ -766,7 +766,7 @@
     greeting: /^(hi|hello|hey|howdy|good (morning|afternoon|evening)|greetings)( there)?$/,
     thanks: /^((ok|okay|great|many|perfect|awesome|cool|nice|got it) )*(thanks|thank you|thx|cheers)( (so much|very much|a lot|a bunch|a ton|again))?$/,
     help: /^(help|what can you do|what can i ask|what do you do|what are you|who are you|how does this work|what can you help( me)? with|examples?)$/,
-    demo: /\b(demos?|demonstrations?|gap lrd|gap explorer|gap finder|research gaps?|agents? race|(single|pro) (or|and|vs|versus) (pro|ultra)|ultra mode|follow the number|valuations?|cognizant)\b/,
+    demo: /\b(demos?|demonstrations?|gap lrd|gap explorer|gap finder|research gaps?|agents? race|(single|pro) (or|and|vs|versus) (pro|ultra)|ultra mode|follow the number|valuations?|cognizant|strong but blocked|3d stress|mech eng dna|brackets?)\b/,
     pubs: /\b(publications?|papers?|articles?|journals?|published|publish(es)?|wrote|written|authored|preprints?|thesis|theses|dissertations?|proceedings|book chapters?|doi)\b/,
     repos: /\b(github|repos?|repositor(y|ies)|codes?|software|open source|source code|notebooks?)\b/,
     reposStrong: /\b(github|repos?|repositor(y|ies)|codes?|open source|source code|notebooks?)\b/,
@@ -852,8 +852,8 @@
     if (RE.help.test(plain)) return { kind: 'help', calls: [], corrected: null };
     /* before spelling correction: "demo" is a page of this site */
     if (RE.demo.test(plain) && !RE.pubs.test(plain) && !RE.reposStrong.test(plain) && (data.site.demos || []).length) {
-      var topic = /\b(cognizant|valuation|follow the number)/.exec(plain);
-      return { kind: 'tools', calls: [{ name: 'demos', args: topic ? { topic: topic[1] } : {} }], corrected: null };
+      var topic = /\b(cognizant|valuation|follow the number|bracket|strong but blocked|3d stress|mech eng dna)/.exec(plain);
+      return { kind: 'tools', calls: [{ name: 'demos', args: topic ? { topic: /^(strong|3d|mech)/.test(topic[1]) ? 'bracket' : topic[1] } : {} }], corrected: null };
     }
 
     var fixed = correctTokens(raw, data.vocabulary);

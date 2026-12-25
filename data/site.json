@@ -323,6 +323,12 @@
       "url": "ai-demo.html#number/",
       "text": "Take one valuation result apart, step by step, back to public filings, a company forecast and the judgment of AI agents. Change the assumptions and see why an answer whose assumptions were not saved cannot be checked.",
       "note": "Demo only. Not financial advice. The example company is Cognizant; no relation is implied. Not a recommendation to buy, sell or hold. A research demonstration as of September 27, 2026. It is not updated. AI agents wrote all three versions of the valuation, including the assumptions and the audit, under Dr. Alaie’s direction."
+    },
+    {
+      "title": "Strong, but Blocked: a part the computer trusts and the system refuses",
+      "url": "ai-demo.html#dna/",
+      "text": "AI helped design a wall bracket. Push on it in 3D and see the stress from saved finite element (FEM) results. It is strong enough on the computer. The approval is still refused, because nobody has built or tested one. Read the 14 reasons.",
+      "note": "Teaching demo. Not an approved design. Do not build or install from it. The page adds up saved results; it does not run a new stress calculation."
     }
   ],
   "news": [

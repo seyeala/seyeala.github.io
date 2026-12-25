@@ -916,4 +916,4 @@ main:has(> .cta:last-child) + .site-footer, main:has(> .section--alt:last-child)
 .demo-card .card__text b { display: block; margin-top: var(--space-2); color: var(--text); }
 .demo-card__cta { margin-bottom: 0; color: var(--accent); font-weight: 650; }
 .demo-card__cta::after { content: "→"; margin-left: calc(-1 * var(--space-2)); }
-@media (min-width: 56rem) { .demo-teaser__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 46rem) { .demo-teaser__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

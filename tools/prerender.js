@@ -5,7 +5,8 @@
    The pages ship a static copy of everything the JavaScript renders from
    data/*.json, so the site works without JavaScript and for search engines.
    After editing data/publications.json, data/repos.json, data/projects.json,
-   data/gap-explorer.json, data/agent-race.json, data/follow-number.json, a drawing in
+   data/gap-explorer.json, data/agent-race.json, data/follow-number.json,
+   data/strong-blocked.json, a drawing in
    assets/img/projects/ or data/site.json run
 
        node tools/prerender.js
@@ -20,11 +21,12 @@
                         machine-learning publications and repository cards
      updates.html       news grouped by year
      ai-demo.html       summaries of the Gap Explorer (data/gap-explorer.json), the Agent Race
-                        (data/agent-race.json) and Follow the Number (data/follow-number.json)
+                        (data/agent-race.json), Follow the Number (data/follow-number.json)
+                        and Strong, but Blocked (data/strong-blocked.json)
 
    It uses the same render functions as the browser (assets/js/publications.js,
-   assets/js/software.js, assets/js/gap-explorer.js, assets/js/agent-race.js and
-   assets/js/follow-number.js), so static and live markup cannot drift. The featured projects exist only as static HTML: they are rendered here.
+   assets/js/software.js, assets/js/gap-explorer.js, assets/js/agent-race.js,
+   assets/js/follow-number.js and assets/js/strong-blocked.js), so static and live markup cannot drift. The featured projects exist only as static HTML: they are rendered here.
    No dependencies; needs only Node.js.
    ========================================================================== */
 'use strict';
@@ -36,6 +38,7 @@ var softwareJs = require(path.join(ROOT, 'assets/js/software.js'));
 var gapJs = require(path.join(ROOT, 'assets/js/gap-explorer.js'));
 var raceJs = require(path.join(ROOT, 'assets/js/agent-race.js'));
 var numberJs = require(path.join(ROOT, 'assets/js/follow-number.js'));
+var blockedJs = require(path.join(ROOT, 'assets/js/strong-blocked.js'));
 
 function read(file) { return fs.readFileSync(path.join(ROOT, file), 'utf8'); }
 function json(file) { return JSON.parse(read(file)); }
@@ -208,6 +211,7 @@ update('software.html', function (html) {
 
 /* ---- ai-demo.html -------------------------------------------------------- */
 update('ai-demo.html', function (html) {
+  html = block(html, 'blocked-home', blockedJs.staticHome(json('data/strong-blocked.json')).map(blockedJs.toHtml).join('\n'), 'ai-demo.html');
   html = block(html, 'number-home', numberJs.staticHome(json('data/follow-number.json')).map(numberJs.toHtml).join('\n'), 'ai-demo.html');
   html = block(html, 'race-home', raceJs.staticHome(json('data/agent-race.json')).map(raceJs.toHtml).join('\n'), 'ai-demo.html');
   return block(html, 'explorer-home', gapJs.staticHome(json('data/gap-explorer.json')).map(gapJs.toHtml).join('\n'), 'ai-demo.html');
