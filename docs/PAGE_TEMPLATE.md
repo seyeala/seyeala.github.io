@@ -36,7 +36,7 @@ Rules for page builders:
   <meta property="og:image" content="https://seyeala.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Seyedhamidreza Alaie, Assistant Professor, Mechanical &amp; Aerospace Engineering, New Mexico State University">
+  <meta property="og:image:alt" content="Seyedhamidreza Alaie, Assistant Professor. Affiliation: Mechanical &amp; Aerospace Engineering, New Mexico State University">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PAGE TITLE — Seyedhamidreza Alaie">
   <meta name="twitter:description" content="ONE-SENTENCE DESCRIPTION OF THIS PAGE.">
@@ -94,7 +94,7 @@ Rules for page builders:
   <footer id="site-footer" class="site-footer">
     <noscript>
       <div class="container site-footer__bottom">
-        <p>Seyedhamidreza Alaie · Mechanical &amp; Aerospace Engineering · <a href="https://www.nmsu.edu/">New Mexico State University</a> · <a href="mailto:alaie@nmsu.edu">alaie@nmsu.edu</a></p>
+        <p>Dr. Alaie’s personal website · Affiliation: Mechanical &amp; Aerospace Engineering, <a href="https://www.nmsu.edu/">New Mexico State University</a> · <a href="mailto:alaie@nmsu.edu">alaie@nmsu.edu</a></p>
       </div>
     </noscript>
   </footer>
@@ -218,9 +218,9 @@ Utilities: `.lead` (intro paragraph), `.eyebrow` (small uppercase accent label),
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
     <div class="hero__text">
-      <p class="eyebrow">New Mexico State University</p>
+      <p class="eyebrow">Personal website</p>
       <h1 class="hero__title" id="hero-title">Seyedhamidreza Alaie</h1>
-      <p class="hero__role">Assistant Professor <span>Mechanical &amp; Aerospace Engineering, New Mexico State University</span></p>
+      <p class="hero__role">Assistant Professor <span>Affiliation: Mechanical &amp; Aerospace Engineering, New Mexico State University</span></p>
       <p class="hero__statement">Research statement.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="research.html">Explore research</a>
@@ -302,7 +302,7 @@ Use at most one `btn--primary` per group.
 
 `<span class="icon" data-icon="NAME"></span>` — site.js replaces the placeholder with an inline SVG that inherits the text colour and size. Icons are decorative; always keep a visible text label next to them or an `aria-label` on the link/button.
 
-Available names: `scholar`, `github`, `linkedin`, `researchgate`, `book` (NIH bibliography), `file` (CV / PDF), `download`, `mail`, `phone`, `pin`, `external`, `link`, `arrow`, `search`, `menu`, `close`, `sun`, `moon`, `chat`, `sparkle`, `code`, `cpu`, `network`, `heart`, `grid`, `layers`, `flask`, `users`, `calendar`, `award`, `database`, `star`, `fork`, `info`.
+Available names: `scholar`, `github`, `linkedin`, `researchgate`, `book` (NIH bibliography), `file` (PDF), `download`, `mail`, `phone`, `pin`, `external`, `link`, `arrow`, `search`, `menu`, `close`, `sun`, `moon`, `chat`, `sparkle`, `code`, `cpu`, `network`, `heart`, `grid`, `layers`, `flask`, `users`, `calendar`, `award`, `database`, `star`, `fork`, `info`.
 
 Topic icons used on the homepage: medical-devices `heart`, machine-learning `network`, phononic-crystals `grid`, advanced-manufacturing `layers`, mems-nems `cpu`.
 
@@ -315,7 +315,6 @@ Topic icons used on the homepage: medical-devices `heart`, machine-learning `net
   <li><a class="icon-link" href="https://www.linkedin.com/in/seyedhamidreza-alaie-%E2%80%9Chamid%E2%80%9D-82693960" rel="me noopener"><span class="icon" data-icon="linkedin"></span>LinkedIn</a></li>
   <li><a class="icon-link" href="https://www.researchgate.net/profile/Seyedhamidreza_Alaie" rel="me noopener"><span class="icon" data-icon="researchgate"></span>ResearchGate</a></li>
   <li><a class="icon-link" href="https://www.ncbi.nlm.nih.gov/sites/myncbi/1jUDgZhrz5eA9/bibliography/53461937/public/?sortby=pubDate&amp;sdirection=descending" rel="noopener"><span class="icon" data-icon="book"></span>NIH bibliography</a></li>
-  <li><a class="icon-link" href="CV.pdf"><span class="icon" data-icon="file"></span>CV</a></li>
   <li><a class="icon-link" href="mailto:alaie@nmsu.edu"><span class="icon" data-icon="mail"></span>alaie@nmsu.edu</a></li>
 </ul>
 ```

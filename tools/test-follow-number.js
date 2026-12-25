@@ -53,7 +53,7 @@ test('the file holds only the parts, links and tags that are allowed', function 
   assert.deepStrictEqual(text.match(/https?:\/\/[^"\s]+/g).sort(), ['https://cognizant.q4cdn.com/123993165/files/doc_earnings/2026/q2/earnings-result/Q2-26-Earnings-Press-Release.pdf', 'https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json', 'https://www.sec.gov/Archives/edgar/data/1058290/000105829026000031/']);
   assert.deepStrictEqual(Object.keys(data.tags), ['filing', 'guidance', 'judgment', 'computed', 'whatif']);
   assert.strictEqual(data.disclaimer.short, 'Demo only. Not financial advice.');
-  assert.ok(/September 27, 2026/.test(data.disclaimer.long) && /not a recommendation to buy, sell or hold/.test(data.disclaimer.long) && /No relation to Cognizant is implied/.test(data.disclaimer.long) && /not the stock price, and not a prediction/.test(data.disclaimer.long) && /not a statement by New Mexico State University/.test(data.disclaimer.long));
+  assert.ok(/September 27, 2026/.test(data.disclaimer.long) && /not a recommendation to buy, sell or hold/.test(data.disclaimer.long) && /No relation to Cognizant is implied/.test(data.disclaimer.long) && /not the stock price, and not a prediction/.test(data.disclaimer.long) && /not a statement by Dr\. Alaie’s affiliation/.test(data.disclaimer.long));
 });
 test('no private detail or advice word is in the data or the engine', function () {
   var all = text + read('assets/js/follow-number-engine.js');

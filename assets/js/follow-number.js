@@ -529,7 +529,7 @@
     tools.appendChild(piece('home', h('a.gx-tool', { href: '#number/' }, icon('home'), h('span', 'Home'))));
     tools.appendChild(piece('why', h('button.fn-warn', { type: 'button', 'data-act': 'why', 'aria-expanded': 'false', 'aria-controls': 'fn-why' }, icon('warn'), h('span', h('b', 'Demo only. Not financial advice.'), h('span', 'More')))));
     tools.appendChild(tool('copy', 'link', 'Copy link', '.gx-tool--copy'));
-    var why = piece('long', h('p.fn-why', { id: 'fn-why', hidden: true }, 'The number is not the stock price, and not a prediction. It is what one share works out to if this model’s assumptions hold. This is a research demonstration, as of September 27, 2026, and it is not updated. It is not a recommendation to buy, sell or hold anything. No relation to Cognizant is implied. It is not a statement by New Mexico State University, and no endorsement by the university, the SEC, the Federal Reserve Bank of St. Louis or Amazon is implied.'));
+    var why = piece('long', h('p.fn-why', { id: 'fn-why', hidden: true }, 'The number is not the stock price, and not a prediction. It is what one share works out to if this model’s assumptions hold. This is a research demonstration, as of September 27, 2026, and it is not updated. It is not a recommendation to buy, sell or hold anything. No relation to Cognizant is implied. It is not a statement by Dr. Alaie’s affiliation, and no endorsement by that affiliation, the SEC, the Federal Reserve Bank of St. Louis or Amazon is implied.'));
     tools.appendChild(why);
     function closeWhy() { why.hidden = true; $.why.setAttribute('aria-expanded', 'false'); }
     function outside(ev) { if (!why.hidden && !why.contains(ev.target) && !$.why.contains(ev.target)) closeWhy(); }

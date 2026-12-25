@@ -183,8 +183,12 @@ test('the page is linked, its icons have panels and its static summary is curren
   icons.forEach(function (i) { assert.ok(html.indexOf(' id="' + i.slice(11, -1) + '"') !== -1, i); });
   fs.readdirSync(ROOT).filter(function (f) { return /\.html$/.test(f) && /class="noscript-nav"/.test(read(f)); })
     .concat(['sitemap.xml', 'assets/js/site.js', 'data/site.json']).forEach(function (f) { assert.ok(/ai-demo\.html/.test(read(f)), f + ' does not link to the page'); });
-  /* the numbers on the home page */
-  [['results-screened', '1,094'], ['in-class-studies', '14']].forEach(function (p) { if (x.counts[p[0]]) assert.strictEqual(x.counts[p[0]].value.toLocaleString('en-US'), p[1]); assert.ok(read('index.html').indexOf('<b>' + p[1] + '</b>') !== -1); });
+  /* the home page shows one card per demo, and the CV is not on the site */
+  var home = read('index.html'), cards = home.match(/<li class="card card--link card--accent demo-card">[\s\S]*?<\/li>/g) || [];
+  assert.strictEqual(cards.length, icons.length);
+  ['#/', '#race/', '#number/'].forEach(function (h, n) { assert.ok(cards[n].indexOf('href="ai-demo.html' + h + '"') !== -1, h); });
+  assert.ok(/Demo only\. Not financial advice\./.test(cards[2]));
+  ['index.html', 'lab.html', 'join.html', 'assets/js/site.js', 'assets/js/chat-core.js', 'data/site.json'].forEach(function (f) { assert.ok(!/CV\.pdf/.test(read(f)), f); });
   assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|\beval\(/.test(read('assets/js/gap-explorer.js')), 'data must be inserted as text');
 });
 console.log(passed + ' checks passed');

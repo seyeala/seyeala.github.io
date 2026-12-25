@@ -27,7 +27,7 @@ The older TensorFlow.js webcam demo (`script.js`, `style.css`, `package.json`, `
 
 Old addresses still work. These files only redirect: `about.html` → `index.html`; `laboratory.html` and `team.html` → `lab.html`; `ml.html` → `software.html`; `News.html` → `updates.html`; `opportunities.html`, `service.html`, `outreach.html` and `calendar.html` → `join.html`.
 
-Other files: `CV.pdf` (linked from the home page, footer and contact page), `sitemap.xml`, `robots.txt`, `.nojekyll` (tells GitHub Pages to serve the folders as they are), and the original full-size images `profile.png`, `V03.jpg`, `Lab_Layout_V02.jpg`, `DSC01028.jpg` (the pages use the optimised copies in `assets/img/`).
+Other files: `sitemap.xml`, `robots.txt`, `.nojekyll` (tells GitHub Pages to serve the folders as they are), and the original full-size images `profile.png`, `V03.jpg`, `Lab_Layout_V02.jpg`, `DSC01028.jpg` (the pages use the optimised copies in `assets/img/`).
 
 ```
 assets/css/site.css          design tokens and all shared components (light + dark)

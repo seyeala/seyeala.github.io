@@ -547,7 +547,7 @@
           joined: null, email: profile.email || pi.email || null, phone: profile.phone || pi.phone || null,
           links: [
             ['Google Scholar', (profile.links || {}).scholar], ['ResearchGate', (profile.links || {}).researchgate],
-            ['LinkedIn', (profile.links || {}).linkedin], ['CV (PDF)', (profile.links || {}).cv]
+            ['LinkedIn', (profile.links || {}).linkedin]
           ].filter(function (l) { return l[1]; }).map(function (l) { return { label: l[0], url: l[1] }; }),
           aliases: [profile.shortName, profile.honorific, 'PI principal investigator professor'].join(' ')
         }].concat((team.members || []).map(function (m) {
@@ -622,7 +622,7 @@
     },
     {
       name: 'contact_and_opportunities',
-      description: 'How to contact Dr. Alaie (email, phone, department), current openings for students, and his profile links (Google Scholar, GitHub, LinkedIn, ResearchGate, CV).',
+      description: 'How to contact Dr. Alaie (email, phone, department), current openings for students, and his profile links (Google Scholar, GitHub, LinkedIn, ResearchGate).',
       parameters: { type: 'object', properties: {}, additionalProperties: false },
       run: function (args, data) {
         var profile = data.site.profile || {};
@@ -633,7 +633,7 @@
           opportunities: ((data.site.opportunities || {}).text || []).slice(),
           links: [
             ['Google Scholar', links.scholar], ['GitHub', links.github], ['LinkedIn', links.linkedin],
-            ['ResearchGate', links.researchgate], ['NIH bibliography', links.nihBibliography], ['CV (PDF)', links.cv]
+            ['ResearchGate', links.researchgate], ['NIH bibliography', links.nihBibliography]
           ].filter(function (l) { return l[1]; }).map(function (l) { return { label: l[0], url: l[1] }; })
         };
       }
@@ -1239,8 +1239,9 @@
       var rows = [];
       if (r.email) rows.push('<li>Email: ' + link('mailto:' + r.email, r.email) + '</li>');
       if (r.phone) rows.push('<li>Phone: ' + esc(r.phone) + '</li>');
-      var where = [r.title, r.department, r.university].filter(Boolean).join(', ');
-      if (where) rows.push('<li>' + esc(r.name) + ' — ' + esc(where) + '</li>');
+      var where = [r.department, r.university].filter(Boolean).join(', ');
+      if (r.title) rows.push('<li>' + esc(r.name) + ', ' + esc(r.title) + '</li>');
+      if (where) rows.push('<li>Affiliation: ' + esc(where) + '</li>');
       h.push('<p class="sc-label">Contact</p><ul class="sc-bullets">' + rows.join('') + '</ul>');
       if (r.links.length) {
         h.push('<ul class="sc-tags">' + r.links.map(function (l) { return '<li>' + link(l.url, l.label, 'sc-tag') + '</li>'; }).join('') + '</ul>');

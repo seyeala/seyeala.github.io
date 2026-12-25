@@ -235,7 +235,7 @@
         '<div class="site-footer__grid">' +
           '<div>' +
             '<p class="site-footer__name">Seyedhamidreza Alaie</p>' +
-            '<p>Assistant Professor<br>Mechanical &amp; Aerospace Engineering<br>New Mexico State University</p>' +
+            '<p>Assistant Professor</p>' +
             '<p><a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>' +
             '<div class="site-footer__social">' + social +
               '<a href="mailto:' + EMAIL + '" aria-label="Email" title="Email"><span class="icon">' + icon('mail') + '</span></a>' +
@@ -246,16 +246,15 @@
             '<ul class="site-footer__links">' + siteLinks + '</ul>' +
           '</nav>' +
           '<div>' +
-            '<p class="site-footer__heading">University</p>' +
+            '<p class="site-footer__heading">Dr. Alaie’s affiliation</p>' +
             '<ul class="site-footer__links">' +
               '<li><a href="https://www.nmsu.edu/" rel="noopener">New Mexico State University</a></li>' +
               '<li><a href="https://mae.nmsu.edu" rel="noopener">Mechanical &amp; Aerospace Engineering</a></li>' +
-              '<li><a href="CV.pdf">Curriculum vitae (PDF)</a></li>' +
             '</ul>' +
           '</div>' +
         '</div>' +
         '<div class="site-footer__bottom">' +
-          '<p>&copy; 2026 Seyedhamidreza Alaie. All rights reserved.</p>' +
+          '<p>&copy; 2026 Seyedhamidreza Alaie. All rights reserved. This is Dr. Alaie’s personal website, not an official university page.</p>' +
           '<p>Last updated: ' + LAST_UPDATED + '</p>' +
         '</div>' +
       '</div>';

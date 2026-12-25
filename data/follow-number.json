@@ -3,7 +3,7 @@
  "subject": {"name": "Cognizant", "ticker": "CTSH", "as_of": "2026-09-27", "money": "USD millions, except per share"},
  "disclaimer": {
   "short": "Demo only. Not financial advice.",
-  "long": "The number is not the stock price, and not a prediction. It is what one share works out to if this model’s assumptions hold. This is a research demonstration, as of September 27, 2026, and it is not updated. It is not a recommendation to buy, sell or hold anything. No relation to Cognizant is implied. It is not a statement by New Mexico State University, and no endorsement by the university, the SEC, the Federal Reserve Bank of St. Louis or Amazon is implied.",
+  "long": "The number is not the stock price, and not a prediction. It is what one share works out to if this model’s assumptions hold. This is a research demonstration, as of September 27, 2026, and it is not updated. It is not a recommendation to buy, sell or hold anything. No relation to Cognizant is implied. It is not a statement by Dr. Alaie’s affiliation, and no endorsement by that affiliation, the SEC, the Federal Reserve Bank of St. Louis or Amazon is implied.",
   "meaning": "Not the stock price, and not a prediction. It is what one share works out to if this model’s assumptions hold.",
   "result_name": "Value per share in this model"
  },
